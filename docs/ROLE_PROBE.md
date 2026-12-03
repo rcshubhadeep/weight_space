@@ -1,0 +1,9 @@
+# Auditing task information in frozen Liquid activations
+
+The same sentence is labeled for expected sentiment, experienced sentiment, and whether they differ. Both polarities vary independently and both clause orders occur. Inputs contain no task instruction. Extract final-token hidden states at depths 4, 8, 12, 16, 20 and 24 from frozen LFM3. For each task, fit linear ridge readouts on 72 strings. Choose the layer with highest accuracy on 32 separate selection strings, breaking ties toward the earliest layer. Evaluate once on 144 strings (four new frames crossed with six new adjectives in each slot). All strings end in a period. A pooled input-token embedding baseline has no contextual mixing. A fixed permutation of training labels checks the selected layers under broken supervision. It does not repeat layer selection under the null.
+
+The rows share templates and adjectives. Interpret scores as exact performance on this factorial suite, not independent estimates for natural language. The last-position probe, its linear function class, sample size and layer-selection rule are part of the claim. Failure permits more expressive decoders, other positions, other prompts and other data distributions. The study does not test causal use by the model or compare against a randomly initialized backbone.
+
+From the existing offline LFM environment, run `python -m examples.role_probe --model $model` using the model path in [replication instructions](BOOLQ_SST2_COMPOSITION.md). [Full results, layer selection and controls](../results/2026-11-25/role_probe.json).
+
+On 72 conflicting cases, the selected probes read experienced sentiment correctly 57 times and expected sentiment 38 times. Pooling input embeddings gave 36 correct for each. Across all 144 cases, agreement/disagreement was decoded directly on 96 and by combining the two role predictions on 80.

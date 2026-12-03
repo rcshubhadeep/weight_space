@@ -38,6 +38,20 @@ def check_replay(actual, original):
 
 
 def check_results(reports):
+    transfer = reports["rte_transfer"]
+    n = transfer["questions"]
+    require(n == 277 == len(set(transfer["ids"])), "RTE question coverage")
+    for name, decisions in transfer["per_item"].items():
+        before, after = decisions["base_correct"], decisions["edited_correct"]
+        stats = transfer["outcomes"][name]
+        require(len(before) == len(after) == n, "RTE decision counts")
+        require(stats == dict(base=sum(before), edited=sum(after),
+                              fixed=sum(b and not a for a,b in zip(before,after)),
+                              broken=sum(a and not b for a,b in zip(before,after))), "RTE paired outcomes")
+    for state in ("base","edited"):
+        both = [transfer["per_item"][name][state+"_correct"] for name in ("ab","ba")]
+        require(sum(a and b for a,b in zip(*both)) == transfer["outcomes"]["both_ab_mappings"][state],
+                "RTE reversed-mapping agreement")
     combined = reports["boolq_sst2_composition"]
     for task, n in (("boolq", 6540), ("sst2", 872)):
         validation = combined["validation"][task]

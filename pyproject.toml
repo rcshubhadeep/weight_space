@@ -11,5 +11,10 @@ dependencies = [
     "transformers>=5.23.0",
 ]
 
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }
+
 [[tool.uv.index]]
-url = "https://download.pytorch.org/whl/cpu"
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true

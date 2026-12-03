@@ -15,7 +15,7 @@ uv --no-config pip install --python $py -r requirements/research.txt
 & $py -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
 ```
 
-Use the dedicated environment above for the CUDA runs. The repository's separate `uv.lock` is CPU-oriented. An existing compatible environment can use its own Python and `hf` paths. For Linux, use the virtual environment's `bin/python` and `bin/hf` with equivalent shell syntax.
+Use the dedicated environment above for the CUDA runs. The repository's separate `uv.lock` uses the CUDA 13.2 PyTorch index; the archived research environment above uses CUDA 13.4. An existing compatible environment can use its own Python and `hf` paths. For Linux, use the virtual environment's `bin/python` and `bin/hf` with equivalent shell syntax.
 
 ## Download and verify the inputs
 

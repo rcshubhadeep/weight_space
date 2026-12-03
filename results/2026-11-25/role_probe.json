@@ -1,0 +1,94 @@
+{
+  "model": "ac2586a34f1a1c03329dbdcdefabd8b6478ddaa7",
+  "split_sizes": {
+    "fit": 72,
+    "select": 32,
+    "test": 144
+  },
+  "selection": {
+    "4": [
+      16,
+      16,
+      15
+    ],
+    "8": [
+      18,
+      16,
+      16
+    ],
+    "12": [
+      16,
+      18,
+      21
+    ],
+    "16": [
+      16,
+      16,
+      16
+    ],
+    "20": [
+      16,
+      25,
+      16
+    ],
+    "24": [
+      16,
+      21,
+      16
+    ]
+  },
+  "selected_depths": {
+    "expected": 8,
+    "experienced": 20,
+    "different": 12
+  },
+  "correct": {
+    "expected": 74,
+    "experienced": 112,
+    "different": 96
+  },
+  "bag_correct": {
+    "expected": 108,
+    "experienced": 108,
+    "different": 74
+  },
+  "shuffled_correct": {
+    "expected": 75,
+    "experienced": 75,
+    "different": 65
+  },
+  "both_roles_correct": 61,
+  "different_composed_correct": 80,
+  "conflict_role_correct": {
+    "probe": [
+      38,
+      57
+    ],
+    "bag": [
+      36,
+      36
+    ]
+  },
+  "by_frame": [
+    [
+      23,
+      34,
+      30
+    ],
+    [
+      18,
+      21,
+      18
+    ],
+    [
+      15,
+      31,
+      22
+    ],
+    [
+      18,
+      26,
+      26
+    ]
+  ]
+}

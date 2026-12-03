@@ -5,7 +5,7 @@ Technical report · 25 November 2026
 
 ## Abstract
 
-Can two useful edits to a language model coexist in a single always-active patch? We fitted separate rank-one edits to the final feed-forward layer of LFM3-1.7B for passage question answering (BoolQ) and movie-review sentiment (SST-2). Both tasks used A/B answer tokens. Fitting required labeled examples, forward passes, and a linear solve. The procedure used no backpropagation, gradient-based weight updates, or external teacher. Adding the two individually calibrated edits at full strength reduced SST-2 accuracy below the unedited model. Choosing their relative strengths on training-split calibration data produced one 39,056-byte patch that raised BoolQ prompt accuracy from 57.0% to 65.0% and SST-2 accuracy from 87.4% to 89.4%. The patch retained 55% and 86% of the respective single-task gains. These results establish that partial joint retention is possible on one checkpoint under a shared answer format. Direct-label controls show that this format can substantially affect the apparent benefit of editing.
+Can two useful edits to a language model coexist in a single always-active patch? We fitted separate rank-one edits to the final feed-forward layer of LFM3-1.7B for passage question answering (BoolQ) and movie-review sentiment (SST-2). Both tasks used A/B answer tokens. Fitting required labeled examples, forward passes, and a linear solve. The procedure used no backpropagation, gradient-based weight updates, or external teacher. Adding the two individually calibrated edits at full strength reduced SST-2 accuracy below the unedited model. Choosing their relative strengths on training-split calibration data produced one 39,056-byte patch that raised BoolQ prompt accuracy from 57.0% to 65.0% and SST-2 accuracy from 87.4% to 89.4%. The patch retained 55% and 86% of the respective single-task gains. These results establish that partial joint retention is possible on one checkpoint under a shared answer format. On a third task, textual entailment, the frozen patch regressed under both A/B mappings and changed only one direct Yes/No decision. Direct-label controls show that this format can substantially affect the apparent benefit of editing.
 
 ## 1. What was learned, and how?
 
@@ -48,6 +48,10 @@ We evaluated all 25 pairs from $\{0,0.25,0.5,0.75,1\}^2$ on calibration. For eac
 
 Nine of the 25 candidates improved both calibration scores. The full-strength sum and the selected combination each got 172/256 BoolQ calibration prompts right. They differed by **57 answers** on SST-2 calibration: 172/256 for the full sum versus 229/256 for the selected combination. The selection rule chose $0.25b+1.0s$.
 
+![Accuracy on calibration prompts at five BoolQ coefficient settings, with the SST-2 coefficient held at one.](figures/composition-calibration.png)
+
+*Figure 1. Each point is a measured score on 256 calibration prompts per task. Lines join measured settings. The enlarged markers show the selected coefficient of 0.25. BoolQ calibration accuracy was identical at 0.25 and 1.0, while SST-2 fell from 89.5% to 67.2%.*
+
 ## 4. Results
 
 Every row below uses the same checkpoint, prompts, two-row readout, and validation inputs within a task. BoolQ's two prompts per question are paired observations.
@@ -59,6 +63,10 @@ Every row below uses the same checkpoint, prompts, two-row readout, and validati
 | SST-2 alone | 4,109 (62.8%) | 923 (28.2%) | 783 (89.8%) |
 | Full-strength sum | 4,136 (63.2%) | 966 (29.5%) | 726 (83.3%) |
 | **Calibration-selected combination** | **4,254 (65.0%)** | **1,068 (32.7%)** | **780 (89.4%)** |
+
+![Change in BoolQ and SST-2 validation accuracy relative to the unedited model for four edit configurations.](figures/composition-validation.png)
+
+*Figure 2. Absolute changes in percentage points. Adding both keys at full strength lost 4.1 points on SST-2. Calibration recovered a positive change on both tasks. The table gives the exact numerators and denominators.*
 
 **Interference was asymmetric.** The sentiment patch alone added 380 correct BoolQ prompt decisions. The BoolQ patch alone cost 43 correct sentiment decisions. Adding both at full strength left sentiment 36 reviews below base. These cross-task controls matter: some of the selected patch's BoolQ gain was already available from the sentiment patch alone.
 
@@ -73,7 +81,19 @@ Two earlier controls narrow the interpretation.
 - **BoolQ answer mapping.** The individual BoolQ patch reached 71.6% under counterbalanced A/B. The best of 32 equal-norm random branches reached 64.1%. Applying the A/B-fitted branch to direct Yes/No answers changed 80.7% to 80.9% on a 512-question probe, one additional correct answer. The evidence favors improved use of the answer mapping. A general increase in reading comprehension remains unestablished. [BoolQ controls](../results/2026-11-25/boolq.json)
 - **SST-2 decision threshold.** In a separate full-vocabulary replay, the individual A/B patch improved 760/872 to 785/872, correcting 53 answers and breaking 28. A calibrated threshold alone scored 759. With direct sentiment tokens and a separately fitted patch, the base scored 735, the patch 763, and the threshold alone 783. This control makes a practical difference to which intervention one would choose. FP16 readout and batch configuration differ from the composition table. [Full-head replay](../results/2026-11-25/sst2_liquid_edit.json)
 
-The combined patch was evaluated with A/B on both tasks. The individual controls motivate testing its behavior under new readouts. They do not measure such transfer for the combination. This study covers one checkpoint, one pair of tasks, and one fitting split per task. Aggregate counts describe these validation sets. The frozen composition report lacks item-level paired outcomes for uncertainty estimates of the joint gains. Free generation, unrelated capabilities, and a third independent task remain unmeasured.
+### Prospective transfer to textual entailment
+
+We applied the already-frozen patch to all 277 GLUE RTE validation examples. Each asks whether a premise entails a hypothesis. No entailment examples were used to choose the patch, its strength, or a threshold. Base and patched decisions used the same prompt and full-vocabulary forward path within each row.
+
+| Response format | Unedited | Patched | Corrected | Regressed |
+|---|---:|---:|---:|---:|
+| Yes / No | 224/277 (80.9%) | 223/277 (80.5%) | 0 | 1 |
+| A = No, B = Yes | 171/277 (61.7%) | 151/277 (54.5%) | 7 | 27 |
+| A = Yes, B = No | 189/277 (68.2%) | 129/277 (46.6%) | 26 | 86 |
+
+Accuracy declined under both letter mappings. The number of items answered correctly under **both** mappings fell from 96 to 30. Direct Yes/No scoring changed just one decision, which became incorrect. This is a failure of zero-shot transfer on a third task even when it uses the same A/B interface. The two fitting-task gains and this regression can coexist in the same saved patch. [Reproduction protocol](RTE_TRANSFER.md) · [Per-item evidence](../results/2026-11-25/rte_transfer.json)
+
+This study covers one checkpoint and one fit per original task. The original composition report lacks item-level paired outcomes for uncertainty estimates of the joint gains. Free generation and broader cross-model replication remain open.
 
 ## 6. Relation to previous work
 
@@ -83,6 +103,8 @@ ROME demonstrated rank-one feed-forward edits for factual associations. Task ari
 
 We used a single RTX 2080 Super Max-Q with 8 GiB VRAM, CUDA FP16 inference, and the pinned LiquidAI/LFM3-1.7B checkpoint at revision `ac2586a34f1a1c03329dbdcdefabd8b6478ddaa7`. The manifest records dataset revisions and input hashes. Starting from the repository root, reproduce the individual BoolQ fit and the fixed-A/B SST-2 edit, then run the composition script. Its report contains all coefficient trials, validation counts, and the original matrix digest. Verify the frozen evidence with `python scripts/verify_evidence.py`. [Environment and BoolQ commands](REPLICATION.md) · [SST-2 commands](SST2.md) · [Composition command](BOOLQ_SST2_COMPOSITION.md) · [Manifest](../results/2026-11-25/manifest.json)
 
-The next experiment should separate *new-task learning* from *reuse of the A/B interface*. Freeze this patch first. Measure its zero-shot effect on a third binary task in both A/B and native-label forms. Then fit a third edit using training data, choose coefficients without validation access, and score all three tasks together. Record per-item predictions and evaluate retention on the unit of independent sampling. A result that survives a change of answer vocabulary would support a broader claim than the present two-task result.
+A next experiment could fit a third edit on RTE training data and ask whether all three skills can be retained across answer formats. The public RTE validation outcomes are now known. Freeze the next protocol and reserve fresh evaluation data before treating a future improvement as confirmatory.
 
 **Benchmark sources.** [BoolQ, Clark et al.](https://aclanthology.org/N19-1300/) · [Stanford Sentiment Treebank, Socher et al.](https://aclanthology.org/D13-1170/) · [SST-2 dataset used here](https://huggingface.co/datasets/stanfordnlp/sst2)
+
+[Rebuild the figures from the frozen composition report](../scripts/plot_composition.ps1) using Windows PowerShell from the repository root.

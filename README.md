@@ -56,3 +56,7 @@ python scripts/verify_evidence.py
 [SST-2: improving the full Liquid model and benchmarking standalone children](docs/SST2.md).
 
 [Composing the BoolQ and SST-2 edits into one always-active LFM patch](docs/BOOLQ_SST2_COMPOSITION.md).
+
+[Compiling exact multi-token responses into an output-head edit](docs/PROTOCOL_COMPILER.md).
+
+[LLML API and terminology](docs/LLML_API_01.md) · [First hands-on lab](docs/LLML_LAB_01.md).

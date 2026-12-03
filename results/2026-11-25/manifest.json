@@ -23,7 +23,11 @@
     "reversal_compiler": "50a80b02027e24d679422db46c8e79bd1ac892efc4aaf857c89322ad7fe52d1c",
     "sst2_child": "54ad50cf1a6c6367528f8e1dd7833649d994a7df07fede38ae5d55b3fac7ef4e",
     "sst2_liquid_edit": "6c6b3fe30ea0da7831ee98bb0a4d29fba4235cd9eceb9471cb710ea296190baf",
-    "boolq_sst2_composition": "33e5b1f76d682a8bd6bf8fa1674c3acb6b48bc8f816ee6d0aec508fc1e5224f4"
+    "boolq_sst2_composition": "33e5b1f76d682a8bd6bf8fa1674c3acb6b48bc8f816ee6d0aec508fc1e5224f4",
+    "rte_transfer": "59a2332a33d8aded78241d10961b6abd15386e7bf8a533772274f23ec34596d1",
+    "protocol_compiler": "bae0fc82e7dc878e766643a518ad110506d6539e7ce1f214be3586286b09f16e",
+    "protocol_generalization": "b067210bb6bcd4ac722bb6bdacddbc5488c26aa82781d78e5409387ebd0b37b0",
+    "role_probe": "f252d15fbd6b52106b640579a54990696cc3568fd44953a98e790a1990b2add9"
   },
   "inputs": {
     "model": {
@@ -65,6 +69,13 @@
       "files_sha256": {
         "train-00000-of-00001.parquet": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09",
         "validation-00000-of-00001.parquet": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529"
+      }
+    },
+    "rte": {
+      "repo": "nyu-mll/glue",
+      "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+      "files_sha256": {
+        "rte/validation-00000-of-00001.parquet": "fb2aa2e04f551133ba663617a15ae133dc22b0f6a969bc0629b5ea6003ee9cf8"
       }
     }
   },
