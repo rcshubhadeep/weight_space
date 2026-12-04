@@ -157,9 +157,31 @@ The primary controls are intact Liquid and a replacement with the same entry map
 | Donor bypassed, hybrid exit map retained | .052 | .119 |
 | Whole-block transplant | .127 | .153 |
 
-Intact Liquid correctly routed 128 reports. The SmolLM2 hybrid routed 58 and the Qwen hybrid 64. Each hybrid gained 18 correct decisions over its respective refitted adapter-only control. The macro F1 gains were .074 for SmolLM2 (paired 95% bootstrap interval .036 to .110) and .080 for Qwen (.040 to .118). Qwen's advantage over bypassing the block with its exit map held fixed was smaller, .035 (−.005 to .073). Both transplants recovered some routing performance lost at the cut. Both fell far short of the original. This comparison uses one cut, one adapter rank and one domain. A Liquid-to-Liquid control through the same rank-32 maps would help distinguish information lost in the adapters from incompatibility between models. [Paired comparisons](../results/block_transplant/comparison.json)
+Intact Liquid correctly routed 128 reports. The SmolLM2 hybrid routed 58 and the Qwen hybrid 64. Each hybrid gained 18 correct decisions over its respective refitted adapter-only control. The macro F1 gains were .074 for SmolLM2 (paired 95% bootstrap interval .036 to .110) and .080 for Qwen (.040 to .118). Qwen's advantage over bypassing the block with its exit map held fixed was smaller, .035 (−.005 to .073). Both transplants recovered some routing performance lost at the cut. Both fell far short of the original. This comparison uses one cut, one adapter rank and one domain. The following control repeats the protocol with the native Liquid block to measure the loss when the model family stays fixed. [Paired comparisons](../results/block_transplant/comparison.json)
 
 To reproduce, use the repository research environment with the three pinned snapshots. Run `python -m examples.triage_fetch --transplant`, then `python -m examples.block_transplant <liquid-snapshot> <donor-snapshot> <smollm2-or-qwen>` for each donor. Run `python -m scripts.llml_transplant_comparison` for the paired ticket bootstrap. [Runner](../examples/block_transplant.py) · [Per-ticket outcomes and adapter tensors](../results/block_transplant)
+
+### How much of the transplant loss appears with Liquid's own block?
+
+We repeated the fixed cut and calibration protocol with Liquid as its own donor. The entry map predicts Liquid's block input from that same input under the rank-32 constraint. The exit map predicts the native residual update from the block's response to the compressed input. Both maps retain the earlier ridge penalty and 4,096-position budget. We also compressed one interface at a time. With entry compression alone, we added the native block's update on the compressed input to the original residual stream. With exit compression alone, we gave the block its original input and fitted the exit map on its native outputs. An identity wrapper passed the original masks and rotary positions through the same call site.
+
+For each donor we measured entry-state reconstruction at shared character boundaries and reconstruction of Liquid's residual update at all recipient positions. Relative RMSE divides the pooled error norm by the pooled target norm. We recorded the final prompt position separately because instruction text repeats across titles. A further intervention replaced the fitted entry predictions at matching boundaries with the donor's actual states on the same text. Other positions, the donor block, the recipient suffix and the fitted exit map were held fixed. This diagnostic requires executing the donor prefix and changes the inputs seen by an exit map trained on fitted entries. All comparisons reuse the previous 315 test reports to isolate the change on the same cases.
+
+![Routing scores for native and donor block controls](figures/llml-native-block-control.png)
+
+**Figure 4.** The identity wrapper reproduced all 315 intact predictions and routed 128 titles correctly. Entry-only compression reduced that count to 78. Exit-only compression yielded 59, and compressing both interfaces yielded 60. Relative to the native two-adapter score of .140, Qwen differed by +.014 (paired 95% ticket bootstrap interval −.009 to .037) and SmolLM2 by −.013 (−.033 to .004). Both intervals include zero. The native experiment reproduces the large performance loss without changing model families.
+
+| Held-out reconstruction, relative RMSE (lower is closer) | Liquid | Qwen | SmolLM2 |
+|---|---:|---:|---:|
+| Entry state at shared token boundaries | .402 | .420 | .431 |
+| Liquid residual update across all 31,183 positions | .430 | .446 | .442 |
+| Liquid residual update at the 315 answer positions | .274 | .335 | .285 |
+
+The shared-boundary entry comparison covers 31,183 Liquid positions, 28,515 Qwen positions and 29,522 SmolLM2 positions, each measured against its own donor state. The residual-update comparisons use identical Liquid targets. At the answer position mean update cosine ranged from .950 to .963, even though all three fitted replacements lost most of the intact routing score. Directional similarity alone was a poor indicator of preserved decisions in this setting.
+
+Supplying actual SmolLM2 states at shared boundaries raised macro F1 from .127 to .195, correcting 18 decisions and breaking one (paired gain .068, 95% interval .037 to .100). For Qwen the change was .153 to .156, with six fixes and seven regressions (gain .002, interval −.024 to .029). Thus improving entry fidelity can recover some SmolLM2 routing performance. The native control shows that a substantial deficit persists independently of cross-model alignment. Rank, shrinkage and the hidden-state fitting objective remain confounded. A rank sweep on the native exit map would isolate one of those factors.
+
+Reproduce from the frozen transplant reports and adapters with `python -m examples.block_alignment <liquid-snapshot> <qwen-snapshot> <smollm2-snapshot>`. The runner checks that the calibration and test IDs match, the identity wrapper preserves every intact prediction and reloading both donor adapters reproduces every original hybrid prediction. [Diagnostic runner](../examples/block_alignment.py) · [Metrics and paired predictions](../results/block_transplant/alignment.json)
 
 ## Library design rationale
 

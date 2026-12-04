@@ -65,9 +65,18 @@ def observe(teacher, texts, depth):
     return states
 
 
-class LowRankMap(nn.Module):
-    def __init__(self,x,y):
+class FittedMap(nn.Module):
+    def __init__(self,center,bias,encoder,decoder):
         super().__init__()
+        for name,value in (("center",center),("bias",bias),("encoder",encoder),("decoder",decoder)):
+            self.register_buffer(name,value.contiguous())
+
+    def forward(self,x):
+        return (self.bias + ((x.float()-self.center)@self.encoder)@self.decoder).to(x.dtype)
+
+
+class LowRankMap(FittedMap):
+    def __init__(self,x,y):
         x,y=x.float(),y.float()
         xm,ym=x.mean(0),y.mean(0)
         x,y=x-xm,y-ym
@@ -76,11 +85,7 @@ class LowRankMap(nn.Module):
         gram=x.T@x
         gram.diagonal().add_(.1*gram.diagonal().mean())
         weights=torch.linalg.solve(gram,x.T@(y@basis))
-        for name,value in (("center",xm),("bias",ym),("encoder",weights),("decoder",basis.T)):
-            self.register_buffer(name,value.contiguous())
-
-    def forward(self,x):
-        return (self.bias + ((x.float()-self.center)@self.encoder)@self.decoder).to(x.dtype)
+        super().__init__(xm,ym,weights,basis.T)
 
 
 class Transplant(nn.Module):

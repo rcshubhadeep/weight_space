@@ -74,6 +74,21 @@ def main():
     ax.set_title("A weak prompted router can still supply useful features",loc="left")
     fig.savefig(DEST/"llml-donor-routing.png",dpi=180)
     plt.close(fig)
+    native=load("block_transplant/alignment.json")["arms"]
+    values=[native[k]["macro_f1"] for k in ("identity","entry_only","exit_only","both")]
+    values.extend(load(f"block_transplant/{d}.json")["arms"]["transplant"]["macro_f1"]
+                  for d in ("qwen","smollm2"))
+    fig,ax=plt.subplots(figsize=(7.3,3.8),layout="constrained")
+    bars=ax.barh(["Liquid intact","Liquid · entry only","Liquid · exit only","Liquid · both",
+                  "Qwen · both","SmolLM2 · both"],values,color=[gray,teal,teal,teal,blue,blue])
+    ax.invert_yaxis()
+    ax.set_xlim(0,.46)
+    ax.bar_label(bars,fmt="%.3f",padding=4)
+    ax.spines[["top","right"]].set_visible(False)
+    ax.set_xlabel("Routing macro F1 on the same 315 reports")
+    ax.set_title("The loss appears even with Liquid’s own block",loc="left")
+    fig.savefig(DEST/"llml-native-block-control.png",dpi=180)
+    plt.close(fig)
 
 
 if __name__=="__main__":
