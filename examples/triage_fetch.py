@@ -11,15 +11,17 @@ COMPONENTS = ["Address Bar", "Bookmarks & History", "Downloads Panel", "New Tab 
 DATA = Path("artifacts/triage_children/bugs.json")
 
 
-def main(fresh=False, transfer=False, replication=False):
+def main(fresh=False, transfer=False, replication=False, standalone=False):
     records = []
     years=(2022,) if replication else ((2024,) if transfer else ((2026,) if fresh else (2023, 2025)))
+    if standalone:
+        years = (2021,)
     for year in years:
         for component in COMPONENTS:
             params = dict(product="Firefox", component=component, priority=["P1","P2","P3","P4","P5"],
                           creation_time=f"{year}-01-01", f1="creation_ts", o1="lessthan",
                           v1="2026-12-01" if fresh else f"{year+1}-01-01",
-                          order="bug_id", limit=80 if (transfer or replication) else (50 if fresh else 150),
+                          order="bug_id", limit=80 if (transfer or replication or standalone) else (50 if fresh else 150),
                           include_fields="id,summary,component,priority,creation_time")
             url = "https://bugzilla.mozilla.org/rest/bug?" + urlencode(params,doseq=True)
             for attempt in range(3):
@@ -39,6 +41,8 @@ def main(fresh=False, transfer=False, replication=False):
     output=DATA.parent/"transfer_2024.json" if transfer else (DATA.parent/"2026.json" if fresh else DATA)
     if replication:
         output=DATA.parent/"donor_replication.json"
+    if standalone:
+        output=DATA.parent/"standalone_2021.json"
     output.write_text(json.dumps(records,ensure_ascii=True),encoding="utf-8")
 
 
@@ -48,5 +52,6 @@ if __name__=="__main__":
     group.add_argument("--fresh",action="store_true")
     group.add_argument("--transfer",action="store_true")
     group.add_argument("--replication",action="store_true")
+    group.add_argument("--standalone",action="store_true")
     args=parser.parse_args()
-    main(args.fresh,args.transfer,args.replication)
+    main(args.fresh,args.transfer,args.replication,args.standalone)

@@ -2,6 +2,7 @@
 import argparse
 import gc
 import json
+import time
 from pathlib import Path
 import numpy as np
 import torch
@@ -33,26 +34,31 @@ def capture(teacher,rows,depths):
     return {d:np.concatenate(v) for d,v in feature.items()},np.concatenate(scores),weight
 
 
-def regress(x,target,n):
+def regress(x,target,n,penalty=.1):
     centered=x-x[:n].mean(0)
     gram=centered[:n]@centered[:n].T
-    gram[np.diag_indices_from(gram)] += .1*gram.diagonal().mean()+1e-6
+    gram[np.diag_indices_from(gram)] += penalty*gram.diagonal().mean()+1e-6
     alpha=np.linalg.solve(gram,target[:n]-target[:n].mean(0))
     return centered@centered[:n].T@alpha+target[:n].mean(0)
 
 
 @torch.inference_mode()
-def run(donor,liquid,name="qwen",replication=False):
+def run(donor,liquid,name="qwen",replication=False,standalone=False):
     train,old=dataset()
     latest=json.loads((DATA.parent/"2026.json").read_text(encoding="utf-8-sig"))
     seen={" ".join(r["summary"].lower().split()) for r in train+old+latest}
     source=DATA.parent/"transfer_2024.json"
     used_ids={r["id"] for r in train+old+latest}
-    if replication:
+    if replication or standalone:
         previous=json.loads(source.read_text(encoding="utf-8-sig"))
         seen.update(" ".join(r["summary"].lower().split()) for r in previous)
         used_ids.update(r["id"] for r in previous)
         source=DATA.parent/"donor_replication.json"
+    if standalone:
+        previous=json.loads(source.read_text(encoding="utf-8-sig"))
+        seen.update(" ".join(r["summary"].lower().split()) for r in previous)
+        used_ids.update(r["id"] for r in previous)
+        source=DATA.parent/"standalone_2021.json"
     test=[]
     for r in sorted(json.loads(source.read_text(encoding="utf-8-sig")),key=lambda r:r["id"]):
         text=" ".join(r["summary"].lower().split())
@@ -67,7 +73,10 @@ def run(donor,liquid,name="qwen",replication=False):
     y=np.array([COMPONENTS.index(r["component"]) for r in rows])
     q=Teacher(donor,"cuda")
     depth=len(q.model.model.layers)
+    torch.cuda.synchronize()
+    start=time.perf_counter()
     features,qs,w=capture(q,rows,[depth*i//4 for i in range(1,5)])
+    donor_seconds=time.perf_counter()-start
     del q,w
     gc.collect()
     torch.cuda.empty_cache()
@@ -78,7 +87,10 @@ def run(donor,liquid,name="qwen",replication=False):
         raw.append(args[0][:,-1].clone())
     hook=net.embedding_norm.register_forward_pre_hook(save)
     try:
-        own,ls,w=capture(l,rows,[12])
+        torch.cuda.synchronize()
+        start=time.perf_counter()
+        own,ls,w=capture(l,rows,[6,12,18,24] if standalone else [12])
+        liquid_seconds=time.perf_counter()-start
     finally:
         hook.remove()
     h=torch.cat(raw)
@@ -97,6 +109,17 @@ def run(donor,liquid,name="qwen",replication=False):
     dev=slice(n,split)
     candidates={}
     choices={}
+    if standalone:
+        for family,inputs in [("donor_readout",features),("liquid_readout",own)]:
+            best=-1
+            for depth,x in inputs.items():
+                for penalty in (.025,.1,.4):
+                    logits=regress(x,np.eye(8)[y[:n]],n,penalty)
+                    metric=f1(logits[dev].argmax(1),y[dev])
+                    if metric>best:
+                        best=metric
+                        choices[family]=[depth,penalty,metric]
+                        candidates[family]=logits
     for family,inputs in [("bridge",features),("score_bridge",{"letters":qs}),("self",own)]:
         best=-1
         for depth,x in inputs.items():
@@ -147,6 +170,9 @@ def run(donor,liquid,name="qwen",replication=False):
                                   fixed=int(sum(ok&~base)),broken=int(sum(~ok&base)),predictions=p.tolist())
         print(arm,round(f1(p,y[split:]),3),sum(ok&~base),sum(~ok&base),flush=True)
     filename=f"transfer_replication_{name}.json" if replication else "transfer_2024.json"
+    if standalone:
+        filename=f"standalone_2021_{name}.json"
+        result["capture_seconds"]={"donor":donor_seconds,"liquid":liquid_seconds,"titles":len(rows)}
     (Path("results/triage_children")/filename).write_text(json.dumps(result,indent=2)+"\n")
 
 
@@ -155,8 +181,9 @@ if __name__=="__main__":
     p.add_argument("donor",type=Path)
     p.add_argument("--name",choices=["qwen","smollm2"],default="qwen")
     p.add_argument("--replication",action="store_true")
+    p.add_argument("--standalone",action="store_true")
     p.add_argument("liquid",type=Path)
     args=p.parse_args()
-    if args.name != "qwen" and not args.replication:
+    if args.name != "qwen" and not (args.replication or args.standalone):
         p.error("Use --replication for the SmolLM2 donor comparison.")
-    run(args.donor,args.liquid,args.name,args.replication)
+    run(args.donor,args.liquid,args.name,args.replication,args.standalone)
