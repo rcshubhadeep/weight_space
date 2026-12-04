@@ -141,6 +141,26 @@ The SmolLM2 bridge got 49 titles right that both standalone classifiers missed, 
 
 Reproduce with `python -m examples.triage_fetch --standalone`, then run the transfer command above with `--standalone` in place of `--replication` for each donor. Run `python scripts/llml_donor_comparison.py --standalone` for paired intervals and disagreements. [SmolLM2 results](../results/triage_children/standalone_2021_smollm2.json) · [Qwen results](../results/triage_children/standalone_2021_qwen.json) · [Paired comparisons](../results/triage_children/standalone_2021_summary.json)
 
+## Can one frozen donor block replace a Liquid block?
+
+We removed Liquid's middle block (zero-based index 12, sliding attention). At that point each token passes through a rank-32 input adapter, a complete frozen donor decoder block with its own rotary positions and causal attention, and a rank-32 output adapter. The output adapter predicts the missing Liquid residual update, which is added to the original Liquid state. The remaining Liquid layers run normally. Two separate hybrids used SmolLM2 block 12 or Qwen block 14. After fitting, each hybrid needs Liquid's remaining blocks, one donor block and the adapters. The donor tokenizer and earlier donor layers are only needed during calibration.
+
+On the same 120 training titles from 2023, we ran both tokenizers on identical rendered prompt text and paired states at matching character endpoints. The entry map predicts the donor's incoming state. The exit map predicts the native Liquid block's change using the donor block's actual response to the mapped sequence. Each map uses 4,096 sampled positions, a rank-32 target subspace and ridge regression. Fitting uses hidden states and never reads the correct routing label. Prompt instructions repeat across titles. The cut, donor depths, rank and solver were fixed before test scoring.
+
+The primary controls are intact Liquid and a replacement with the same entry map and a separately fitted exit map that sees no donor block. We also test skipping the missing block and bypassing the donor while retaining the hybrid's fitted exit map. The latter measures reliance on the donor after fitting. We score the eight answer tokens in a full, cache-free forward pass on previously unused 2020 Firefox titles, after deduplicating against all prior cohorts.
+
+| Routing on 315 held-out titles | SmolLM2 donor, macro F1 | Qwen donor, macro F1 |
+|---|---:|---:|
+| Intact Liquid | .406 | .406 |
+| Skip the native block | .053 | .053 |
+| Adapters only, exit map refitted | .053 | .073 |
+| Donor bypassed, hybrid exit map retained | .052 | .119 |
+| Whole-block transplant | .127 | .153 |
+
+Intact Liquid correctly routed 128 reports. The SmolLM2 hybrid routed 58 and the Qwen hybrid 64. Each hybrid gained 18 correct decisions over its respective refitted adapter-only control. The macro F1 gains were .074 for SmolLM2 (paired 95% bootstrap interval .036 to .110) and .080 for Qwen (.040 to .118). Qwen's advantage over bypassing the block with its exit map held fixed was smaller, .035 (−.005 to .073). Both transplants recovered some routing performance lost at the cut. Both fell far short of the original. This comparison uses one cut, one adapter rank and one domain. A Liquid-to-Liquid control through the same rank-32 maps would help distinguish information lost in the adapters from incompatibility between models. [Paired comparisons](../results/block_transplant/comparison.json)
+
+To reproduce, use the repository research environment with the three pinned snapshots. Run `python -m examples.triage_fetch --transplant`, then `python -m examples.block_transplant <liquid-snapshot> <donor-snapshot> <smollm2-or-qwen>` for each donor. Run `python -m scripts.llml_transplant_comparison` for the paired ticket bootstrap. [Runner](../examples/block_transplant.py) · [Per-ticket outcomes and adapter tensors](../results/block_transplant)
+
 ## Library design rationale
 
 The experimental unit suggests three distinct API objects. A **channel** declares the signal, its shape, position and consumer. A **weight origin** records the source: named checkpoint tensors, fitted observations and solver settings, or exact writer-generated values and the basis in which they were expressed. A **composition** declares where the contributions enter, which parameters are shared, and how to attach, compare and restore the original computation. Distinguishing these objects prevents an externally computed date comparison from being reported as a learned internal weight edit. It also makes locking a fitted artifact and testing it on fresh data a natural operation. A first library would need a checkpoint-bound manifest, explicit label semantics, and an evaluation runner with paired evidence; these are design requirements under investigation. [Existing API sketch](LLML_API_01.md)
