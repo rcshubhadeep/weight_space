@@ -1,0 +1,79 @@
+{
+  "qwen/bridge minus smollm2/bridge": {
+    "difference": -0.027251914979793623,
+    "interval_95": [
+      -0.0634302302448459,
+      0.010932686591014484
+    ]
+  },
+  "qwen/bridge minus qwen/blend": {
+    "difference": 0.03361637035312526,
+    "interval_95": [
+      -0.011928146510237441,
+      0.07284164401357411
+    ]
+  },
+  "qwen/bridge minus qwen/score_bridge": {
+    "difference": 0.1872338916249634,
+    "interval_95": [
+      0.1488670717480132,
+      0.22912212444346203
+    ]
+  },
+  "qwen/bridge minus qwen/self": {
+    "difference": 0.04756114525809041,
+    "interval_95": [
+      0.007994404262664517,
+      0.08633015981946064
+    ]
+  },
+  "qwen/bridge minus qwen/shuffled": {
+    "difference": 0.11274671385387841,
+    "interval_95": [
+      0.07310834810135028,
+      0.1531602915772628
+    ]
+  },
+  "qwen/bridge minus qwen/qwen": {
+    "difference": -0.009444805957046998,
+    "interval_95": [
+      -0.05318134005298683,
+      0.030425144838918478
+    ]
+  },
+  "smollm2/bridge minus smollm2/blend": {
+    "difference": 0.22707039496424275,
+    "interval_95": [
+      0.18792300720397156,
+      0.26463767013238415
+    ]
+  },
+  "smollm2/bridge minus smollm2/score_bridge": {
+    "difference": 0.17021622719082385,
+    "interval_95": [
+      0.13027959734125544,
+      0.20953233008066252
+    ]
+  },
+  "smollm2/bridge minus smollm2/self": {
+    "difference": 0.07481306023788403,
+    "interval_95": [
+      0.037178443372858735,
+      0.11098869706015208
+    ]
+  },
+  "smollm2/bridge minus smollm2/shuffled": {
+    "difference": 0.1483054910885745,
+    "interval_95": [
+      0.10830302539410086,
+      0.1873539507922863
+    ]
+  },
+  "smollm2/bridge minus smollm2/smollm2": {
+    "difference": 0.5427150386528452,
+    "interval_95": [
+      0.5029939278224891,
+      0.5828515767980214
+    ]
+  }
+}

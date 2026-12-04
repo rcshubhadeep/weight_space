@@ -1,4 +1,4 @@
-"""Matched within-model bridge experiment on Liquid and Qwen. Run from repo root."""
+"""Matched within-model bridge experiment on Liquid, Qwen and SmolLM2."""
 import argparse
 from contextlib import nullcontext
 import hashlib
@@ -77,7 +77,7 @@ def run(path, name):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("name",choices=["qwen","liquid"])
+    p.add_argument("name",choices=["qwen","liquid","smollm2"])
     p.add_argument("path",type=Path)
     args=p.parse_args()
     run(args.path,args.name)
