@@ -1,0 +1,38 @@
+{
+  "memos": [
+    ["Is Cedar assigned to bay six", "The board still says bay four. Dispatch's signed correction assigns Cedar to bay six.", "Bay six was pencilled in for Cedar. Dispatch kept the signed assignment at bay four."],
+    ["May the courier use the side door", "The side door is normally staff only. Today's exception explicitly includes the courier.", "The side door is normally staff only. Today's exception names the caterer alone; the courier must use reception."],
+    ["Did the tray meet the minimum", "A tray qualifies with at least eleven seals. The technician counted eleven intact seals.", "A tray qualifies with at least eleven seals. Eleven were attached but one had split; only intact seals count."],
+    ["Will the library desk open on Tuesday", "Tuesday's closure notice has been withdrawn. The desk will keep its usual Tuesday hours.", "Tuesday's proposed reopening was withdrawn. The desk will remain shuttered until Wednesday."],
+    ["Can the exchange be processed without a receipt", "For cracked mugs the stamped base replaces the receipt. This returned mug is cracked and stamped.", "For cracked mugs the stamped base replaces the receipt. This returned mug is cracked but its base has no stamp."],
+    ["Was Mira on the final roster", "Mira was the reserve. When Sol withdrew, Mira signed the newly issued final roster.", "Mira was the reserve. Sol stayed on duty and the newly issued final roster lists Sol alone."],
+    ["Did the late shipment qualify for the waiver", "The waiver covers delays caused by ice, including late shipments. The log attributes this delay to ice.", "The waiver covers delays caused by ice. The log corrects an initial report of ice to a packing error."],
+    ["Is the north parcel included in the survey", "Draft maps exclude the north parcel. The approved survey boundary takes in both the north and south parcels.", "Draft maps include the north parcel. The approved survey boundary stops at its fence and covers only the south parcel."],
+    ["Does the cooler still need charging", "The green lamp tests the wiring only. The battery gauge reads empty and the next shift must plug it in.", "The green lamp tests the wiring only. A separate gauge confirms a full charge for the next shift."],
+    ["Will the refund reach the original card", "Although store credit was requested, the final ledger records a reversal to the original card.", "Although a card reversal was requested, the final ledger records store credit with no card transfer."],
+    ["Is the second rehearsal open to guests", "The first rehearsal is closed. Guest passes take effect at the second rehearsal.", "Guest passes expire after the first rehearsal. The second rehearsal is for performers only."],
+    ["Has the audit requirement been satisfied", "Two distinct signatures are required. The last page bears Ana's signature and Bo's countersignature.", "Two distinct signatures are required. Ana signed the last page twice while Bo was away."],
+    ["Can a bicycle travel on the noon ferry", "The timetable bars bicycles before noon. The noon sailing accepts them.", "The timetable bars bicycles through the noon sailing. The afternoon sailing accepts them."],
+    ["Does the permit cover painting", "The initial permit covered cleaning. A signed addendum extends it to painting.", "An extension for painting was requested. The signed permit still lists cleaning alone."],
+    ["Is the garden on the reduced rate", "Gardens smaller than eight plots receive the reduced rate. After the redraw this site has seven plots.", "Gardens smaller than eight plots receive the reduced rate. After the redraw this site has exactly eight plots."],
+    ["Will the backup key open cabinet J", "The new cylinder rejects the old master. The backup key was cut for the new cylinder in cabinet J.", "The new cylinder rejects the old master. The backup is a copy of that old master, and cabinet J has the new cylinder."]
+  ],
+  "experiences": [
+    ["The first lamp flickered. The replacement has been steady for a month; I'm keeping it.", "The first lamp flickered. Its replacement does too; both are going back."],
+    ["My parcel took a detour, but the shop fixed it before the birthday. I'd order from them again.", "My parcel took a detour. The shop promised a fix and missed the birthday. I'll order elsewhere."],
+    ["I nearly sent the shoes back. After a week on my feet I bought a second pair.", "I bought a second pair before trying a long shift. By lunchtime I wanted to send both back."],
+    ["The menu looked dull. Dinner won me over enough to book the same table tomorrow.", "The menu looked terrific. Dinner convinced me to cancel tomorrow's booking."],
+    ["The invoice gave me a scare, then the clerk caught the duplicate before I paid. I'd trust this desk again.", "The clerk called it a duplicate, then charged me twice anyway. I won't trust this desk again."],
+    ["Everyone praised the expensive pump. This cheap one quietly kept our cellar dry; I'd buy it again.", "Everyone praised this pump. It quietly stopped in the night and the cellar flooded; I'm replacing it."],
+    ["I dreaded the new bus route. It gets me home before my old bus even left work.", "I welcomed the new bus route. Now my old bus gets home before this one leaves work."],
+    ["The waiting room was shabby, but they fitted my glasses perfectly on the first try. I'll be back.", "The waiting room was lovely, but three fittings later I still can't wear the glasses. I'm changing shops."],
+    ["I had written off this repair. The technician handed back a working radio and charged the quoted price.", "I trusted this repair. The technician handed back a silent radio and charged the quoted price."],
+    ["The plain wrapping hid a beautifully balanced tool. The carpenter in me wants another.", "The beautiful wrapping hid a tool so off balance that my wrist hurt. The carpenter in me wants a refund."],
+    ["I worried about the hostel's noise. I slept through every night and extended my stay.", "The hostel promised quiet nights. I lay awake every night and cut my stay short."],
+    ["The instructions were baffling, but support stayed on the phone until my printer worked. I'd recommend the service.", "Support sounded patient, but hung up while my printer was still unusable. I can't recommend the service."],
+    ["I expected a flimsy zip. This bag survived every connection and I have already packed it for our next trip.", "I expected a sturdy zip. This bag burst at the first connection and my next trip needs a different bag."],
+    ["It looked like I'd missed the last class. The tutor arranged a catch-up that finally made the subject click.", "The tutor promised a catch-up for the last class I missed. The link never came and I gave up on the course."],
+    ["A steep fee made me hesitate. The scan recovered our only copy of the album; I'd pay it again.", "A steep fee made me hesitate. The scan lost half of our album; I wish I'd walked away."],
+    ["I liked the old kettle. I like the replacement even more: the handle stays cool even on the third refill.", "I liked the old kettle. On the replacement the handle burns my fingers; I want the old one back."]
+  ]
+}
