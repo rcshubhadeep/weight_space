@@ -26,14 +26,14 @@ class Bridge(nn.Module):
 
 
 @contextmanager
-def replace(layers, bridge):
-    original = list(layers[10:14])
+def replace(layers, bridge, start=10, stop=14):
+    original = list(layers[start:stop])
     try:
-        for i in range(10, 14):
-            layers[i] = bridge if i == 10 else Bridge()
+        for i in range(start, stop):
+            layers[i] = bridge if i == start else Bridge()
         yield
     finally:
-        for i, layer in enumerate(original, 10):
+        for i, layer in enumerate(original, start):
             layers[i] = layer
 
 
@@ -51,11 +51,11 @@ def sample(texts, tokenizer, excluded):
 
 
 @torch.no_grad()
-def fit_bridge(model, train):
+def fit_bridge(model, train, start=10, stop=14):
     layers = model.model.layers
     inputs, outputs = [], []
-    hooks = [layers[10].register_forward_pre_hook(lambda m, a: inputs.append(a[0].detach())),
-             layers[13].register_forward_hook(lambda m, a, out: outputs.append(out.detach()))]
+    hooks = [layers[start].register_forward_pre_hook(lambda m, a: inputs.append(a[0].detach())),
+             layers[stop-1].register_forward_hook(lambda m, a, out: outputs.append(out.detach()))]
     try:
         for batch in train.split(4):
             model.model(batch[:, :-1], use_cache=False)

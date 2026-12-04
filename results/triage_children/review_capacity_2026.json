@@ -1,0 +1,26 @@
+{
+  "capacity": 100,
+  "cases": 382,
+  "high": 206,
+  "ties": "range over choices tied for the final available places",
+  "models": {
+    "child": {
+      "minimum_true_positives": 62,
+      "maximum_true_positives": 79,
+      "places_from_tie": 17,
+      "tied_candidates": 117
+    },
+    "qwen_prompted": {
+      "minimum_true_positives": 43,
+      "maximum_true_positives": 44,
+      "places_from_tie": 5,
+      "tied_candidates": 6
+    },
+    "qwen_logistic": {
+      "minimum_true_positives": 67,
+      "maximum_true_positives": 67,
+      "places_from_tie": 1,
+      "tied_candidates": 1
+    }
+  }
+}

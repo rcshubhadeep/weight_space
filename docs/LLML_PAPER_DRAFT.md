@@ -49,6 +49,8 @@ The experimental unit suggests three distinct API objects. A **channel** declare
 
 ## Open questions
 
+A matched within-model replication on Qwen and Liquid found that a rank-32 bridge recovered 17.6% and 65.5% of the respective next-token loss increases. A mean offset alone recovered 13.5% and 43.2%. Neither full bridge solved a complete date-swap ordering pair. Model-specific effect sizes and simple repair controls belong in the paper alongside the successful fits. [Replication](LLML_BRIDGE_REPLICATION.md) · [Evidence index and headline notes](LLML_EVIDENCE.md)
+
 On Firefox triage, a direct last-layer edit improved Qwen routing, whereas development selection retained the unedited model for priority. Linear fits to frozen representations improved priority ranking for both Qwen and Liquid. Calibrating only the stage-one child's threshold subsequently recovered high-priority recall on a new time window, at substantial review workload. These are distinct interventions with different costs in labeled data. [Qwen and Liquid triage methods and results](LLML_QWEN_TRIAGE.md)
 
 A subsequent experiment tested the standalone-child track on 803 later Firefox bug reports. Parent-authored lexical weights improved low-budget routing over matched fitting from zero; the unfitted authored router was strongest. Priority recall was poor. These are CPU readouts trained or authored separately from the LFM weight-edit arms. [Triage child results and provenance](LLML_TRIAGE_CHILDREN.md)
