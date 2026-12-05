@@ -1,0 +1,98 @@
+{
+  "revision": "6580ba41a4b0a976dde876fbe84d25327617b0e6",
+  "splits": {
+    "easy": {
+      "boards": 2000,
+      "puzzles_sha256": "403353dd5d11e49d42627aee84c7b1ceb399fda03d01f6210ce78d0e61f2b29d",
+      "solutions_sha256": "b52de75f5e4642adca58b18967bcd4bbcafa699c61b21ac33ee0fd7389e0d576",
+      "arms": {
+        "cell_single": {
+          "exact": 1932,
+          "valid": 1932,
+          "cell_accuracy": 0.9884320987654321,
+          "blank_accuracy": 0.9771463414634146,
+          "wrong_filled": 0,
+          "solved_mask": "ffeffffffefff6ffffffffffffdffeeffffffffffffffffffdfffffffffffffffffffffffffffdfff7f77ff7fffffffffffffffbfffdfffffbffffffffffffdfffff7cffbffffffffffffff7fefffbfffffffffffbffffffffffeffffff7feffffffffffffffffffffffffffffffffffdfffffffffbfffffffffbdfeffffffffbffffffdffffefffffcfffffffffffffff7bfffffffffffffffffffffffbfff9fbfdfdbffffffdffffbffffffbff7ffffffff7fff7ffffffffffffffffffdfffffe7ffffffffffffffffbffbffffffffffffffdfffffffffefffeffffffbbfffffffefffff7ffffffffffff7fffffffdfffffbffffffffffffff"
+        },
+        "both_channels": {
+          "exact": 1998,
+          "valid": 1998,
+          "cell_accuracy": 0.9997469135802469,
+          "blank_accuracy": 0.9995,
+          "wrong_filled": 0,
+          "solved_mask": "ffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "search": {
+          "exact": 2000,
+          "valid": 2000,
+          "cell_accuracy": 1.0,
+          "blank_accuracy": 1.0,
+          "wrong_filled": 0,
+          "solved_mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      }
+    },
+    "medium": {
+      "boards": 2000,
+      "puzzles_sha256": "d49cd2b380bdce748b10a7f0847637b5e160bd107b67f91dca93670b15190871",
+      "solutions_sha256": "b52de75f5e4642adca58b18967bcd4bbcafa699c61b21ac33ee0fd7389e0d576",
+      "arms": {
+        "cell_single": {
+          "exact": 1523,
+          "valid": 1523,
+          "cell_accuracy": 0.8990679012345679,
+          "blank_accuracy": 0.8222717391304348,
+          "wrong_filled": 0,
+          "solved_mask": "eceefd67fe6f76ff6ffe7fffbfcfceabffae57ffff6fcff7f8faeeddd96fffdffdebfe8f7fdffdbd77776fb7ffd9afad35fefb7ac7fcedaff35cf7f6fbf7eedaefac34fdbfded1ad7ff77fb17e7bfbdfe7fbf9fef8dffebfbffe2fde5dd6fcf5eff5bc77fcaef7fd6f6d9ffbfd7297ba5e65b7db79bffeffff70bdf4f7fb0effb2ffeb7d9e25ecfdf3cfed7b67fb5cfdf73bff7fff6ff2f4fffbb7ed4feba769737da9bfeeb7fd9eee9cf3b97b1e4beffddff7ffc767bffb7dfaf7ffeb7fde7edea4fffdbff6fefdddb7bbd872ee7f3ffdffbddc7b7f77dfafe7ecffddf8bfdf3edfaf7fdf75dd6effdf6ff7dffdcbfcbffd99febb7fff7dcfaf"
+        },
+        "both_channels": {
+          "exact": 1976,
+          "valid": 1976,
+          "cell_accuracy": 0.9965987654320988,
+          "blank_accuracy": 0.9940108695652173,
+          "wrong_filled": 0,
+          "solved_mask": "ffffffffffffffffffffffffffdfffffffffffffffffffffffffffffffffffdffffffffffffffffffff7ffffffffffffffffffffefffffffffffffffffffffffffefffffffdfffbfffffffffffffffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffbfffffef7fffffffffffffffffffffffffffffffffffffffffeffffffff7ffffffffffffffffffffffeffffffffffffffffffffffffffefffffffffffffffffffcfffffdffffff7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdffbffffffffeffffffffffffffffffffffff7fffffffffffffffffffeffffffffffffffffffff"
+        },
+        "search": {
+          "exact": 2000,
+          "valid": 2000,
+          "cell_accuracy": 1.0,
+          "blank_accuracy": 1.0,
+          "wrong_filled": 0,
+          "solved_mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      }
+    },
+    "hard": {
+      "boards": 2000,
+      "puzzles_sha256": "dd7b6763e5594094a1366ac8423f87fc9431056721c61df52ce3490023f17d5e",
+      "solutions_sha256": "b52de75f5e4642adca58b18967bcd4bbcafa699c61b21ac33ee0fd7389e0d576",
+      "arms": {
+        "cell_single": {
+          "exact": 538,
+          "valid": 538,
+          "cell_accuracy": 0.6143518518518518,
+          "blank_accuracy": 0.3875,
+          "wrong_filled": 0,
+          "solved_mask": "c4204942980610e5065c12ca04084aa818221598e1410300087808c5c100ca41c00b948164502805125005001200818400c271104224048f60149012a0376c0025040050911cc1a4540550a02c28b24003684934380e081190480e0c104024604014a04600264440006190c284620230042580514108a8455c60088012c20e00908009540600040063c2a03a60095808703256059406b010805b0004452880284160008fc2206984c0801310390608a5518102950060013821301020695a1000028409218606d23180261800302003020520010043200749814180565820948e0843a6244250c80ad0000165980080d002990090a21178208287"
+        },
+        "both_channels": {
+          "exact": 1709,
+          "valid": 1709,
+          "cell_accuracy": 0.9426234567901235,
+          "blank_accuracy": 0.9088725490196078,
+          "wrong_filled": 0,
+          "solved_mask": "ffffff7ffaf7f6efef7f7fffef9fcfeffffbffffeffdbf6efbffffffffe7ff5ffdfff7fffefeffcffbf5c7f77bffffedfdfef95eefecffeff6d7fc5ffd7f7f7cffa74ffbfbdfebaffefffff6ffffbf6fe7fbddfebddfffd7ffffff4fd5dc3defe2dff66fbbeefeeffb7fffdbfffbbffefef7cefff9fffa5ddf6fffffdfde7ffbdffbffffdfdfdeff77effe3ffffdfffffffefffffd7efaf7ffffffceffeffffe7bfbafdfeff77fffdfbcdfff7fbf4fff7797f7ff76f7fffffdfbdfff6bffffbfffbefb7ff6effefff3afde6dfebff7bfeffbf5dffb7ee7dfff6fd5d7fffefffffddfbffdfff3ff6ff7ffabeffe75bff6dfdfcbfbfbfdfde1bfff"
+        },
+        "search": {
+          "exact": 2000,
+          "valid": 2000,
+          "cell_accuracy": 1.0,
+          "blank_accuracy": 1.0,
+          "wrong_filled": 0,
+          "solved_mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # What transfers when we program model weights?
 
-Working research manuscript · 4 December 2026
+Working research manuscript · 5 December 2026
 
 **Abstract.** Can a small change to a language model improve two tasks at once? A single calibrated rank-one update to Liquid LFM3-1.7B raised accuracy from 57.0% to 65.0% on passage questions and from 87.4% to 89.4% on movie reviews. An edit to a second model, Qwen2.5-1.5B, improved Firefox bug routing on two time periods, including a fresh sample where macro F1 rose from .541 to .566. We also tested what could run independently of either model. With 16 labeled reports, a CPU router initialized with parent-written weights reached .694 macro F1, compared with .468 when fitted from zero on identical features. Finally, a rank-32 bridge recovered 17.6% of the next-token loss increase caused by removing middle blocks in Qwen, 27.4% in SmolLM2 and 65.5% in Liquid. These results establish gains in joint task performance, low-label routing, and within-model repair. Prompt changes exposed the limits of the joint edit, and likelihood recovery did not restore robust temporal ordering. On 549 previously unused Firefox reports, a supervised bridge from Qwen into Liquid corrected 129 of Liquid’s routing errors and introduced 33. A simpler blend of the models’ answer scores achieved nearly the same macro F1 (.600 versus .603). On 610 previously unused 2022 titles, SmolLM2 routed poorly under the same prompt (.062). Feeding its final representation into Liquid achieved .605, compared with .378 for blending answers and .530 for a supervised Liquid-only correction. On a separate 634-title historical holdout, a fitted Qwen-only classifier scored .620 and a depth-selected Liquid-only correction .608, ahead of both cross-model bridges.
 
@@ -182,6 +182,10 @@ The shared-boundary entry comparison covers 31,183 Liquid positions, 28,515 Qwen
 Supplying actual SmolLM2 states at shared boundaries raised macro F1 from .127 to .195, correcting 18 decisions and breaking one (paired gain .068, 95% interval .037 to .100). For Qwen the change was .153 to .156, with six fixes and seven regressions (gain .002, interval −.024 to .029). Thus improving entry fidelity can recover some SmolLM2 routing performance. The native control shows that a substantial deficit persists independently of cross-model alignment. Rank, shrinkage and the hidden-state fitting objective remain confounded. A rank sweep on the native exit map would isolate one of those factors.
 
 Reproduce from the frozen transplant reports and adapters with `python -m examples.block_alignment <liquid-snapshot> <qwen-snapshot> <smollm2-snapshot>`. The runner checks that the calibration and test IDs match, the identity wrapper preserves every intact prediction and reloading both donor adapters reproduces every original hybrid prediction. [Diagnostic runner](../examples/block_alignment.py) · [Metrics and paired predictions](../results/block_transplant/alignment.json)
+
+## Transfer to open-ended generation and constraint solving
+
+A fitted rank-one vocabulary edit changed 159 of 160 held-out XSum summaries. Mean ROUGE-L moved from 20.13 to 20.16, a paired difference of +0.03 (95% interval −1.10 to +1.13). On the NCM Sudoku release, composing two authored constraint channels increased exact hard-board solves from 538 to 1,709 of 2,000, with zero incorrectly filled cells. Conventional backtracking solved all 2,000. The Sudoku result demonstrates the contribution of a known constraint rule. The XSum result leaves improvement over prompted generation open. [Benchmarks, methods, tables and reproduction](NCM_TASK_TRANSFER.md)
 
 ## Library design rationale
 
