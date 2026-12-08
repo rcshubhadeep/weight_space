@@ -1,5 +1,7 @@
 # Weight-space workbench
 
+**Try the library.** Write a standalone CPU classifier with a frontier LLM, fit a reversible edit to a pretrained language model, and compare both on your own labeled data. [Installation, examples and benchmark results](docs/LIBRARY_QUICKSTART.md)
+
 [Research report: Two tasks, one gradient-free weight edit](docs/GRADIENT_FREE_COMPOSITION.md)
 
 Experiments in specifying a behavior change, computing a small edit to a neural network, and testing what survives the edit. The current language-model experiments use LFM3-1.7B and a supervised, gradient-free rank-one solve. Applying the branch requires no external model or labeling service.

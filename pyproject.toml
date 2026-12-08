@@ -14,6 +14,16 @@ dependencies = [
 [tool.uv.sources]
 torch = { index = "pytorch-cuda" }
 
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["weight_space"]
+
+[project.scripts]
+weight-space = "weight_space.experiment:main"
+
 [[tool.uv.index]]
 name = "pytorch-cuda"
 url = "https://download.pytorch.org/whl/cu132"

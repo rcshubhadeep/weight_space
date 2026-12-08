@@ -1,6 +1,6 @@
 """Replace LFM3 blocks 10..13 and evaluate next-token prediction on BoolQ passages."""
 import argparse
-from contextlib import contextmanager
+from weight_space.layers import replace_layers
 import json
 from pathlib import Path
 import random
@@ -25,16 +25,8 @@ class Bridge(nn.Module):
         return (x.float() + bias + ((x.float() - center) @ encoder) @ decoder).to(x.dtype)
 
 
-@contextmanager
 def replace(layers, bridge, start=10, stop=14):
-    original = list(layers[start:stop])
-    try:
-        for i in range(start, stop):
-            layers[i] = bridge if i == start else Bridge()
-        yield
-    finally:
-        for i, layer in enumerate(original, start):
-            layers[i] = layer
+    return replace_layers(layers,start,[bridge]+[Bridge() for _ in range(start+1,stop)])
 
 
 def sample(texts, tokenizer, excluded):

@@ -2,6 +2,8 @@
 
 Design proposal, 2 December 2026. The code below is proposed Python syntax. Lab 01 remains the runnable starting point.
 
+The installable classification library now supports written child weights, numerical fitting, development-set strategy selection and reversible answer-row edits. Its quickstart includes working examples for your own data. [First milestone](LIBRARY_QUICKSTART.md)
+
 ## The first user story
 
 I want to recognize an ALERT outside quotes. I also want to see which token caused the decision, and reuse the quotation channel in another program. Start with symbolic tokens so we can check composition independently of tokenization and language understanding.
