@@ -44,22 +44,45 @@ The child candidates are the literal writer weights, ridge fits from zero or fro
 
 `WrittenChild.from_writer(task, labels, writer, origin=...)` accepts a callback to a model of your choice. `child.fit(records, solver=..., use_prior=..., penalty=...)` returns a new child. A custom solver takes a feature matrix, a target matrix, numeric prior weights and a penalty and returns feature-by-label weights. `read_jsonl` streams input records, while small-data fitting materializes the selected training sample. `select_strategy` accepts predictions from additional candidates and uses the same development criterion.
 
-For the LLM path, use the live model, its tokenizer and the exact prompt template used during fitting. Load an edit using the checkpoint and strength recorded in the run report:
+For the LLM path, start the notebook in the repository root or one of its subdirectories. Run the setup cell once per kernel. The saved SMS edit was fitted on the FP16 Qwen checkpoint, so load that precision on either device. [Runnable notebook](../notebooks/sms_saved_edit.ipynb)
 
 ```python
 import json
 from pathlib import Path
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
 from weight_space import AnswerEdit, capture_choices, classification_prompt
 
-run = Path("results/library_milestone/sms")
+cwd = Path.cwd()
+root = next(p for p in (cwd, *cwd.parents) if (p / "results/library_milestone/sms/report.json").is_file())
+checkpoint_dir = root / "artifacts/qwen2.5-1.5b-instruct"
+tokenizer = AutoTokenizer.from_pretrained(checkpoint_dir, local_files_only=True, padding_side="left")
+if tokenizer.pad_token_id is None:
+    tokenizer.pad_token = tokenizer.eos_token
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = AutoModelForCausalLM.from_pretrained(
+    checkpoint_dir, local_files_only=True, dtype=torch.float16
+).to(device).eval()
+
+run = root / "results/library_milestone/sms"
 report = json.loads((run / "report.json").read_text())
 edit = AnswerEdit.load(run / "edit.safetensors")
 settings = report["audit"]
-# Use the same checkpoint in eval mode and a left-padded tokenizer.
-prompts = [classification_prompt(tokenizer, report["labels"], "Claim your free cash prize")]
+```
+
+Change the messages and rerun this cell to compare the original model with the edited model.
+
+```python
+messages = ["We can double your money", "Claim your free cash prize"]
+labels = report["labels"]
+prompts = [classification_prompt(tokenizer, labels, message) for message in messages]
+_, before = capture_choices(model, tokenizer, prompts, edit.token_ids)
 with edit.installed(model, checkpoint=settings["checkpoint"], strength=settings["strength"]):
-    _, scores = capture_choices(model, tokenizer, prompts, edit.token_ids)
-labels = [report["labels"][i] for i in scores.argmax(axis=1)]
+    _, after = capture_choices(model, tokenizer, prompts, edit.token_ids)
+
+for message, a, b in zip(messages, before.argmax(1), after.argmax(1)):
+    print(f"{message!r}: original={labels[a]}, edited={labels[b]}")
 ```
 
 Installation clones the output head, writes the selected rows and restores the original head on context exit, including exceptions. Tied token embeddings keep their original weights. The edit file records the ordered token IDs, a digest of the source rows, checkpoint identifier and numeric delta. `edit.explain(hidden, logits, strength)` decomposes one captured answer decision into original logits and predicted changes. FP16 rounding can move a close decision, so the runner records a live-forward agreement count and uses the installed model for scores.
