@@ -14,6 +14,9 @@ from .language import AnswerEdit, answer_tokens, capture_choices, classification
 from .layers import FittedMap, LowRankMap, replace_layers
 from .generation import GenerationEdit
 from .grid_child import GridChild
+from .grid_program import GENERIC_CONV, GridProgram, architecture, fit, score
+from .llm import ChatClient, LLMError, Reply, load_env_file
+from .arc_writer import ReplayWriter, direct_answers, manual_writer, parse_reply, task_prompt, write_program
 from .edit_io import load_edit
 from .literal_answers import fit_label_edit, label_prompt_ids, score_labels
 
@@ -32,6 +35,21 @@ __all__ = [
     "AnswerEdit",
     "GenerationEdit",
     "GridChild",
+    "GridProgram",
+    "GENERIC_CONV",
+    "architecture",
+    "fit",
+    "score",
+    "ChatClient",
+    "LLMError",
+    "Reply",
+    "load_env_file",
+    "ReplayWriter",
+    "direct_answers",
+    "manual_writer",
+    "parse_reply",
+    "task_prompt",
+    "write_program",
     "load_edit",
     "fit_label_edit",
     "label_prompt_ids",

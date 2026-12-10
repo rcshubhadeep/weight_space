@@ -1,0 +1,75 @@
+{
+  "settings": {
+    "source": "artifacts/arc_agi/source.zip",
+    "split": "training",
+    "select": "smallest",
+    "n": null,
+    "include": [
+      "6150a2bd",
+      "e9afcf9a",
+      "5582e5ca",
+      "d037b0a7",
+      "0d3d703e",
+      "25d8a9c8",
+      "3c9b0459",
+      "74dd1130",
+      "9565186b",
+      "a85d4709",
+      "ed36ccf7",
+      "d511f180"
+    ],
+    "exclude": [],
+    "writer": "replay:C:/Users/shubh/AppData/Local/Temp/claude/s/369447397903/scratchpad/arc_pilot/replies"
+  },
+  "options": {
+    "rounds": 1,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "fit_steps": 400
+  },
+  "tasks": [
+    "6150a2bd",
+    "e9afcf9a",
+    "5582e5ca",
+    "d037b0a7",
+    "0d3d703e",
+    "25d8a9c8",
+    "3c9b0459",
+    "74dd1130",
+    "9565186b",
+    "a85d4709",
+    "ed36ccf7",
+    "d511f180"
+  ],
+  "sha256": {
+    "6150a2bd": "ee8fb3115ca58c61089bb04e81459735b0cedf5707077cb435dc371f88df7f66",
+    "e9afcf9a": "73f933c14caa63eda50d002f0f579445cfffc639d2896bd660e78144c555f24b",
+    "5582e5ca": "078a2e47aebcc8f8060312107dc22abde57fc73a632cde723b1e2c73f4ebbaea",
+    "d037b0a7": "e988cd346eefb7085d3eb3be37d37a3b4b9f04d3cff9e2595a5b55434a8fec9b",
+    "0d3d703e": "2f973e8ba82c693bb2745c27cf7bb99f903aca27571de1333bc7a36f47c85865",
+    "25d8a9c8": "9bafd27d237f35b82c78a7ab01397ca754e5d639d0909e4b9fe7618fe3c52287",
+    "3c9b0459": "5f71ebc352e3d8264efe8d10ce7eb0605ffe38fb4b6f94d359e091624af6f826",
+    "74dd1130": "8d3ebbcc2a8370e659f55ea488f3885d954ce98e540f41191963d7f4e8e1c66c",
+    "9565186b": "aeb017f2cb3e61fb47789d9f184828737a374b352086ab717da4e5a7555af82e",
+    "a85d4709": "84e609da4a68d78b10831804a31bf828b61aca3d9b13dfe39d90c4be760423a8",
+    "ed36ccf7": "76cf3bd286516cb7749c4a342030807bd09838cc157fc720e0c9f2d3272f46b9",
+    "d511f180": "9986aa600b54fb31ff6c3a649299d2a6487e6d38afbbcdda40717b59763fe6f9"
+  },
+  "paths": {
+    "6150a2bd": "ARC-AGI-master/data/training/6150a2bd.json",
+    "e9afcf9a": "ARC-AGI-master/data/training/e9afcf9a.json",
+    "5582e5ca": "ARC-AGI-master/data/training/5582e5ca.json",
+    "d037b0a7": "ARC-AGI-master/data/training/d037b0a7.json",
+    "0d3d703e": "ARC-AGI-master/data/training/0d3d703e.json",
+    "25d8a9c8": "ARC-AGI-master/data/training/25d8a9c8.json",
+    "3c9b0459": "ARC-AGI-master/data/training/3c9b0459.json",
+    "74dd1130": "ARC-AGI-master/data/training/74dd1130.json",
+    "9565186b": "ARC-AGI-master/data/training/9565186b.json",
+    "a85d4709": "ARC-AGI-master/data/training/a85d4709.json",
+    "ed36ccf7": "ARC-AGI-master/data/training/ed36ccf7.json",
+    "d511f180": "ARC-AGI-master/data/training/d511f180.json"
+  }
+}

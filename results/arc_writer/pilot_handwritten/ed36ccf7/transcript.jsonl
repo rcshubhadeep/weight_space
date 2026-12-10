@@ -1,0 +1,1 @@
+{"round": 0, "role": "assistant", "content": "{\"transformation\": \"rotate 90 degrees counterclockwise\", \"program\": [{\"op\": \"geometric\", \"kind\": \"rot90\"}]}", "train": {"exact": 4, "pairs": 4, "cells": 36, "total_cells": 36}}

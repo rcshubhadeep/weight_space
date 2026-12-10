@@ -1,0 +1,1 @@
+{"transformation": "rotate 90 degrees counterclockwise", "program": [{"op": "geometric", "kind": "rot90"}]}

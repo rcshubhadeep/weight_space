@@ -1,0 +1,25 @@
+{
+  "tasks": 12,
+  "written": {
+    "solved": 12,
+    "of": 12
+  },
+  "written_finetune": {
+    "solved": 12,
+    "of": 12
+  },
+  "same_architecture": {
+    "mean_solved": 8.33,
+    "any_seed": 9,
+    "of": 12
+  },
+  "generic_conv": {
+    "mean_solved": 1.0,
+    "any_seed": 1,
+    "of": 12
+  },
+  "written_parameter_free": {
+    "programs": 4,
+    "solved": 4
+  }
+}

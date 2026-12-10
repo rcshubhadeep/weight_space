@@ -144,6 +144,10 @@ For the larger run we froze the selection rule before viewing the worked example
 
 The two consistent children implement color substitutions. The uniform-row child passed its single test grid despite missing three demonstrations. A single 3×3 convolution can see a cell's immediate neighborhood. Some transformations require information beyond it. Failed written attempts on these instances do not prove architectural impossibility for each instance. [Per-grid predictions](results/arc_cohort/report.json) · [Replay program](examples/arc_cohort.py)
 
+### LLM-written architectures
+
+The repository now calls a writer model itself, through OpenRouter or any OpenAI-compatible endpoint. Put `OPENROUTER_API_KEY` in `.env` and run `python -m weight_space.arc`. The writer picks primitives (rotations, tiling, global and row features, sparse convolutions) and writes every weight from the worked pairs. It may revise after seeing results on those pairs only. Each run compares the written network with gradient descent on the same architecture, a generic conv net, and the writer's own direct answer. In a hand-written pilot on the same 12 tasks, written programs solved 12/12. Gradient descent on the written architectures solved 8.3 on average, and a generic conv net solved 1. Four of those programs need no weights. [Setup, library use and caveats](docs/ARC_WRITER.md)
+
 To replay the cohort, download the [official source archive](https://codeload.github.com/fchollet/ARC-AGI/zip/refs/heads/master) to `artifacts/arc_agi/source.zip` and run `python -m examples.arc_cohort`. The runner checks every selected puzzle against its frozen content hash and verifies that each numeric writer file reconstructs its saved child.
 
 ## Database schema experiment
@@ -160,4 +164,4 @@ To reproduce, download [concert_singer](https://huggingface.co/datasets/target-b
 
 Run `python -m unittest discover -s tests -v` for library checks and `python scripts/verify_evidence.py` for the original frozen snapshot. Several reports reuse datasets or prompts. Treat those runs as diagnostics or controls where indicated.
 
-This is ongoing research. The fixed-architecture ARC cohort is closed. Our next weight experiment asks whether installing the matching schema adapter improves executable queries over a swapped adapter and how it compares with providing the schema in the prompt.
+This is ongoing research. The fixed-architecture ARC cohort is closed. The current experiment has an LLM writer choose the architecture as well as the weights, on a frozen ARC selection, against gradient descent on the same architecture. See [docs/ARC_WRITER.md](docs/ARC_WRITER.md).

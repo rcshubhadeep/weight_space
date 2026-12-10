@@ -23,6 +23,7 @@ packages = ["weight_space"]
 
 [project.scripts]
 weight-space = "weight_space.experiment:main"
+weight-space-arc = "weight_space.arc:main"
 
 [[tool.uv.index]]
 name = "pytorch-cuda"
