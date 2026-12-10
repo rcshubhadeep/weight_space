@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 
 from .language import AnswerEdit, answer_tokens, capture_choices, classification_prompt
+from .edit_io import load_edit
 from .strategies import (
     WrittenChild,
     evaluate_labels,
@@ -88,9 +89,6 @@ def experiment(data, child_path, out, model_path=None, device="cpu", checkpoint=
             [labels.index(v) for v in gold("train")],
             checkpoint=checkpoint,
         )
-        edit.save(out / "edit.safetensors")
-        edit = AnswerEdit.load(out / "edit.safetensors")
-
         def choices(scores):
             return [labels[i] for i in scores.argmax(1)]
 
@@ -107,6 +105,8 @@ def experiment(data, child_path, out, model_path=None, device="cpu", checkpoint=
             gold("dev"), {k: p for k, p in model_dev.items() if k != "intact"}, labels
         )
         families["llm"] = best
+        edit.selected(labels, strengths[best]).save(out / "edit.safetensors")
+        edit = load_edit(out / "edit.safetensors")
         tx, tb = capture("test")
         test["intact"] = choices(tb)
         with edit.installed(
@@ -116,6 +116,8 @@ def experiment(data, child_path, out, model_path=None, device="cpu", checkpoint=
         test[best_edit] = choices(actual)
         audit = {
             "edit": best_edit,
+            "saved_strategy": best,
+            "saved_strength": edit.strength,
             "strength": strengths[best_edit],
             "checkpoint": checkpoint,
             "token_ids": tokens,

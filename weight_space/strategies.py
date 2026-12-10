@@ -13,7 +13,7 @@ class Record:
     label: str
 
 
-def read_jsonl(path):
+def read_jsonl(path, label_name="label"):
     """Yield labeled records without loading a file into memory."""
     with Path(path).open(encoding="utf-8-sig") as stream:
         for number, line in enumerate(stream, 1):
@@ -21,7 +21,7 @@ def read_jsonl(path):
                 continue
             try:
                 obj = json.loads(line)
-                text, label = obj["text"], obj["label"]
+                text, label = obj["text"], obj[label_name]
                 if not isinstance(text, str) or not isinstance(label, str):
                     raise ValueError
                 yield Record(text, label)

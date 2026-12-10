@@ -3,15 +3,15 @@
 import hashlib
 import json
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import torch
 from safetensors import safe_open
-from safetensors.torch import save_file
 from torch import nn
 
 from .strategies import ridge_weights
+from .edit_io import save_tensors
 
 
 def classification_prompt(tokenizer, labels, text):
@@ -90,6 +90,34 @@ class AnswerEdit:
     delta: torch.Tensor
     source_digest: str
     checkpoint: str
+    labels: tuple = ()
+    strength: float = 1.0
+    answer_sequences: tuple = ()
+
+    def __post_init__(self):
+        if not np.isfinite(self.strength):
+            raise ValueError("Edit strength must be finite")
+        if self.answer_sequences and (
+            len(self.answer_sequences) != len(self.labels)
+            or any(not seq for seq in self.answer_sequences)
+            or len(set(self.answer_sequences)) != len(self.answer_sequences)
+            or set(self.token_ids) != {t for seq in self.answer_sequences for t in seq}
+        ):
+            raise ValueError("Invalid literal answer sequences")
+        if self.labels and (
+            len(self.labels) != len(self.answer_sequences or self.token_ids)
+            or any(not isinstance(label, str) or not label for label in self.labels)
+            or len(set(self.labels)) != len(self.labels)
+        ):
+            raise ValueError("Supply one distinct label per answer")
+
+    def selected(self, labels, strength):
+        """Bind a fitted correction to an ordered task and deployment strength."""
+        if not labels:
+            raise ValueError("Supply the task's ordered labels")
+        if self.answer_sequences and tuple(labels) != self.labels:
+            raise ValueError("Keep the label order used to fit the literal answers")
+        return replace(self, labels=tuple(labels), strength=float(strength))
 
     @classmethod
     def fit(
@@ -139,10 +167,11 @@ class AnswerEdit:
             checkpoint,
         )
 
-    def scores(self, hidden, logits, strength=1.0):
+    def scores(self, hidden, logits, strength=None):
+        strength = self.strength if strength is None else strength
         return logits + strength * (hidden @ self.delta.cpu().numpy().T)
 
-    def explain(self, hidden, logits, strength=1.0):
+    def explain(self, hidden, logits, strength=None):
         """Show predicted changes to each answer logit for one captured prompt."""
         hidden, logits = np.asarray(hidden), np.asarray(logits)
         if hidden.shape != (self.delta.shape[1],) or logits.shape != (
@@ -161,9 +190,10 @@ class AnswerEdit:
         ]
 
     @contextmanager
-    def installed(self, model, *, checkpoint, strength=1.0):
+    def installed(self, model, *, checkpoint, strength=None):
         """Install an independent decoding head, including when input/output weights are tied."""
         head = model.get_output_embeddings()
+        strength = self.strength if strength is None else strength
         ids = list(self.token_ids)
         if (
             checkpoint != self.checkpoint
@@ -174,6 +204,9 @@ class AnswerEdit:
             or row_digest(head.weight, ids) != self.source_digest
         ):
             raise ValueError("Edit and target head are incompatible")
+        if strength == 0:
+            yield model
+            return
         replacement = nn.Linear(
             head.in_features,
             head.out_features,
@@ -192,10 +225,14 @@ class AnswerEdit:
             model.set_output_embeddings(head)
 
     def save(self, path):
-        save_file(
+        save_tensors(
+            path,
             {"delta": self.delta.cpu().contiguous()},
-            str(path),
             metadata={
+                "format": "literal-answer-edit-v1" if self.answer_sequences else "answer-edit-v1",
+                "answer_sequences": json.dumps(self.answer_sequences),
+                "labels": json.dumps(self.labels),
+                "strength": json.dumps(self.strength),
                 "token_ids": json.dumps(self.token_ids),
                 "source_digest": self.source_digest,
                 "checkpoint": self.checkpoint,
@@ -205,10 +242,17 @@ class AnswerEdit:
     @classmethod
     def load(cls, path):
         with safe_open(str(path), framework="pt") as f:
-            m = f.metadata()
-            return cls(
-                tuple(json.loads(m["token_ids"])),
-                f.get_tensor("delta"),
-                m["source_digest"],
-                m["checkpoint"],
-            )
+            return cls._from_file(f)
+
+    @classmethod
+    def _from_file(cls, f):
+        m = f.metadata() or {}
+        if m.get("format") not in (None, "answer-edit-v1", "literal-answer-edit-v1") or "token_ids" not in m:
+            raise ValueError("Unsupported answer edit format")
+        return cls(
+            tuple(json.loads(m["token_ids"])), f.get_tensor("delta"),
+            m["source_digest"], m["checkpoint"],
+            tuple(json.loads(m["labels"])) if "format" in m else (),
+            json.loads(m["strength"]) if "format" in m else 1.0,
+            tuple(map(tuple, json.loads(m["answer_sequences"]))) if m.get("format") == "literal-answer-edit-v1" else (),
+        )

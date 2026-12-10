@@ -1,0 +1,360 @@
+{
+  "6150a2bd": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 2,
+    "child_predictions": [
+      [
+        [
+          8,
+          0,
+          8
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          8
+        ]
+      ]
+    ]
+  },
+  "e9afcf9a": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 2,
+    "child_predictions": [
+      [
+        [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ]
+    ]
+  },
+  "5582e5ca": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 3,
+    "child_predictions": [
+      [
+        [
+          8,
+          6,
+          6
+        ],
+        [
+          8,
+          8,
+          6
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  "d037b0a7": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 3,
+    "child_predictions": [
+      [
+        [
+          4,
+          0,
+          8
+        ],
+        [
+          4,
+          0,
+          8
+        ],
+        [
+          0,
+          7,
+          0
+        ]
+      ]
+    ]
+  },
+  "0d3d703e": {
+    "direct": [
+      true
+    ],
+    "written": [
+      true
+    ],
+    "child_training_exact": 4,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          9,
+          5,
+          4
+        ],
+        [
+          9,
+          5,
+          4
+        ],
+        [
+          9,
+          5,
+          4
+        ]
+      ]
+    ]
+  },
+  "25d8a9c8": {
+    "direct": [
+      true
+    ],
+    "written": [
+      true
+    ],
+    "child_training_exact": 1,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ]
+    ]
+  },
+  "3c9b0459": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          6,
+          4,
+          6
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          4,
+          6
+        ]
+      ]
+    ]
+  },
+  "74dd1130": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          4,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          4,
+          3,
+          4
+        ]
+      ]
+    ]
+  },
+  "9565186b": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ]
+    ]
+  },
+  "a85d4709": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 2,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "ed36ccf7": {
+    "direct": [
+      true
+    ],
+    "written": [
+      false
+    ],
+    "child_training_exact": 0,
+    "training_pairs": 4,
+    "child_predictions": [
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  "d511f180": {
+    "direct": [
+      true
+    ],
+    "written": [
+      true
+    ],
+    "child_training_exact": 3,
+    "training_pairs": 3,
+    "child_predictions": [
+      [
+        [
+          5,
+          5,
+          4,
+          8
+        ],
+        [
+          3,
+          5,
+          7,
+          8
+        ],
+        [
+          3,
+          7,
+          1,
+          9
+        ],
+        [
+          6,
+          4,
+          5,
+          5
+        ]
+      ]
+    ]
+  }
+}

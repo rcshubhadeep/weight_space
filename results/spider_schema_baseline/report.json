@@ -1,0 +1,183 @@
+{
+  "concert_singer": {
+    "database_sha256": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+    "cases": [
+      {
+        "question": "How many concert venues are there?",
+        "reference": "SELECT COUNT(*) FROM stadium",
+        "expected": [
+          [
+            9
+          ]
+        ],
+        "no_schema": {
+          "raw": "```sql\nSELECT COUNT(*) FROM ConcertVenues;\n```",
+          "correct": false,
+          "error": "no such table: ConcertVenues"
+        },
+        "schema": {
+          "raw": "```sql\nSELECT COUNT(Stadium_ID) FROM stadium;\n```",
+          "correct": true,
+          "error": null
+        }
+      },
+      {
+        "question": "List venue names in descending capacity, breaking ties by name.",
+        "reference": "SELECT Name FROM stadium ORDER BY Capacity DESC, Name",
+        "expected": [
+          [
+            "Hampden Park"
+          ],
+          [
+            "Somerset Park"
+          ],
+          [
+            "Stark's Park"
+          ],
+          [
+            "Gayfield Park"
+          ],
+          [
+            "Balmoor"
+          ],
+          [
+            "Glebe Park"
+          ],
+          [
+            "Forthbank Stadium"
+          ],
+          [
+            "Recreation Park"
+          ],
+          [
+            "Bayview Stadium"
+          ]
+        ],
+        "no_schema": {
+          "raw": "```sql\nSELECT venue_name \nFROM venues \nORDER BY capacity DESC, venue_name ASC;\n```",
+          "correct": false,
+          "error": "no such table: venues"
+        },
+        "schema": {
+          "raw": "```sql\nSELECT Stadium.Name \nFROM stadium AS S \nORDER BY S.Capacity DESC;\n```",
+          "correct": false,
+          "error": "no such column: Stadium.Name"
+        }
+      },
+      {
+        "question": "List each concert name and its venue name, sorted by concert ID.",
+        "reference": "SELECT c.concert_Name, s.Name FROM concert c JOIN stadium s ON c.Stadium_ID=s.Stadium_ID ORDER BY c.concert_ID",
+        "expected": [
+          [
+            "Auditions",
+            "Stark's Park"
+          ],
+          [
+            "Super bootcamp",
+            "Somerset Park"
+          ],
+          [
+            "Home Visits",
+            "Somerset Park"
+          ],
+          [
+            "Week 1",
+            "Glebe Park"
+          ],
+          [
+            "Week 1",
+            "Balmoor"
+          ],
+          [
+            "Week 2",
+            "Recreation Park"
+          ]
+        ],
+        "no_schema": {
+          "raw": "```sql\nSELECT ConcertName, VenueName FROM Concerts;\n```",
+          "correct": false,
+          "error": "no such table: Concerts"
+        },
+        "schema": {
+          "raw": "```sql\nSELECT c.concert_Name, s.Name AS Stadium_Name \nFROM concert c \nJOIN stadium s ON c.Stadium_ID = s.Stadium_ID \nORDER BY c.concert_ID;\n```",
+          "correct": true,
+          "error": null
+        }
+      }
+    ]
+  },
+  "pets_1": {
+    "database_sha256": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+    "cases": [
+      {
+        "question": "How many pet ownership records are there?",
+        "reference": "SELECT COUNT(*) FROM Has_Pet",
+        "expected": [
+          [
+            3
+          ]
+        ],
+        "no_schema": {
+          "raw": "```sql\nSELECT COUNT(*) FROM pet_ownership;\n```",
+          "correct": false,
+          "error": "no such table: pet_ownership"
+        },
+        "schema": {
+          "raw": "```sql\nSELECT COUNT(*) FROM Has_Pet;\n```",
+          "correct": true,
+          "error": null
+        }
+      },
+      {
+        "question": "List the distinct types of pet in alphabetical order.",
+        "reference": "SELECT DISTINCT PetType FROM Pets ORDER BY PetType",
+        "expected": [
+          [
+            "cat"
+          ],
+          [
+            "dog"
+          ]
+        ],
+        "no_schema": {
+          "raw": "```sql\nSELECT DISTINCT type FROM pets ORDER BY type ASC;\n```",
+          "correct": false,
+          "error": "no such column: type"
+        },
+        "schema": {
+          "raw": "```sql\nSELECT DISTINCT PetType FROM Pets ORDER BY PetType ASC;\n```",
+          "correct": true,
+          "error": null
+        }
+      },
+      {
+        "question": "List the surname of each student and type of each pet they own, ordered by student ID then pet ID.",
+        "reference": "SELECT s.LName, p.PetType FROM Student s JOIN Has_Pet h ON s.StuID=h.StuID JOIN Pets p ON h.PetID=p.PetID ORDER BY s.StuID,p.PetID",
+        "expected": [
+          [
+            "Smith",
+            "cat"
+          ],
+          [
+            "Kim",
+            "dog"
+          ],
+          [
+            "Kim",
+            "dog"
+          ]
+        ],
+        "no_schema": {
+          "raw": "```sql\nSELECT Surname, PetType \nFROM Students \nORDER BY StudentID, PetID;\n```",
+          "correct": false,
+          "error": "no such table: Students"
+        },
+        "schema": {
+          "raw": "```sql\nSELECT S.Fname AS Surname, P.PetType FROM Students S \nJOIN Has_Pet HP ON S.StuID = HP.StuID \nJOIN Pets P ON HP.PetID = P.PetID \nORDER BY S.StuID, P.PetID;\n```",
+          "correct": false,
+          "error": "no such table: Students"
+        }
+      }
+    ]
+  }
+}

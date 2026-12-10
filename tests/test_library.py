@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from safetensors.torch import save_file
 from torch import nn
 
 from examples.triage_children import (
@@ -18,6 +19,8 @@ from examples.triage_children import (
 )
 from weight_space import (
     AnswerEdit,
+    GenerationEdit,
+    load_edit,
     LowRankMap,
     WrittenChild,
     replace_layers,
@@ -66,8 +69,17 @@ class LibraryTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "edit.safetensors"
-            edit.save(path)
-            edit = AnswerEdit.load(path)
+            save_file({"delta": edit.delta.contiguous()}, str(path), metadata={
+                "token_ids": "[1,4]", "source_digest": edit.source_digest, "checkpoint": "test"
+            })
+            legacy = load_edit(path)
+            self.assertEqual((legacy.labels, legacy.strength), ((), 1.0))
+            edit.selected(["alpha", "beta"], 0.25).save(path)
+            edit = load_edit(path)
+            self.assertEqual((edit.labels, edit.strength), (("alpha", "beta"), 0.25))
+            np.testing.assert_allclose(edit.scores(x.numpy(), logits), legacy.scores(x.numpy(), logits, 0.25))
+            with edit.selected(edit.labels, 0).installed(model, checkpoint="test"):
+                self.assertIs(model.head, head)
             with self.assertRaisesRegex(RuntimeError, "abort"):
                 with edit.installed(model, checkpoint="test"):
                     np.testing.assert_allclose(
@@ -82,6 +94,21 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             with edit.installed(model, checkpoint="other"):
                 pass
+
+        # The factorized readout must match a dense rank-one weight plus bias update.
+        generation = GenerationEdit(torch.arange(6.0), torch.arange(3.0), "test", 0.5, "Summarize.")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "edit.safetensors"
+            generation.save(path)
+            restored = load_edit(path)
+            self.assertEqual(restored.instruction, generation.instruction)
+            with restored.installed(model, checkpoint="test"):
+                expected = nn.functional.linear(
+                    x, head.weight + 0.5 * torch.outer(generation.direction, generation.key),
+                    0.5 * generation.direction,
+                )
+                torch.testing.assert_close(model.head(x), expected)
+        self.assertIs(model.head, head)
 
     def test_layer_restoration_and_development_tie(self):
         modules = nn.ModuleList([nn.Identity(), nn.Identity()])

@@ -11,7 +11,7 @@ import pyarrow.parquet as pq
 from rouge_score.rouge_scorer import RougeScorer
 from safetensors.torch import save_file
 import torch
-from torch import nn
+from weight_space.generation import RankOneReadout
 
 from examples.family import Teacher
 
@@ -36,9 +36,9 @@ def sample(path, count, seed):
     return rows
 
 
-def inputs(tok, row):
+def inputs(tok, row, instruction=INSTRUCTION):
     article = tok.encode(row["document"], add_special_tokens=False)[:512]
-    text = INSTRUCTION + "\n\n" + tok.decode(article, clean_up_tokenization_spaces=False)
+    text = instruction + "\n\n" + tok.decode(article, clean_up_tokenization_spaces=False)
     return tok.apply_chat_template([dict(role="user",content=text)], tokenize=False, add_generation_prompt=True)
 
 
@@ -76,32 +76,22 @@ def fit(net, tok, rows):
     return direction,key,len(y)
 
 
-class Readout(nn.Module):
-    def __init__(self,head,direction,key,strength):
-        super().__init__()
-        self.head,self.direction,self.key,self.strength=head,direction,key,strength
-
-    def forward(self,h):
-        gain = 1. if self.key is None else (1.+h.float()@self.key).unsqueeze(-1)
-        return self.head(h).float()+self.strength*gain*self.direction
-
-
 @contextmanager
 def installed(net,direction,key,strength):
     original=net.get_output_embeddings()
     if strength:
-        net.set_output_embeddings(Readout(original,direction,key,strength))
+        net.set_output_embeddings(RankOneReadout(original,direction,key,strength))
     try:
         yield
     finally:
         net.set_output_embeddings(original)
 
 
-def generate(net,tok,rows):
+def generate(net,tok,rows,instruction=INSTRUCTION):
     outputs=[]
     for start in range(0,len(rows),8):
-        texts=[inputs(tok,r) for r in rows[start:start+8]]
-        batch=tok(texts,add_special_tokens=False,padding=True,return_tensors="pt").to("cuda")
+        texts=[inputs(tok,r,instruction) for r in rows[start:start+8]]
+        batch=tok(texts,add_special_tokens=False,padding=True,return_tensors="pt").to(net.get_input_embeddings().weight.device)
         ids=net.generate(**batch,do_sample=False,max_new_tokens=64,pad_token_id=tok.pad_token_id)
         outputs.extend(tok.batch_decode(ids[:,batch.input_ids.shape[1]:],skip_special_tokens=True))
     return [s.strip() for s in outputs]

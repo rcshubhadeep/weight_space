@@ -2,6 +2,8 @@
 
 Bring a small labeled text dataset and ask two questions. Can a writer give a standalone CPU classifier useful weights? Can fitting a few answer rows improve an existing language model on the same decisions? The development split chooses a strategy. The test split measures that choice and shows which examples changed.
 
+For an executable walkthrough, open [Fit and test a reversible Qwen edit](../notebooks/frozen_model_edits.ipynb). It starts with a frozen checkpoint and labeled news stories and ends with a saved edit, a held-out comparison, and examples of changed decisions.
+
 ## Try a saved child immediately
 
 From the repository root, install the package in your Python environment with `python -m pip install -e .`, or use `uv sync` in the project's CUDA environment. Then run:
@@ -47,15 +49,14 @@ The child candidates are the literal writer weights, ridge fits from zero or fro
 For the LLM path, start the notebook in the repository root or one of its subdirectories. Run the setup cell once per kernel. The saved SMS edit was fitted on the FP16 Qwen checkpoint, so load that precision on either device. [Runnable notebook](../notebooks/sms_saved_edit.ipynb)
 
 ```python
-import json
 from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from weight_space import AnswerEdit, capture_choices, classification_prompt
+from weight_space import load_edit, capture_choices, classification_prompt
 
 cwd = Path.cwd()
-root = next(p for p in (cwd, *cwd.parents) if (p / "results/library_milestone/sms/report.json").is_file())
+root = next(p for p in (cwd, *cwd.parents) if (p / "results/library_milestone/sms/edit.safetensors").is_file())
 checkpoint_dir = root / "artifacts/qwen2.5-1.5b-instruct"
 tokenizer = AutoTokenizer.from_pretrained(checkpoint_dir, local_files_only=True, padding_side="left")
 if tokenizer.pad_token_id is None:
@@ -66,26 +67,36 @@ model = AutoModelForCausalLM.from_pretrained(
 ).to(device).eval()
 
 run = root / "results/library_milestone/sms"
-report = json.loads((run / "report.json").read_text())
-edit = AnswerEdit.load(run / "edit.safetensors")
-settings = report["audit"]
+edit = load_edit(run / "edit.safetensors")
+revision = (checkpoint_dir / ".cache/huggingface/download/model.safetensors.metadata").read_text().splitlines()[0]
+checkpoint = f"Qwen2.5-1.5B-Instruct@{revision}"
 ```
 
 Change the messages and rerun this cell to compare the original model with the edited model.
 
 ```python
 messages = ["We can double your money", "Claim your free cash prize"]
-labels = report["labels"]
+labels = edit.labels
 prompts = [classification_prompt(tokenizer, labels, message) for message in messages]
 _, before = capture_choices(model, tokenizer, prompts, edit.token_ids)
-with edit.installed(model, checkpoint=settings["checkpoint"], strength=settings["strength"]):
+with edit.installed(model, checkpoint=checkpoint):
     _, after = capture_choices(model, tokenizer, prompts, edit.token_ids)
 
 for message, a, b in zip(messages, before.argmax(1), after.argmax(1)):
     print(f"{message!r}: original={labels[a]}, edited={labels[b]}")
 ```
 
-Installation clones the output head, writes the selected rows and restores the original head on context exit, including exceptions. Tied token embeddings keep their original weights. The edit file records the ordered token IDs, a digest of the source rows, checkpoint identifier and numeric delta. `edit.explain(hidden, logits, strength)` decomposes one captured answer decision into original logits and predicted changes. FP16 rounding can move a close decision, so the runner records a live-forward agreement count and uses the installed model for scores.
+### Save a selected Weight Edit
+
+`fitted.selected(labels, strength).save(path)` writes the ordered labels, answer token IDs, source-row digest, checkpoint, selected strength and weight correction to one safetensors file. `load_edit(path)` restores them together. Supply the identity of the checkpoint you actually loaded when calling `installed`. The strength defaults to the saved choice in installation, score replay and explanations. A selected strength of zero keeps the original head active. Legacy answer edits still load with empty labels and unit strength. To upgrade one, take the label order and deployment strength from its original experiment and call `selected(...).save(...)`.
+
+Installation of a nonzero answer edit clones the output head, writes the selected rows and restores the original on context exit, including exceptions. Tied input embeddings keep their original weights. FP16 rounding can move a close decision, so the runner scores the installed model.
+
+### Generate a news summary
+
+The same `save`, `load_edit` and `installed` operations work for an affine rank-one generation edit. The artifact stores two fitted vectors, strength, checkpoint and task instruction. For each generated token, the edit adds `strength * (1 + hidden @ key) * direction` to Qwen's vocabulary logits. The frozen model still performs ordinary autoregressive decoding. The example runner supplies the Qwen chat template, 512-token article limit, greedy decoding and 64-token output limit.
+
+Run `python -m examples.xsum_weight_edit` from the repository root with the local Qwen and XSum snapshots, PyArrow and rouge-score installed. The example fits on 32 articles, chooses among strengths 0, 0.5 and 1 by validation ROUGE-L on 16 articles, saves the choice and reloads it for evaluation. On 48 fresh test articles, strength 0.5 changed every summary. ROUGE-L moved from 20.82 to 20.72. ROUGE-2 rose from 7.54 to 7.97. This run establishes a working generation path. It provides no evidence of a held-out gain on the selection metric. [Run and predictions](../results/xsum_weight_edit/report.json) · [Snapshot setup](NCM_TASK_TRANSFER.md)
 
 For layer experiments, `LowRankMap(x, y, rank=..., penalty=...)` fits a transform from paired activation matrices, and `replace_layers(layers, start, replacements)` installs modules for a scoped evaluation. The existing whole-block runners use these same primitives. Candidate layer selection and tokenizer alignment remain experiment-specific.
 
