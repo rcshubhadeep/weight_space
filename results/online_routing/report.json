@@ -1,0 +1,48 @@
+{
+  "correct_per_16": {
+    "frozen": [
+      16,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "ridge": [
+      16,
+      8,
+      8,
+      12,
+      12,
+      12
+    ],
+    "contest": [
+      16,
+      8,
+      8,
+      12,
+      12,
+      12
+    ]
+  },
+  "ridge": [
+    {
+      "version": 1,
+      "chosen": "ridge",
+      "correct": {
+        "active": 8,
+        "ridge": 12
+      }
+    }
+  ],
+  "contest": [
+    {
+      "version": 1,
+      "chosen": "ridge",
+      "correct": {
+        "active": 8,
+        "ridge": 12
+      }
+    }
+  ]
+}

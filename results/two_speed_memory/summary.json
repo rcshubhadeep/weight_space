@@ -1,0 +1,339 @@
+{
+  "digest": "2012938aedfc030e8165d6c62721f2731ea635a0671036e78abb2433ec9d23c6",
+  "program_bytes": 8792,
+  "infer_ms": 0.4322,
+  "num_detectors_final": 36,
+  "version_final": 9,
+  "supersessions": [
+    {
+      "step": 82,
+      "from_action": "Q4LM",
+      "to_action": "Q2XR",
+      "support": 3,
+      "version": 2,
+      "num_detectors": 29
+    },
+    {
+      "step": 100,
+      "from_action": "Q2XR",
+      "to_action": "Q7KP",
+      "support": 3,
+      "version": 3,
+      "num_detectors": 35
+    },
+    {
+      "step": 168,
+      "from_action": "Q7KP",
+      "to_action": "Q2XR",
+      "support": 3,
+      "version": 4,
+      "num_detectors": 36
+    },
+    {
+      "step": 175,
+      "from_action": "Q7KP",
+      "to_action": "Q9VT",
+      "support": 3,
+      "version": 5,
+      "num_detectors": 36
+    },
+    {
+      "step": 187,
+      "from_action": "Q4LM",
+      "to_action": "Q9VT",
+      "support": 3,
+      "version": 6,
+      "num_detectors": 36
+    },
+    {
+      "step": 209,
+      "from_action": "Q7KP",
+      "to_action": "Q9VT",
+      "support": 3,
+      "version": 7,
+      "num_detectors": 36
+    },
+    {
+      "step": 211,
+      "from_action": "Q2XR",
+      "to_action": "Q9VT",
+      "support": 3,
+      "version": 8,
+      "num_detectors": 36
+    },
+    {
+      "step": 256,
+      "from_action": "Q2XR",
+      "to_action": "Q9VT",
+      "support": 3,
+      "version": 9,
+      "num_detectors": 36
+    }
+  ],
+  "two_speed_status_counts": {
+    "refined_boundary": 64,
+    "buffered_surprise": 30,
+    "superseded": 7,
+    "confirmed": 123
+  },
+  "accuracy": {
+    "all_224": {
+      "n": 224,
+      "hits": {
+        "frequency": 103,
+        "lexical": 116,
+        "knn": 108,
+        "inc_ridge": 112,
+        "rec_fast": 115,
+        "rec_slow": 116,
+        "policy_memlet": 89,
+        "two_speed_linear": 115,
+        "two_speed": 123
+      },
+      "pct": {
+        "frequency": 46.0,
+        "lexical": 51.8,
+        "knn": 48.2,
+        "inc_ridge": 50.0,
+        "rec_fast": 51.3,
+        "rec_slow": 51.8,
+        "policy_memlet": 39.7,
+        "two_speed_linear": 51.3,
+        "two_speed": 54.9
+      }
+    },
+    "policy_non_outlier_218": {
+      "n": 218,
+      "hits": {
+        "frequency": 102,
+        "lexical": 116,
+        "knn": 107,
+        "inc_ridge": 111,
+        "rec_fast": 113,
+        "rec_slow": 116,
+        "policy_memlet": 88,
+        "two_speed_linear": 113,
+        "two_speed": 122
+      },
+      "pct": {
+        "frequency": 46.8,
+        "lexical": 53.2,
+        "knn": 49.1,
+        "inc_ridge": 50.9,
+        "rec_fast": 51.8,
+        "rec_slow": 53.2,
+        "policy_memlet": 40.4,
+        "two_speed_linear": 51.8,
+        "two_speed": 56.0
+      }
+    },
+    "conditional_xor": {
+      "n": 132,
+      "hits": {
+        "frequency": 48,
+        "lexical": 56,
+        "knn": 64,
+        "inc_ridge": 61,
+        "rec_fast": 54,
+        "rec_slow": 64,
+        "policy_memlet": 48,
+        "two_speed_linear": 65,
+        "two_speed": 68
+      },
+      "pct": {
+        "frequency": 36.4,
+        "lexical": 42.4,
+        "knn": 48.5,
+        "inc_ridge": 46.2,
+        "rec_fast": 40.9,
+        "rec_slow": 48.5,
+        "policy_memlet": 36.4,
+        "two_speed_linear": 49.2,
+        "two_speed": 51.5
+      }
+    },
+    "conditional_xor_novel_phrasing": {
+      "n": 61,
+      "hits": {
+        "frequency": 22,
+        "lexical": 27,
+        "knn": 30,
+        "inc_ridge": 29,
+        "rec_fast": 24,
+        "rec_slow": 29,
+        "policy_memlet": 23,
+        "two_speed_linear": 28,
+        "two_speed": 30
+      },
+      "pct": {
+        "frequency": 36.1,
+        "lexical": 44.3,
+        "knn": 49.2,
+        "inc_ridge": 47.5,
+        "rec_fast": 39.3,
+        "rec_slow": 47.5,
+        "policy_memlet": 37.7,
+        "two_speed_linear": 45.9,
+        "two_speed": 49.2
+      }
+    },
+    "stable_pre_shift": {
+      "n": 22,
+      "hits": {
+        "frequency": 17,
+        "lexical": 21,
+        "knn": 16,
+        "inc_ridge": 17,
+        "rec_fast": 13,
+        "rec_slow": 14,
+        "policy_memlet": 16,
+        "two_speed_linear": 17,
+        "two_speed": 17
+      },
+      "pct": {
+        "frequency": 77.3,
+        "lexical": 95.5,
+        "knn": 72.7,
+        "inc_ridge": 77.3,
+        "rec_fast": 59.1,
+        "rec_slow": 63.6,
+        "policy_memlet": 72.7,
+        "two_speed_linear": 77.3,
+        "two_speed": 77.3
+      }
+    },
+    "shifted_policy": {
+      "n": 40,
+      "hits": {
+        "frequency": 37,
+        "lexical": 24,
+        "knn": 15,
+        "inc_ridge": 17,
+        "rec_fast": 35,
+        "rec_slow": 27,
+        "policy_memlet": 9,
+        "two_speed_linear": 18,
+        "two_speed": 25
+      },
+      "pct": {
+        "frequency": 92.5,
+        "lexical": 60.0,
+        "knn": 37.5,
+        "inc_ridge": 42.5,
+        "rec_fast": 87.5,
+        "rec_slow": 67.5,
+        "policy_memlet": 22.5,
+        "two_speed_linear": 45.0,
+        "two_speed": 62.5
+      }
+    },
+    "quiet_return_after_150": {
+      "n": 24,
+      "hits": {
+        "frequency": 0,
+        "lexical": 15,
+        "knn": 12,
+        "inc_ridge": 16,
+        "rec_fast": 11,
+        "rec_slow": 11,
+        "policy_memlet": 15,
+        "two_speed_linear": 13,
+        "two_speed": 12
+      },
+      "pct": {
+        "frequency": 0.0,
+        "lexical": 62.5,
+        "knn": 50.0,
+        "inc_ridge": 66.7,
+        "rec_fast": 45.8,
+        "rec_slow": 45.8,
+        "policy_memlet": 62.5,
+        "two_speed_linear": 54.2,
+        "two_speed": 50.0
+      }
+    },
+    "post_outlier_next_turn": {
+      "n": 6,
+      "hits": {
+        "frequency": 3,
+        "lexical": 2,
+        "knn": 3,
+        "inc_ridge": 3,
+        "rec_fast": 4,
+        "rec_slow": 4,
+        "policy_memlet": 2,
+        "two_speed_linear": 4,
+        "two_speed": 6
+      },
+      "pct": {
+        "frequency": 50.0,
+        "lexical": 33.3,
+        "knn": 50.0,
+        "inc_ridge": 50.0,
+        "rec_fast": 66.7,
+        "rec_slow": 66.7,
+        "policy_memlet": 33.3,
+        "two_speed_linear": 66.7,
+        "two_speed": 100.0
+      }
+    }
+  },
+  "advice": {
+    "lexical": {
+      "spoken": 95,
+      "coverage_pct": 43.6,
+      "precision_pct": 63.2,
+      "shifted_confident_wrong": 9,
+      "shifted_spoken": 16
+    },
+    "knn": {
+      "spoken": 100,
+      "coverage_pct": 45.9,
+      "precision_pct": 65.0,
+      "shifted_confident_wrong": 13,
+      "shifted_spoken": 21
+    },
+    "inc_ridge": {
+      "spoken": 116,
+      "coverage_pct": 53.2,
+      "precision_pct": 50.9,
+      "shifted_confident_wrong": 17,
+      "shifted_spoken": 21
+    },
+    "rec_fast": {
+      "spoken": 145,
+      "coverage_pct": 66.5,
+      "precision_pct": 57.9,
+      "shifted_confident_wrong": 3,
+      "shifted_spoken": 29
+    },
+    "rec_slow": {
+      "spoken": 154,
+      "coverage_pct": 70.6,
+      "precision_pct": 56.5,
+      "shifted_confident_wrong": 8,
+      "shifted_spoken": 31
+    },
+    "policy_memlet": {
+      "spoken": 104,
+      "coverage_pct": 47.7,
+      "precision_pct": 51.0,
+      "shifted_confident_wrong": 19,
+      "shifted_spoken": 26
+    },
+    "two_speed_linear": {
+      "spoken": 102,
+      "coverage_pct": 46.8,
+      "precision_pct": 62.7,
+      "shifted_confident_wrong": 10,
+      "shifted_spoken": 19
+    },
+    "two_speed": {
+      "spoken": 77,
+      "coverage_pct": 35.3,
+      "precision_pct": 66.2,
+      "shifted_confident_wrong": 4,
+      "shifted_spoken": 13
+    }
+  }
+}

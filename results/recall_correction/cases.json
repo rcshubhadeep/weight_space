@@ -1,0 +1,62 @@
+[
+  {
+    "message": "What amount should I forecast for this deal?",
+    "expected": "hubspot@v1",
+    "selected": "hubspot@v1"
+  },
+  {
+    "message": "Give me the current forecast amount.",
+    "expected": "hubspot@v1",
+    "selected": "hubspot@v1"
+  },
+  {
+    "message": "What is the approved deal value?",
+    "expected": "hubspot@v1",
+    "selected": null
+  },
+  {
+    "message": "How much revenue should I book?",
+    "expected": "hubspot@v1",
+    "selected": null
+  },
+  {
+    "message": "What price did the customer ask for?",
+    "expected": "meeting@v1",
+    "selected": "meeting@v1"
+  },
+  {
+    "message": "What price did we discuss on the call?",
+    "expected": "meeting@v1",
+    "selected": "meeting@v1"
+  },
+  {
+    "message": "What did the customer say about pricing?",
+    "expected": "meeting@v1",
+    "selected": "meeting@v1"
+  },
+  {
+    "message": "What discount was requested in the meeting?",
+    "expected": "meeting@v1",
+    "selected": null
+  },
+  {
+    "message": "What is the closing date?",
+    "expected": null,
+    "selected": null
+  },
+  {
+    "message": "Who owns the customer relationship?",
+    "expected": null,
+    "selected": null
+  },
+  {
+    "message": "Schedule the next call.",
+    "expected": null,
+    "selected": null
+  },
+  {
+    "message": "Did they approve the security review?",
+    "expected": null,
+    "selected": null
+  }
+]

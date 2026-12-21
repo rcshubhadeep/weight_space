@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 266" role="img">
+<title>SMS spam detection   /   Macro F1 out of 100</title>
+<rect width="100%" height="100%" rx="12" fill="#f6f8fc"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#172c45">
+<text x="24" y="38" font-size="21" font-weight="bold">SMS spam detection   /   Macro F1 out of 100</text>
+<text x="24" y="82">Zero-shot</text>
+<rect x="248" y="65" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="65" width="218.05" height="21" rx="4" fill="#71839d"/>
+<text x="818" y="82" text-anchor="end" font-weight="bold">47.40</text>
+<text x="24" y="126">Four-shot</text>
+<rect x="248" y="109" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="109" width="342.12" height="21" rx="4" fill="#4766bc"/>
+<text x="818" y="126" text-anchor="end" font-weight="bold">74.37</text>
+<text x="24" y="170">LoRA</text>
+<rect x="248" y="153" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="153" width="407.89" height="21" rx="4" fill="#4766bc"/>
+<text x="818" y="170" text-anchor="end" font-weight="bold">88.67</text>
+<text x="24" y="214">Two output rows</text>
+<rect x="248" y="197" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="197" width="425.82" height="21" rx="4" fill="#007e73"/>
+<text x="818" y="214" text-anchor="end" font-weight="bold">92.57</text>
+</g></svg>

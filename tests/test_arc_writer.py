@@ -170,3 +170,32 @@ class ChatClientTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NovelSuiteAndBudgetTests(unittest.TestCase):
+    def test_suite_is_deterministic_and_rules_hidden(self):
+        from weight_space.novel_tasks import FAMILIES, write_suite
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            write_suite(a, seed=7, per_family=1)
+            write_suite(b, seed=7, per_family=1)
+            files = sorted(p.name for p in (Path(a) / "tasks").iterdir())
+            self.assertEqual(len(files), len(FAMILIES))
+            for name in files:
+                self.assertEqual((Path(a) / "tasks" / name).read_bytes(), (Path(b) / "tasks" / name).read_bytes())
+            tasks = arc.load_tasks(Path(a) / "tasks")
+            for entry in tasks.values():
+                task = entry["task"]
+                self.assertEqual((len(task["train"]), len(task["test"])), (3, 6))
+                self.assertGreater(max(len(p["input"]) for p in task["test"]), 8)
+                self.assertTrue(all(p["input"] != p["output"] for p in task["train"]))
+
+    def test_budget_stops_before_next_task(self):
+        from weight_space.llm import Reply
+        tasks = {f"t{k}": {"task": SWAP_TASK, "sha256": "x", "path": f"t{k}.json"} for k in range(4)}
+        reply = Reply(text=json.dumps(SWAP), model="m", usage={"cost": 1.0})
+        with tempfile.TemporaryDirectory() as folder:
+            summary = arc.run_cohort(tasks, folder, lambda t: (lambda m: reply, None), budget_usd=1.5,
+                                     seeds=(0,), fit_steps=5)
+        self.assertEqual(summary["tasks"], 2)
+        self.assertEqual(summary["cost_usd"], 2.0)
+        self.assertEqual(summary["stopped_for_budget_before"], "t2")

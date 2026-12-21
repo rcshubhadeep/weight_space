@@ -136,7 +136,7 @@ def evaluate_task(task, writer, *, direct_writer=None, rounds=4, seeds=(0, 1, 2)
     """
     train, test = task["train"], task["test"]
     started = time.time()
-    spec, info = write_program(train, writer, rounds=rounds, log=log)
+    spec, info = write_program(train, writer, rounds=rounds, log=log, note=task.get("note"))
     report = {"writer": info, "arms": {}}
     if spec is None:
         report["arms"]["written"] = {"error": "no valid program", "solved": False, "grids": [False] * len(test)}
@@ -174,7 +174,8 @@ def summarize(reports):
                 "mean_solved": round(sum(r["solved_seeds"] / r["seeds"] for r in rows), 2),
                 "any_seed": sum(r["solved_seeds"] > 0 for r in rows), "of": len(rows)}
         else:
-            summary[arm] = {"solved": sum(r["solved"] for r in rows), "of": len(rows)}
+            summary[arm] = {"solved": sum(r["solved"] for r in rows), "of": len(rows),
+                            "test_grids": f"{sum(sum(r['grids']) for r in rows)}/{sum(len(r['grids']) for r in rows)}"}
     written = [r["arms"]["written"] for r in reports.values() if "parameters" in r["arms"]["written"]]
     # A program with no weights is solved by its architecture alone; gradient arms cannot differ.
     summary["written_parameter_free"] = {
@@ -188,11 +189,21 @@ def summarize(reports):
     return summary
 
 
-def run_cohort(tasks, out, writers, *, settings=None, resume=True, **evaluate_options):
+def _transcript_cost(path):
+    if not path.is_file():
+        return 0.0
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return sum((r.get("usage") or {}).get("cost") or 0 for r in rows)
+
+
+def run_cohort(tasks, out, writers, *, settings=None, resume=True, budget_usd=None, **evaluate_options):
     """Evaluate selected tasks and save one folder per task plus a summary.
 
     ``writers(task_id)`` returns ``(program_writer, direct_writer_or_None)``.
     ``settings`` is stored in the manifest (writer model, selection rule, ...).
+    ``budget_usd`` stops before starting a task once the cost reported by the endpoint
+    (OpenRouter's ``usage.cost``) reaches the budget. A task already started finishes,
+    so the overshoot is at most one task.
     """
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -201,17 +212,23 @@ def run_cohort(tasks, out, writers, *, settings=None, resume=True, **evaluate_op
                 "tasks": list(tasks), "sha256": {t: tasks[t]["sha256"] for t in tasks},
                 "paths": {t: tasks[t]["path"] for t in tasks}}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    reports = {}
+    reports, spent, stopped = {}, [0.0], None
     for task_id, entry in tasks.items():
         folder = out / task_id
         if resume and (folder / "report.json").is_file():
             reports[task_id] = json.loads((folder / "report.json").read_text())
+            spent[0] += _transcript_cost(folder / "transcript.jsonl")
             continue
+        if budget_usd is not None and spent[0] >= budget_usd:
+            stopped = task_id
+            print(f"Budget reached (${spent[0]:.2f} of ${budget_usd:.2f}); stopping before {task_id}", flush=True)
+            break
         folder.mkdir(exist_ok=True)
         transcript = folder / "transcript.jsonl"
         transcript.write_text("")
 
         def log(record, path=transcript):
+            spent[0] += (record.get("usage") or {}).get("cost") or 0
             with path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(record) + "\n")
 
@@ -224,9 +241,12 @@ def run_cohort(tasks, out, writers, *, settings=None, resume=True, **evaluate_op
         (folder / "report.json").write_text(json.dumps(report) + "\n")
         reports[task_id] = report
         arms = report["arms"]
-        print(task_id, " ".join(f"{a}={arms[a]['solved'] if 'solved' in arms[a] else arms[a]['solved_seeds']}"
+        print(task_id, f"${spent[0]:.2f}", " ".join(f"{a}={arms[a]['solved'] if 'solved' in arms[a] else arms[a]['solved_seeds']}"
                                 for a in ARMS if a in arms), flush=True)
     summary = summarize(reports)
+    summary["cost_usd"] = round(spent[0], 4)
+    if stopped:
+        summary["stopped_for_budget_before"] = stopped
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -252,6 +272,7 @@ def main(argv=None):
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--fit-steps", type=int, default=400)
     parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument("--budget-usd", type=float, help="Stop starting new tasks once reported API cost reaches this")
     args = parser.parse_args(argv)
 
     for candidate in (Path.cwd() / ".env", Path(__file__).resolve().parents[1] / ".env"):
@@ -280,6 +301,7 @@ def main(argv=None):
     else:
         parser.error("--writer must be openrouter, manual or replay:<folder>")
     summary = run_cohort(tasks, args.out, writers, settings=settings, resume=not args.no_resume,
+                         budget_usd=args.budget_usd,
                          rounds=args.rounds, seeds=tuple(args.seeds), fit_steps=args.fit_steps)
     print(json.dumps(summary, indent=2))
 

@@ -1,0 +1,191 @@
+{
+  "seed": 20261210,
+  "families": {
+    "neighbor_recolor": "each cell of one color is recolored by how many of its 4 neighbors share that color (0, 1, 2+)",
+    "column_majority": "each column is filled with its most frequent color",
+    "diagonal_shadow": "each colored cell casts a shadow down-right along its diagonal onto background cells",
+    "parity_swap": "two colors swap, only on cells whose row+column parity matches",
+    "mirror_overlay": "background cells take the color of their mirror image",
+    "marker_frame": "the outer ring is painted with the color of the single marker cell (which varies)",
+    "row_count_bar": "each row becomes a left-aligned bar as long as its number of colored cells",
+    "distance_rings": "cells at Chebyshev distance 1 and 2 from the nearest marker get two ring colors"
+  },
+  "tasks": {
+    "n1_neighbor_recolor": {
+      "family": "neighbor_recolor",
+      "params": {
+        "color": 9,
+        "by_count": [
+          5,
+          4,
+          7
+        ]
+      },
+      "sha256": "04e2c7cd16046fc131ff478e26a772e13990adedd02a02d2d89fea467d0599bd"
+    },
+    "n1_column_majority": {
+      "family": "column_majority",
+      "params": {
+        "palette": [
+          3,
+          4,
+          2
+        ]
+      },
+      "sha256": "3dc0d32e32c1af6d81de0873aed2c68dd6290f560a402d457facca01c6f2ceb6"
+    },
+    "n1_diagonal_shadow": {
+      "family": "diagonal_shadow",
+      "params": {
+        "color": 7,
+        "shadow": 3
+      },
+      "sha256": "0b42d21e144146277ce6852105e768f633b7cd150343fc982bcce31710d0fee6"
+    },
+    "n1_parity_swap": {
+      "family": "parity_swap",
+      "params": {
+        "swap": [
+          6,
+          9
+        ],
+        "other": 8,
+        "parity": 1
+      },
+      "sha256": "7b6460d6f339713d1718595acca7b9b0aa422f19d719d873543395716494e304"
+    },
+    "n1_mirror_overlay": {
+      "family": "mirror_overlay",
+      "params": {
+        "axis": "left-right",
+        "palette": [
+          7,
+          4
+        ]
+      },
+      "sha256": "fee90b4bfc929f2c1e884225465ab883af727cda268a5b1b126b24409ac76cdc"
+    },
+    "n1_marker_frame": {
+      "family": "marker_frame",
+      "params": {
+        "noise": 3,
+        "markers": [
+          6,
+          8,
+          4
+        ]
+      },
+      "sha256": "410e78b826aee296d3d5d19145f09bd05d6e280f682a654fc62d2b6f2140d88c"
+    },
+    "n1_row_count_bar": {
+      "family": "row_count_bar",
+      "params": {
+        "bar": 1,
+        "palette": [
+          8,
+          9
+        ]
+      },
+      "sha256": "e25747e6ed7f3cc139d111c220ecf8e4928c9ea70c16eb2f8b3910944e2cd347"
+    },
+    "n1_distance_rings": {
+      "family": "distance_rings",
+      "params": {
+        "marker": 3,
+        "rings": [
+          5,
+          4
+        ]
+      },
+      "sha256": "780b794b138d7b6981f13056a4c2ec2d36458a295bf564d4f5dae59fd8aeca6e"
+    },
+    "n2_neighbor_recolor": {
+      "family": "neighbor_recolor",
+      "params": {
+        "color": 3,
+        "by_count": [
+          6,
+          8,
+          2
+        ]
+      },
+      "sha256": "2308035723ce1f581343d9ae7782ed66fc1cccf02a21d7f3291d486ef651f59b"
+    },
+    "n2_column_majority": {
+      "family": "column_majority",
+      "params": {
+        "palette": [
+          4,
+          3,
+          1
+        ]
+      },
+      "sha256": "5b6c5903b4d53906d807ec351dbc457ff2ce2c4f14529bddacf3ebf0ced07574"
+    },
+    "n2_diagonal_shadow": {
+      "family": "diagonal_shadow",
+      "params": {
+        "color": 5,
+        "shadow": 6
+      },
+      "sha256": "2c1f783284f06132fb6013f63439a2ac1d6460409597dff5fbcf150c82732be2"
+    },
+    "n2_parity_swap": {
+      "family": "parity_swap",
+      "params": {
+        "swap": [
+          1,
+          4
+        ],
+        "other": 8,
+        "parity": 1
+      },
+      "sha256": "0c25d9814b0d6f629c1b62071da5021a43c78b1fca2bb3f9246328d9b80837ab"
+    },
+    "n2_mirror_overlay": {
+      "family": "mirror_overlay",
+      "params": {
+        "axis": "top-bottom",
+        "palette": [
+          5,
+          3
+        ]
+      },
+      "sha256": "8dcadee19083b7652f994757c01d2170f88c4165e10d75b1c0fa4985be2337db"
+    },
+    "n2_marker_frame": {
+      "family": "marker_frame",
+      "params": {
+        "noise": 3,
+        "markers": [
+          5,
+          2,
+          9
+        ]
+      },
+      "sha256": "d0fc015eb95350bcba8b32c03c6270993489fa469735f102d258b2ff3f4e8bb2"
+    },
+    "n2_row_count_bar": {
+      "family": "row_count_bar",
+      "params": {
+        "bar": 6,
+        "palette": [
+          7,
+          3
+        ]
+      },
+      "sha256": "f4bebb321cdcf3a29ecf453eb5329a0811ba22ed3b872703c0a25df4a6747e6c"
+    },
+    "n2_distance_rings": {
+      "family": "distance_rings",
+      "params": {
+        "marker": 3,
+        "rings": [
+          7,
+          4
+        ]
+      },
+      "sha256": "95bfe33b642d2f49e6fb6b9d5925dd344ed22785d8e58f887b9c91fdd9b57150"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "hits": {
+    "all": {
+      "n": 144,
+      "constant": 36,
+      "frequency": 43,
+      "nearest": 105,
+      "knn": 107,
+      "ridge": 89,
+      "context_ridge": 115,
+      "hashed": 77,
+      "frozen": 108,
+      "centroid": 113,
+      "memlet": 110
+    },
+    "before": {
+      "n": 24,
+      "constant": 6,
+      "frequency": 2,
+      "nearest": 19,
+      "knn": 21,
+      "ridge": 18,
+      "context_ridge": 23,
+      "hashed": 10,
+      "frozen": 22,
+      "centroid": 23,
+      "memlet": 22
+    },
+    "changed": {
+      "n": 15,
+      "constant": 0,
+      "frequency": 15,
+      "nearest": 4,
+      "knn": 5,
+      "ridge": 2,
+      "context_ridge": 6,
+      "hashed": 7,
+      "frozen": 1,
+      "centroid": 3,
+      "memlet": 1
+    },
+    "stable": {
+      "n": 105,
+      "constant": 30,
+      "frequency": 26,
+      "nearest": 82,
+      "knn": 81,
+      "ridge": 69,
+      "context_ridge": 86,
+      "hashed": 60,
+      "frozen": 85,
+      "centroid": 87,
+      "memlet": 87
+    }
+  },
+  "paired": {
+    "constant": {
+      "fixed": 83,
+      "broke": 9
+    },
+    "frequency": {
+      "fixed": 83,
+      "broke": 16
+    },
+    "nearest": {
+      "fixed": 14,
+      "broke": 9
+    },
+    "knn": {
+      "fixed": 11,
+      "broke": 8
+    },
+    "ridge": {
+      "fixed": 26,
+      "broke": 5
+    },
+    "context_ridge": {
+      "fixed": 6,
+      "broke": 11
+    },
+    "hashed": {
+      "fixed": 47,
+      "broke": 14
+    },
+    "frozen": {
+      "fixed": 4,
+      "broke": 2
+    },
+    "centroid": {
+      "fixed": 3,
+      "broke": 6
+    },
+    "memlet": {
+      "fixed": 0,
+      "broke": 0
+    }
+  },
+  "locality": {
+    "related": {
+      "pairs": 32,
+      "distinct_later": 27,
+      "changed": 0,
+      "fixed": 0,
+      "broke": 0
+    },
+    "unrelated": {
+      "pairs": 283,
+      "distinct_later": 115,
+      "changed": 0,
+      "fixed": 0,
+      "broke": 0
+    }
+  },
+  "gate": {
+    "accuracy": false,
+    "related": false,
+    "unrelated": true
+  },
+  "passed": false,
+  "actions": [
+    "Q7KP",
+    "Q9VT",
+    "Q4LM",
+    "Q2XR"
+  ],
+  "contexts": [
+    "consumer",
+    "managed"
+  ],
+  "digest": "dfc02809db7715ea5f9001ba40af7544aad482ea35ba25eb2d363ad22611693a",
+  "status": {
+    "already_correct": 110,
+    "validation": 17,
+    "accepted": 17
+  },
+  "threshold": 0.5071960240602493,
+  "advised": 78,
+  "correct_advice": 68,
+  "program_bytes": 3520,
+  "readout_ms": 0.15006354166820934,
+  "hashed_seconds": 45.53271350000068
+}

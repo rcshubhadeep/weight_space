@@ -1,0 +1,225 @@
+{
+  "sympy": {
+    "n": 77,
+    "direct": {
+      "frequency": 10,
+      "literal": 30,
+      "fallback": 34,
+      "retrieval": 15,
+      "knn": 17,
+      "ridge": 19,
+      "memlet": 16
+    },
+    "control": "fallback",
+    "locality": {
+      "related": {
+        "total": 46,
+        "correct": 15,
+        "reference": 15,
+        "fixed": 0,
+        "broke": 0,
+        "changed": 0,
+        "corrections": 27,
+        "later": 34
+      },
+      "unrelated": {
+        "total": 517,
+        "correct": 107,
+        "reference": 108,
+        "fixed": 1,
+        "broke": 2,
+        "changed": 9,
+        "corrections": 60,
+        "later": 76
+      }
+    },
+    "qwen": {
+      "catalog": {
+        "hit": 21,
+        "available": 74,
+        "first": 2,
+        "invalid": 0,
+        "fixed": 0,
+        "broke": 0,
+        "excluded_correct": 0,
+        "input_tokens": 62370,
+        "seconds": 18.396042400003353
+      },
+      "simple": {
+        "hit": 43,
+        "available": 51,
+        "first": 51,
+        "invalid": 0,
+        "fixed": 31,
+        "broke": 9,
+        "excluded_correct": 6,
+        "input_tokens": 37574,
+        "seconds": 18.08234540000194
+      },
+      "memlet": {
+        "hit": 27,
+        "available": 36,
+        "first": 44,
+        "invalid": 0,
+        "fixed": 23,
+        "broke": 17,
+        "excluded_correct": 15,
+        "input_tokens": 37571,
+        "seconds": 17.544302599999355
+      }
+    },
+    "opus": {
+      "catalog": {
+        "hit": 66,
+        "available": 74,
+        "first": 1,
+        "invalid": 4,
+        "fixed": 0,
+        "broke": 0,
+        "excluded_correct": 0,
+        "input_tokens": 85058,
+        "seconds": 129.41998979997516,
+        "output_tokens": 3480,
+        "cost": 0.4098319999999998
+      },
+      "simple": {
+        "hit": 51,
+        "available": 51,
+        "first": 54,
+        "invalid": 2,
+        "fixed": 3,
+        "broke": 18,
+        "excluded_correct": 18,
+        "input_tokens": 50613,
+        "seconds": 138.7596197999992,
+        "output_tokens": 3680,
+        "cost": 0.276052
+      },
+      "memlet": {
+        "hit": 36,
+        "available": 36,
+        "first": 43,
+        "invalid": 2,
+        "fixed": 3,
+        "broke": 33,
+        "excluded_correct": 33,
+        "input_tokens": 50638,
+        "seconds": 186.21630399998685,
+        "output_tokens": 6777,
+        "cost": 0.338092
+      }
+    }
+  },
+  "scikit-learn": {
+    "n": 46,
+    "direct": {
+      "frequency": 4,
+      "literal": 26,
+      "fallback": 26,
+      "retrieval": 5,
+      "knn": 5,
+      "ridge": 10,
+      "memlet": 9
+    },
+    "control": "literal",
+    "locality": {
+      "related": {
+        "total": 14,
+        "correct": 6,
+        "reference": 6,
+        "fixed": 0,
+        "broke": 0,
+        "changed": 2,
+        "corrections": 11,
+        "later": 14
+      },
+      "unrelated": {
+        "total": 314,
+        "correct": 65,
+        "reference": 68,
+        "fixed": 0,
+        "broke": 3,
+        "changed": 28,
+        "corrections": 36,
+        "later": 45
+      }
+    },
+    "qwen": {
+      "catalog": {
+        "hit": 27,
+        "available": 44,
+        "first": 6,
+        "invalid": 0,
+        "fixed": 0,
+        "broke": 0,
+        "excluded_correct": 0,
+        "input_tokens": 45051,
+        "seconds": 12.352357899992057
+      },
+      "simple": {
+        "hit": 30,
+        "available": 30,
+        "first": 35,
+        "invalid": 0,
+        "fixed": 11,
+        "broke": 8,
+        "excluded_correct": 8,
+        "input_tokens": 38133,
+        "seconds": 12.037980700024491
+      },
+      "memlet": {
+        "hit": 17,
+        "available": 19,
+        "first": 22,
+        "invalid": 0,
+        "fixed": 3,
+        "broke": 13,
+        "excluded_correct": 11,
+        "input_tokens": 38105,
+        "seconds": 12.142901400009578
+      }
+    },
+    "opus": {
+      "catalog": {
+        "hit": 41,
+        "available": 44,
+        "first": 6,
+        "invalid": 0,
+        "fixed": 0,
+        "broke": 0,
+        "excluded_correct": 0,
+        "input_tokens": 72681,
+        "seconds": 79.56293340000775,
+        "output_tokens": 2093,
+        "cost": 0.33258400000000005
+      },
+      "simple": {
+        "hit": 28,
+        "available": 30,
+        "first": 28,
+        "invalid": 0,
+        "fixed": 1,
+        "broke": 14,
+        "excluded_correct": 13,
+        "input_tokens": 59495,
+        "seconds": 90.84295150000617,
+        "output_tokens": 2588,
+        "cost": 0.28974000000000005
+      },
+      "memlet": {
+        "hit": 17,
+        "available": 19,
+        "first": 14,
+        "invalid": 4,
+        "fixed": 0,
+        "broke": 24,
+        "excluded_correct": 23,
+        "input_tokens": 59441,
+        "seconds": 98.14768730001379,
+        "output_tokens": 2944,
+        "cost": 0.2966439999999999
+      }
+    }
+  },
+  "api_usd": 1.942944
+}

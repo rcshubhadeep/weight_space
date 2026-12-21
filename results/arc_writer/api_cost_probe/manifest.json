@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "source": "artifacts/arc_agi/source.zip",
+    "split": "evaluation",
+    "select": "smallest",
+    "n": null,
+    "include": [
+      "ecaa0ec1"
+    ],
+    "exclude": [],
+    "writer": "openrouter",
+    "client": {
+      "model": "anthropic/claude-opus-5.5",
+      "base_url": "https://openrouter.ai/api/v1",
+      "reasoning_effort": "high",
+      "max_tokens": 32000
+    }
+  },
+  "options": {
+    "rounds": 4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "fit_steps": 400
+  },
+  "tasks": [
+    "ecaa0ec1"
+  ],
+  "sha256": {
+    "ecaa0ec1": "e82e70f5aae19fd7da4d3dc933e770aef028ac4daea723d8a6a859fef65294de"
+  },
+  "paths": {
+    "ecaa0ec1": "ARC-AGI-master/data/evaluation/ecaa0ec1.json"
+  }
+}

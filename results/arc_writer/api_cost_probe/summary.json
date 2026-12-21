@@ -1,0 +1,33 @@
+{
+  "tasks": 1,
+  "written": {
+    "solved": 1,
+    "of": 1
+  },
+  "written_finetune": {
+    "solved": 1,
+    "of": 1
+  },
+  "same_architecture": {
+    "mean_solved": 0.0,
+    "any_seed": 0,
+    "of": 1
+  },
+  "generic_conv": {
+    "mean_solved": 0.0,
+    "any_seed": 0,
+    "of": 1
+  },
+  "direct": {
+    "solved": 1,
+    "of": 1
+  },
+  "written_parameter_free": {
+    "programs": 0,
+    "solved": 0
+  },
+  "written_given_direct": {
+    "solved": 1,
+    "of": 1
+  }
+}

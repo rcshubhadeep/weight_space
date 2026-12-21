@@ -14,6 +14,10 @@ from .language import AnswerEdit, answer_tokens, capture_choices, classification
 from .layers import FittedMap, LowRankMap, replace_layers
 from .generation import GenerationEdit
 from .grid_child import GridChild
+from .memory import ActionMemory
+from .decision_memory import DecisionMemory
+from .policy_memory import PolicyMemlet
+from .two_speed_memory import TwoSpeedMemory, TwoSpeedProgram
 from .grid_program import GENERIC_CONV, GridProgram, architecture, fit, score
 from .llm import ChatClient, LLMError, Reply, load_env_file
 from .arc_writer import ReplayWriter, direct_answers, manual_writer, parse_reply, task_prompt, write_program
@@ -35,6 +39,11 @@ __all__ = [
     "AnswerEdit",
     "GenerationEdit",
     "GridChild",
+    "ActionMemory",
+    "DecisionMemory",
+    "PolicyMemlet",
+    "TwoSpeedMemory",
+    "TwoSpeedProgram",
     "GridProgram",
     "GENERIC_CONV",
     "architecture",

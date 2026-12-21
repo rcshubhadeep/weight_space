@@ -22,7 +22,7 @@ The quotation channel emits one Boolean after each token. A second channel tests
 
 ## What we can explain and debug today
 
-For one short record, the notebook displays the current quote state, match signal, and both accumulated decisions. It uses the real cell step for the state and replays each prefix through the real scanner for the flags. This makes a trace easy to audit at quadratic cost in record length. For the deliberately broken machine, a search ordered by length finds **QUOTE QUOTE MATCH**. Its second state and its third-token decision expose the faulty transition. [Executed notebook](../llml_02_explain_debug.ipynb)
+For one short record, the notebook displays the current quote state, match signal, and both accumulated decisions. It uses the real cell step for the state and replays each prefix through the real scanner for the flags. This makes a trace easy to audit at quadratic cost in record length. For the deliberately broken machine, a search ordered by length finds **QUOTE QUOTE MATCH**. Its second state and its third-token decision expose the faulty transition. [Executed notebook](../notebooks/llml_02_explain_debug.ipynb)
 
 The general Neural Program builder, a one-pass trace interface, graph-wide weight provenance, and adapters for executing selected pretrained blocks remain design work. The labs demonstrate their foundations on concrete programs. [API sketch](LLML_API_01.md)
 

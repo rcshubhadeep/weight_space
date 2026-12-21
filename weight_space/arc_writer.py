@@ -83,11 +83,13 @@ def _grid(grid):
     return "\n".join(" ".join(str(v) for v in row) for row in grid)
 
 
-def task_prompt(train):
+def task_prompt(train, note=None):
     parts = [REFERENCE, "# The task\n",
              "Infer the transformation from these worked pairs and write a network that performs it "
              "on any input of this task, not only these. You will see how your network does on these "
              "pairs and may revise it a limited number of times.\n"]
+    if note:
+        parts.append(note + "\n")
     for k, pair in enumerate(train):
         h, w = len(pair["input"]), len(pair["input"][0])
         oh, ow = len(pair["output"]), len(pair["output"][0])
@@ -138,14 +140,14 @@ def _rank(result):
     return (result["exact"], result["cells"])
 
 
-def write_program(train, writer, *, rounds=4, log=None):
+def write_program(train, writer, *, rounds=4, log=None, note=None):
     """Run the writer conversation. ``writer(messages)`` returns a Reply or a string,
     or raises StopIteration to end the conversation.
 
     Returns ``(spec, info)`` for the best program on the training pairs, or
     ``(None, info)`` when no reply produced a valid program.
     """
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task_prompt(train)}]
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task_prompt(train, note)}]
     best, history = None, []
     for round_index in range(rounds):
         try:

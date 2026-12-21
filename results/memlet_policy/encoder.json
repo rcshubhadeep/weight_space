@@ -1,0 +1,19 @@
+{
+  "digest": "dfc02809db7715ea5f9001ba40af7544aad482ea35ba25eb2d363ad22611693a",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "phrases": [
+    "Data issues and usability problems",
+    "Data preservation issues during restoration",
+    "Bookmark management enhancements",
+    "PDF Viewer Issues, Context Menu Problems, Annotation Structure, Accessibility Options",
+    "Data management issues, UI inconsistencies, file corruption, performance problems",
+    "Tab restoration issues and inconsistencies",
+    "Data collection and privacy adjustments",
+    "PDF rendering issues, image handling bugs"
+  ],
+  "compilation_seconds": 2.213908400000946,
+  "encode_seconds": 2.3924808999981906,
+  "model_bytes": 3087467144,
+  "projection_bytes": 301280,
+  "features_sha256": "1bc374842121428a5f54914305ff8256d0c28293d6daf6a5d3bb3cc3220d532f"
+}

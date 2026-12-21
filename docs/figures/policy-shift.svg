@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 266" role="img">
+<title>Firefox routing   /   Share of decisions correct</title>
+<rect width="100%" height="100%" rx="12" fill="#f6f8fc"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#172c45">
+<text x="24" y="38" font-size="21" font-weight="bold">Firefox routing   /   Share of decisions correct</text>
+<text x="24" y="82">Overall · two-speed</text>
+<rect x="248" y="65" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="65" width="252.59" height="21" rx="4" fill="#007e73"/>
+<text x="818" y="82" text-anchor="end" font-weight="bold">123 / 224</text>
+<text x="24" y="126">Overall · fast ridge</text>
+<rect x="248" y="109" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="109" width="236.16" height="21" rx="4" fill="#4766bc"/>
+<text x="818" y="126" text-anchor="end" font-weight="bold">115 / 224</text>
+<text x="24" y="170">Shifted · two-speed</text>
+<rect x="248" y="153" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="153" width="287.50" height="21" rx="4" fill="#007e73"/>
+<text x="818" y="170" text-anchor="end" font-weight="bold">25 / 40</text>
+<text x="24" y="214">Shifted · fast ridge</text>
+<rect x="248" y="197" width="460.00" height="21" rx="4" fill="#e2e8f2"/>
+<rect x="248" y="197" width="402.50" height="21" rx="4" fill="#4766bc"/>
+<text x="818" y="214" text-anchor="end" font-weight="bold">35 / 40</text>
+</g></svg>

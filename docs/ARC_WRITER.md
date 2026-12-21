@@ -72,7 +72,7 @@ The final tensor must have 10 channels. Each cell's argmax is its color.
 
 ## Hand-written pilot (not the LLM pipeline)
 
-To test the pipeline, Claude (Opus 5.5, in a Claude Code session) acted as the writer once for the same 12 public tasks. It saw worked pairs only and gave one reply per task with no revisions. It may know these public puzzles. [Run folder](../results/arc_writer/pilot_handwritten)
+To test the pipeline, Claude (Opus 5.5, in a Claude Code session) acted as the writer once for the same 12 public tasks. It saw worked pairs only and gave one reply per task with no revisions. It may know these public puzzles. [Programs and reasoning](../examples/arc_handwritten_pilot.py) · [Run folder](../results/arc_writer/pilot_handwritten)
 
 | Arm | Tasks solved (of 12) |
 |---|---:|

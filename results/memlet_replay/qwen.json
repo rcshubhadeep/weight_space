@@ -1,0 +1,2954 @@
+[
+  {
+    "id": "sympy__sympy-20639",
+    "arm": "catalog",
+    "digest": "7e185266771001a9b2905a9f894b7be3ad4f987012aae877b41ae95139132ebe",
+    "answer": "sympy/printing/pretty",
+    "input_tokens": 535,
+    "seconds": 0.6207663999994111
+  },
+  {
+    "id": "sympy__sympy-20639",
+    "arm": "simple",
+    "digest": "30933a1c35f10124d0a166725b42f1d1eca4f3dc48256c6aaba5c5faf59dc033",
+    "answer": "sympy/printing",
+    "input_tokens": 230,
+    "seconds": 0.12539870000182418
+  },
+  {
+    "id": "sympy__sympy-20639",
+    "arm": "memlet",
+    "digest": "69956f760e283f679fbcd474c7f62f4d298eca4cc11fb01c056cb2e2890765f6",
+    "answer": "sympy/printing",
+    "input_tokens": 230,
+    "seconds": 0.11802479999823845
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15119",
+    "arm": "catalog",
+    "digest": "c10dfeb81a523fc4225b809270d156ae39b706f532c208c0a0873c0696e3f9f9",
+    "answer": "sklearn",
+    "input_tokens": 609,
+    "seconds": 0.14766140000210726
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15119",
+    "arm": "simple",
+    "digest": "8a9d39c76b5ccc4d6662f00bfd4a3947392780566a0b2bad60e609edee8165c5",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 467,
+    "seconds": 0.10928249999778927
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15119",
+    "arm": "memlet",
+    "digest": "9c9ee9c9b702415c47ae677940810a219cf872a07feede0bd8271b27230ba5ed",
+    "answer": "sklearn",
+    "input_tokens": 466,
+    "seconds": 0.0860333000018727
+  },
+  {
+    "id": "sympy__sympy-20691",
+    "arm": "catalog",
+    "digest": "3da9e8697cb7fc66d3084bfca83d3d7b1a988f36c7a4f7a534be14275898e853",
+    "answer": "sympy/matrices",
+    "input_tokens": 588,
+    "seconds": 0.0897834999996121
+  },
+  {
+    "id": "sympy__sympy-20691",
+    "arm": "simple",
+    "digest": "02c0c61bbd673e5c56065133ac7ad604245e0ac013e2e7ee71cb15d4f28b238d",
+    "answer": "sympy/matrices",
+    "input_tokens": 281,
+    "seconds": 0.12558489999719313
+  },
+  {
+    "id": "sympy__sympy-20691",
+    "arm": "memlet",
+    "digest": "d31c606034358956b18da280d7c558a6b898ec011e927aec8743ae93ab7dc536",
+    "answer": "sympy/core",
+    "input_tokens": 281,
+    "seconds": 0.10499849999905564
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15120",
+    "arm": "catalog",
+    "digest": "502f3a2a801b66459fff4459521477b69f057995823be58b5b036702cbb3c7f0",
+    "answer": "sklearn/cluster",
+    "input_tokens": 331,
+    "seconds": 0.12775730000066687
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15120",
+    "arm": "simple",
+    "digest": "d815bf384b6ce38dbce12cca675edcc4609a71b1eda93a2cdb843f20a35c6725",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 189,
+    "seconds": 0.12023930000214023
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15120",
+    "arm": "memlet",
+    "digest": "f8f18659443ac645368ff3f2dbcbc172fae0f6bd51fac0021c101d28d3f36c4c",
+    "answer": "sklearn",
+    "input_tokens": 188,
+    "seconds": 0.12816019999809214
+  },
+  {
+    "id": "sympy__sympy-20741",
+    "arm": "catalog",
+    "digest": "8bc5f441931b30cb49147f8d8aa160058a8ef3a9c44c454c6c8b8a893e81ba76",
+    "answer": "sympy/matrices",
+    "input_tokens": 595,
+    "seconds": 0.10834329999852343
+  },
+  {
+    "id": "sympy__sympy-20741",
+    "arm": "simple",
+    "digest": "df50f20e64654ed959c7d2c20618ccf150bbb55c19dd2a9e248b913a77076057",
+    "answer": "sympy/matrices/expressions",
+    "input_tokens": 291,
+    "seconds": 0.08795760000066366
+  },
+  {
+    "id": "sympy__sympy-20741",
+    "arm": "memlet",
+    "digest": "deabeb1a3773900527d6d681da9fe4de0fdf037373e6739b5fce62784473800e",
+    "answer": "sympy/matrices/expressions",
+    "input_tokens": 291,
+    "seconds": 0.09695750000173575
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15138",
+    "arm": "catalog",
+    "digest": "a147a0c143f4ff14093616f1351bd4bbdb7311ed11a574030511ae092e07f7ad",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 380,
+    "seconds": 0.11564360000193119
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15138",
+    "arm": "simple",
+    "digest": "fe4492756e6c6882146583434ae663ded9f9ed1d88ab459a1ddccec9a40f8ad2",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 238,
+    "seconds": 0.09832690000257571
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15138",
+    "arm": "memlet",
+    "digest": "c65b7a8c9fc8c8eab4bd8ec67f97ba54d3dd2c628f25203ab8568bf2ef97bec4",
+    "answer": "sklearn",
+    "input_tokens": 237,
+    "seconds": 0.10839979999946081
+  },
+  {
+    "id": "sympy__sympy-20801",
+    "arm": "catalog",
+    "digest": "b597aa3d74059d3d02981fe5a251980edffeb7a10737a7dfe8ad5fa0ca21c941",
+    "answer": "sympy/matrices",
+    "input_tokens": 564,
+    "seconds": 0.10032849999697646
+  },
+  {
+    "id": "sympy__sympy-20801",
+    "arm": "simple",
+    "digest": "fd03ce952aa596bbcaf7931d9ec341237371e55549519d35be21f152f004b5e5",
+    "answer": "sympy/core",
+    "input_tokens": 257,
+    "seconds": 0.10262030000012601
+  },
+  {
+    "id": "sympy__sympy-20801",
+    "arm": "memlet",
+    "digest": "d2627f02436920aa2e52929d339febf9dd4bf08d8e8e492bc958da801dfeeee7",
+    "answer": "sympy/core",
+    "input_tokens": 257,
+    "seconds": 0.11084400000254391
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15393",
+    "arm": "catalog",
+    "digest": "617cb80e77cf9e6419e0b4a1b04d15945f4d55aace169647f2552ae8c4e7e6a6",
+    "answer": "sklearn/impute",
+    "input_tokens": 350,
+    "seconds": 0.09977559999970254
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15393",
+    "arm": "simple",
+    "digest": "958231ee9638b5f74720ac9ac2eccbaa5b37e438d246573aff186444d1141955",
+    "answer": "sklearn/impute",
+    "input_tokens": 208,
+    "seconds": 0.09616060000189464
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15393",
+    "arm": "memlet",
+    "digest": "328ea5104d2f2aafb515bd0294e0c40103fed457e3832ed1b4e9032e0764958c",
+    "answer": "sklearn/impute",
+    "input_tokens": 207,
+    "seconds": 0.11188570000012987
+  },
+  {
+    "id": "sympy__sympy-20916",
+    "arm": "catalog",
+    "digest": "624e122f78dfee98cb794143397b14e0f84298509e2031bb7536bc6908ef2999",
+    "answer": "sympy/printing/pretty",
+    "input_tokens": 466,
+    "seconds": 0.11231000000043423
+  },
+  {
+    "id": "sympy__sympy-20916",
+    "arm": "simple",
+    "digest": "97baddb04faaefa03ad8c80e69ea1cbb56608891540e5f5fdd8f851cc808cdbe",
+    "answer": "sympy/printing",
+    "input_tokens": 159,
+    "seconds": 0.08952280000085011
+  },
+  {
+    "id": "sympy__sympy-20916",
+    "arm": "memlet",
+    "digest": "ce4788e8022b5d4854c0453235d06888f566988cedd9650685c6574363f4a549",
+    "answer": "sympy/functions/elementary",
+    "input_tokens": 161,
+    "seconds": 0.10409640000216314
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15495",
+    "arm": "catalog",
+    "digest": "f1e8de1a7b19c3d59e815038dea01ae9857b16e8d979a6ce5da2d0927bc044e2",
+    "answer": "sklearn",
+    "input_tokens": 484,
+    "seconds": 0.08883029999924474
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15495",
+    "arm": "simple",
+    "digest": "db30de30d2338c7d75794f1677cf4e061aa89f73cdfa019758996165ae778e53",
+    "answer": "sklearn/utils",
+    "input_tokens": 342,
+    "seconds": 0.08788669999921694
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15495",
+    "arm": "memlet",
+    "digest": "f2332c9d683ab3c23289fc597059a5783a3b5a976d4c4f29427e43ed715c437c",
+    "answer": "sklearn/utils",
+    "input_tokens": 342,
+    "seconds": 0.08523349999813945
+  },
+  {
+    "id": "sympy__sympy-21055",
+    "arm": "catalog",
+    "digest": "be4570f362b590346ef4ae45a805e8434fb81173d0d74a0c078adc85eec1266b",
+    "answer": "sympy/simplify",
+    "input_tokens": 627,
+    "seconds": 0.08697399999800837
+  },
+  {
+    "id": "sympy__sympy-21055",
+    "arm": "simple",
+    "digest": "b6560d63a726976ec46a16570ca84fd96ac27fba8d434544a4a984c8faa2a814",
+    "answer": "sympy/printing",
+    "input_tokens": 320,
+    "seconds": 0.09374980000211508
+  },
+  {
+    "id": "sympy__sympy-21055",
+    "arm": "memlet",
+    "digest": "a3bfab32a2e959d2fe10ffb2ff92cee28f2cd54ff19b090ce4e3006ceea8e3fc",
+    "answer": "sympy/simplify",
+    "input_tokens": 320,
+    "seconds": 0.10263349999877391
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15512",
+    "arm": "catalog",
+    "digest": "8fb7b58dcde3010e854292a44bf2d7bd96b73008894347e98a831e43e7470c88",
+    "answer": "sklearn/metrics/cluster",
+    "input_tokens": 793,
+    "seconds": 0.11971649999759393
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15512",
+    "arm": "simple",
+    "digest": "c9f987d51df22574b90be05fcccc583ae0202ca8e6a7f6ee4afbfd16beee791e",
+    "answer": "sklearn/cluster",
+    "input_tokens": 651,
+    "seconds": 0.10585790000186535
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15512",
+    "arm": "memlet",
+    "digest": "1a1831d6c2e3a1c5461dfe3944dbcf56107b7b2438d7d2194e95c60ac104493a",
+    "answer": "sklearn",
+    "input_tokens": 650,
+    "seconds": 0.12391109999953187
+  },
+  {
+    "id": "sympy__sympy-21101",
+    "arm": "catalog",
+    "digest": "e549b0101e7a7a8b7e4722d71530eb816542bfba516c1d3eb3c2afc315693c70",
+    "answer": "sympy/matrices",
+    "input_tokens": 449,
+    "seconds": 0.12557190000006813
+  },
+  {
+    "id": "sympy__sympy-21101",
+    "arm": "simple",
+    "digest": "10fb72d2cc4c06a83de5518923b4fd7a15e98356dfed8284426c9b966bc2003c",
+    "answer": "sympy/printing",
+    "input_tokens": 142,
+    "seconds": 0.13565920000110054
+  },
+  {
+    "id": "sympy__sympy-21101",
+    "arm": "memlet",
+    "digest": "3c15a5aab5fd6636c0cf7d4944797842a49889a18f98632429b3281d2bea314c",
+    "answer": "sympy/printing",
+    "input_tokens": 142,
+    "seconds": 0.21330999999918276
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15524",
+    "arm": "catalog",
+    "digest": "f46a119887698c9a57a58a3f8ea696f0580d8f887dc6c26baeb9830b956d73e2",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 2236,
+    "seconds": 0.3183038999995915
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15524",
+    "arm": "simple",
+    "digest": "3660f7100b194adb94de77598f2234e6654acb403a087bb873422dc328a1c9ea",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 2094,
+    "seconds": 0.29785220000121626
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15524",
+    "arm": "memlet",
+    "digest": "03644b6db7f93fa1a8560a7b63bdd95d946a2753e96bcabda17c63eb29f6da1a",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 2094,
+    "seconds": 0.2987219000024197
+  },
+  {
+    "id": "sympy__sympy-21171",
+    "arm": "catalog",
+    "digest": "779e46157e4df3e2f18bfdfc39df209cd7173485e3932f4f502a6aa917c8f560",
+    "answer": "sympy/physics/continuum_mechanics",
+    "input_tokens": 2539,
+    "seconds": 0.3527916999992158
+  },
+  {
+    "id": "sympy__sympy-21171",
+    "arm": "simple",
+    "digest": "4a540341a7e66e5a68873dcf0e4786628b01f98b16c0e5153d1fd912e28743bf",
+    "answer": "sympy/printing",
+    "input_tokens": 2239,
+    "seconds": 0.3136283999992884
+  },
+  {
+    "id": "sympy__sympy-21171",
+    "arm": "memlet",
+    "digest": "792fbea33ca2f6847a019655d3a2be38907d5b5f3600964d6721cd68c3c0e993",
+    "answer": "sympy/printing",
+    "input_tokens": 2234,
+    "seconds": 0.3148771000014676
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15535",
+    "arm": "catalog",
+    "digest": "9ab38224d32afcf96e95bf7dd4f7ed8dc0d62bcf37ca4e3164bad8faff9b9006",
+    "answer": "sklearn/metrics",
+    "input_tokens": 379,
+    "seconds": 0.12488680000024033
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15535",
+    "arm": "simple",
+    "digest": "a89d0737d10c3c0be5ef3a9403abe6fb24fe047a42389404f95c3d928f250f4d",
+    "answer": "sklearn/metrics/cluster",
+    "input_tokens": 239,
+    "seconds": 0.11154920000262791
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15535",
+    "arm": "memlet",
+    "digest": "e3353130e70a420ce5bc531cdc94e1d2db470a11e94a4e21a5e79b69c3f9bc23",
+    "answer": "sklearn/metrics",
+    "input_tokens": 238,
+    "seconds": 0.10359339999922668
+  },
+  {
+    "id": "sympy__sympy-21208",
+    "arm": "catalog",
+    "digest": "fbcc93f66ba357dc5efd37d6eb2e346a72cea5074efd5cd740d7ec759efcfdb9",
+    "answer": "sympy/matrices",
+    "input_tokens": 617,
+    "seconds": 0.09947570000076666
+  },
+  {
+    "id": "sympy__sympy-21208",
+    "arm": "simple",
+    "digest": "11ec90ab152b1af670405bb446f8c637cdd9cb6fa34fabc9355b7c372fdce544",
+    "answer": "sympy/calculus",
+    "input_tokens": 310,
+    "seconds": 0.13512300000002142
+  },
+  {
+    "id": "sympy__sympy-21208",
+    "arm": "memlet",
+    "digest": "472f633fb0a259a7b528a78637ab5c27ce48384b6e15fffdc3042cb1031e6609",
+    "answer": "sympy/core",
+    "input_tokens": 310,
+    "seconds": 0.12091320000035921
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15625",
+    "arm": "catalog",
+    "digest": "8c5caab7ca9b5a117b4d9476106eeaedadd2117a20308199f8975178da7e1511",
+    "answer": "sklearn/metrics",
+    "input_tokens": 347,
+    "seconds": 0.11023280000154045
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15625",
+    "arm": "simple",
+    "digest": "2fbfb3f86c79643a2e8328c24d13917d61ccafb2d6e231b63b6058f4220d4afd",
+    "answer": "sklearn/metrics",
+    "input_tokens": 205,
+    "seconds": 0.10349860000133049
+  },
+  {
+    "id": "scikit-learn__scikit-learn-15625",
+    "arm": "memlet",
+    "digest": "ed7a055cd9d5cee2438b590f79fb5caef5b7d9b393851e70ed8741d93a684255",
+    "answer": "sklearn/metrics",
+    "input_tokens": 206,
+    "seconds": 0.11365400000067893
+  },
+  {
+    "id": "sympy__sympy-21259",
+    "arm": "catalog",
+    "digest": "48cbed644d21e9b2ad7bd6dc0e96f105b876c6e23f595c8e2e45236cc44e9cb1",
+    "answer": "sympy/logic",
+    "input_tokens": 587,
+    "seconds": 0.10412170000199694
+  },
+  {
+    "id": "sympy__sympy-21259",
+    "arm": "simple",
+    "digest": "c0ad3f36b498dd63f10201cafac6fb5c6c27c26d108992ebb1afb024a3cc2c4c",
+    "answer": "sympy/printing",
+    "input_tokens": 280,
+    "seconds": 0.1429824999977427
+  },
+  {
+    "id": "sympy__sympy-21259",
+    "arm": "memlet",
+    "digest": "aacabfe48be81e7e4b1c70c3f6f84cc2d319dc0d1e083ab3bde9fdc6a39cac2a",
+    "answer": "sympy/printing",
+    "input_tokens": 280,
+    "seconds": 0.15905819999898085
+  },
+  {
+    "id": "scikit-learn__scikit-learn-19664",
+    "arm": "catalog",
+    "digest": "67ac04f85e6eaccaf989665b4c357facd62e771ef291ec4d83b8a59c129ce786",
+    "answer": "sklearn",
+    "input_tokens": 695,
+    "seconds": 0.15681819999736035
+  },
+  {
+    "id": "scikit-learn__scikit-learn-19664",
+    "arm": "simple",
+    "digest": "c333af6a903244544ac8b57c1a713f27e6c97e6cee1ea7e3e6ba69d3043605db",
+    "answer": "sklearn/utils",
+    "input_tokens": 553,
+    "seconds": 0.16928110000299057
+  },
+  {
+    "id": "scikit-learn__scikit-learn-19664",
+    "arm": "memlet",
+    "digest": "5c954e49a1fca90f9114405aa1f63bcdd495752f10e1d6bc777aaf85f7265015",
+    "answer": "sklearn/metrics",
+    "input_tokens": 553,
+    "seconds": 0.17154930000106106
+  },
+  {
+    "id": "sympy__sympy-21260",
+    "arm": "catalog",
+    "digest": "48da746a045de22ff1123eeda7f2efc8c2d8976ffa1ec2caeaf160e3b686939b",
+    "answer": "sympy/combinatorics",
+    "input_tokens": 950,
+    "seconds": 0.15214580000247224
+  },
+  {
+    "id": "sympy__sympy-21260",
+    "arm": "simple",
+    "digest": "f86cfe5a82deb471d401fe9caf309a360a539cf8ca33c6fa5e1f6c485ccb7bef",
+    "answer": "sympy/core",
+    "input_tokens": 646,
+    "seconds": 0.13277300000117975
+  },
+  {
+    "id": "sympy__sympy-21260",
+    "arm": "memlet",
+    "digest": "be9d783444dbc6539553aea9518470d923c131d8c597735dece86fe00611d75a",
+    "answer": "sympy/core",
+    "input_tokens": 643,
+    "seconds": 0.14513609999994515
+  },
+  {
+    "id": "scikit-learn__scikit-learn-23099",
+    "arm": "catalog",
+    "digest": "3a32e1b95cb1d4732c1fc4cc92a16c8c0d72203f6a38b172e27359616edc4082",
+    "answer": "sklearn/gaussian_process",
+    "input_tokens": 393,
+    "seconds": 0.12513330000001588
+  },
+  {
+    "id": "scikit-learn__scikit-learn-23099",
+    "arm": "simple",
+    "digest": "8e4bc6f591839e22c18e3bcdbcf0db1e804212fbf225da439db6ebaffb31d05b",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 243,
+    "seconds": 0.13249740000173915
+  },
+  {
+    "id": "scikit-learn__scikit-learn-23099",
+    "arm": "memlet",
+    "digest": "8f057d81874739ca07f124dbba4d1967ec28c6c820b5757a704dad517b5a3097",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 244,
+    "seconds": 0.11531259999901522
+  },
+  {
+    "id": "sympy__sympy-21271",
+    "arm": "catalog",
+    "digest": "563f7c488c59eebeeeb97bcf35cd8507a4913873ec6ac089bf1649ce03b30c39",
+    "answer": "sympy/physics/vector",
+    "input_tokens": 1063,
+    "seconds": 0.154344200000196
+  },
+  {
+    "id": "sympy__sympy-21271",
+    "arm": "simple",
+    "digest": "4ac4580f5bdf1d2c07da1729a5729cbed052e296534726304949e08d90dc1adc",
+    "answer": "sympy/physics/vector",
+    "input_tokens": 757,
+    "seconds": 0.15186130000074627
+  },
+  {
+    "id": "sympy__sympy-21271",
+    "arm": "memlet",
+    "digest": "4569cde996c1f3e1a6e6e898373299506884a6d7a7d1e5eabbabaa620defd33d",
+    "answer": "sympy/printing",
+    "input_tokens": 756,
+    "seconds": 0.12239380000028177
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24145",
+    "arm": "catalog",
+    "digest": "fa0fa9bed400236ae766651b215044639940a470a124743c5e11b35e53a52241",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 420,
+    "seconds": 0.12524999999732245
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24145",
+    "arm": "simple",
+    "digest": "d417044929fed1ca1132cf28ae1e9c3671e9b04391975ade694d4dafb4b27bf5",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 270,
+    "seconds": 0.111280799999804
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24145",
+    "arm": "memlet",
+    "digest": "42aee38fe74e3eaeca1c06251d1e5ae17eaea4721026f3c8d4bfcdf13c9f4df5",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 267,
+    "seconds": 0.12882990000071004
+  },
+  {
+    "id": "sympy__sympy-21286",
+    "arm": "catalog",
+    "digest": "785433695895cff147c98ba8aec3626a2ff20098ceb01340403473e6ddb73f77",
+    "answer": "sympy/algebras",
+    "input_tokens": 726,
+    "seconds": 0.12006120000296505
+  },
+  {
+    "id": "sympy__sympy-21286",
+    "arm": "simple",
+    "digest": "def826a1f4b3bd22e9eb6433767a02d06d6c92fcb13f21f488ad2d90f656df8d",
+    "answer": "sympy/printing",
+    "input_tokens": 419,
+    "seconds": 0.1232034000022395
+  },
+  {
+    "id": "sympy__sympy-21286",
+    "arm": "memlet",
+    "digest": "8056a84fe5ddeedf5305870feb399cb4351aa1d36b2af3d2bbf0fa969bc3d1a0",
+    "answer": "sympy/core",
+    "input_tokens": 419,
+    "seconds": 0.13377000000036787
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24677",
+    "arm": "catalog",
+    "digest": "19f203c60b5bd555e96b6e55ecde205e38b02c6d5d104cd7ffb58bb3478424ee",
+    "answer": "sklearn/metrics",
+    "input_tokens": 525,
+    "seconds": 0.1410531000001356
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24677",
+    "arm": "simple",
+    "digest": "d344246fd7070a8b0f12990dc3774291cc859da00f7a7f33195f52e30a716d11",
+    "answer": "sklearn/metrics",
+    "input_tokens": 375,
+    "seconds": 0.13513939999756985
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24677",
+    "arm": "memlet",
+    "digest": "bde6c263a85ee34d8bed1066989e82b91c2a136dae51bff0751b016652ce5d9c",
+    "answer": "sklearn/metrics",
+    "input_tokens": 374,
+    "seconds": 0.11657750000085798
+  },
+  {
+    "id": "sympy__sympy-21313",
+    "arm": "catalog",
+    "digest": "5216c4f9e3400ab3cac3448ebcec9efa833a35825a8fa1dfcd6f7e719699d1cc",
+    "answer": "sympy/crypto",
+    "input_tokens": 1186,
+    "seconds": 0.19264189999739756
+  },
+  {
+    "id": "sympy__sympy-21313",
+    "arm": "simple",
+    "digest": "70567e5a3b93c01946e98bfd6b1b62877064b6e5f5cf0a001a8a6fef92e3a123",
+    "answer": "sympy/functions/special",
+    "input_tokens": 880,
+    "seconds": 0.14508679999926244
+  },
+  {
+    "id": "sympy__sympy-21313",
+    "arm": "memlet",
+    "digest": "2a993d81c8af59caf6cc0415142daf1bcdd7c056bf1c1ad844c6a8c0df707358",
+    "answer": "sympy/sets",
+    "input_tokens": 879,
+    "seconds": 0.14544440000099712
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24769",
+    "arm": "catalog",
+    "digest": "44f0ec0546e3867f42453e062aa0772a7f4d765b9cff6b72fde66f7db145c957",
+    "answer": "sklearn/metrics",
+    "input_tokens": 337,
+    "seconds": 0.1447714999994787
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24769",
+    "arm": "simple",
+    "digest": "fc5a075b155299ea25a86a14b39cb0e28ec85fc80e53f4187bf79af68cc68c17",
+    "answer": "sklearn/utils",
+    "input_tokens": 187,
+    "seconds": 0.12431389999983367
+  },
+  {
+    "id": "scikit-learn__scikit-learn-24769",
+    "arm": "memlet",
+    "digest": "2339a65811b4ea883a2797f8f1ab4bc970c66d7aa165db2efdfecbc4712937f2",
+    "answer": "sklearn/metrics",
+    "input_tokens": 186,
+    "seconds": 0.12594000000171945
+  },
+  {
+    "id": "sympy__sympy-21370",
+    "arm": "catalog",
+    "digest": "7684f066fbc4cf42a40a9c7108daa1fe55e3f9d9460de4fb6d64b87645f68cfd",
+    "answer": "sympy/calculus",
+    "input_tokens": 3041,
+    "seconds": 0.5657528999981878
+  },
+  {
+    "id": "sympy__sympy-21370",
+    "arm": "simple",
+    "digest": "6b2ee58663ec302e7abb0054ecb514230b72061fa4609c6fbf034809aab53239",
+    "answer": "sympy/polys",
+    "input_tokens": 2734,
+    "seconds": 0.5125616000004811
+  },
+  {
+    "id": "sympy__sympy-21370",
+    "arm": "memlet",
+    "digest": "41e69ea7c5e0e655f7dca40ec04a4453f4bbadb3ebfeed315fefcbf9ea783930",
+    "answer": "sympy/printing",
+    "input_tokens": 2734,
+    "seconds": 0.5123198000001139
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25102",
+    "arm": "catalog",
+    "digest": "0b35d5b1386ec05f9e399884cfc8de87cb238a2694fa113dec825ce58f6ac0a0",
+    "answer": "sklearn/tree",
+    "input_tokens": 787,
+    "seconds": 0.15846180000153254
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25102",
+    "arm": "simple",
+    "digest": "6216a4b2dee5665491130b87320efd1a566cebc76086b76018cb4d49bd7d3664",
+    "answer": "sklearn/feature_selection",
+    "input_tokens": 638,
+    "seconds": 0.12148439999873517
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25102",
+    "arm": "memlet",
+    "digest": "3291bf1b773b4cec088309784cf0544a7a34a2d4e7df5439bdb4b2f7599680fd",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 634,
+    "seconds": 0.12317049999910523
+  },
+  {
+    "id": "sympy__sympy-21379",
+    "arm": "catalog",
+    "digest": "cc56efe54cd13fff9f37e0af55a2e219267d5cd72d6e05a9af2d7d26293d1057",
+    "answer": "sympy/assumptions",
+    "input_tokens": 865,
+    "seconds": 0.16470010000193724
+  },
+  {
+    "id": "sympy__sympy-21379",
+    "arm": "simple",
+    "digest": "c60e3edf55993ef3fc8bb78e6ba1b6486166210c55c260566309b0383b3163a7",
+    "answer": "sympy/core",
+    "input_tokens": 561,
+    "seconds": 0.15071660000103293
+  },
+  {
+    "id": "sympy__sympy-21379",
+    "arm": "memlet",
+    "digest": "62eb0afc62a6cb73720a4868788fe12dd91b8d28f0c75a84cd9e6f1d73276ede",
+    "answer": "sympy/utilities",
+    "input_tokens": 558,
+    "seconds": 0.1919402000021364
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25232",
+    "arm": "catalog",
+    "digest": "de73996a13056b709755357d5f8f29799c6355c62cf009ded12eae8e23db0b9e",
+    "answer": "sklearn/impute",
+    "input_tokens": 573,
+    "seconds": 0.29126939999696333
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25232",
+    "arm": "simple",
+    "digest": "828c4eec88b507c29bf76f359eebc250f21e8e69881d0192555e6e55d8171cb0",
+    "answer": "sklearn/impute",
+    "input_tokens": 423,
+    "seconds": 0.2581377999995311
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25232",
+    "arm": "memlet",
+    "digest": "2d3ea924c4503bd993752b883002874d4f15eefd3dfc85710b0b345fc9208024",
+    "answer": "sklearn",
+    "input_tokens": 420,
+    "seconds": 0.23774860000048648
+  },
+  {
+    "id": "sympy__sympy-21432",
+    "arm": "catalog",
+    "digest": "16c621edbc71fbb3baf6c3ba5346a4037c437c56e24aca6b705b55896b5dfbeb",
+    "answer": "sympy/simplify",
+    "input_tokens": 466,
+    "seconds": 0.25556890000007115
+  },
+  {
+    "id": "sympy__sympy-21432",
+    "arm": "simple",
+    "digest": "c53308a62ee5d6d0339be00bc20ea7d55ee3565b4dda73180972b19dff7f9106",
+    "answer": "sympy/printing",
+    "input_tokens": 159,
+    "seconds": 0.23654270000042743
+  },
+  {
+    "id": "sympy__sympy-21432",
+    "arm": "memlet",
+    "digest": "18dfe1fc1daeaf8356f2a4ded72fbb07214ebaa08b1f0a4850ad1293ccb93ce9",
+    "answer": "sympy/printing",
+    "input_tokens": 159,
+    "seconds": 0.1796247999991465
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25299",
+    "arm": "catalog",
+    "digest": "435c329e1029995985be80dd3b67f9f7ec21f5dd5cf91dcbd03b3184b5a5b421",
+    "answer": "sklearn/metrics",
+    "input_tokens": 460,
+    "seconds": 0.20074879999810946
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25299",
+    "arm": "simple",
+    "digest": "152488d513665375cca19fb6925325f1ca72a235463197908a569fdbe3bb9c3d",
+    "answer": "sklearn/metrics",
+    "input_tokens": 310,
+    "seconds": 0.19004399999903399
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25299",
+    "arm": "memlet",
+    "digest": "050b6abcd452bc3f4cf6cd20320c14b3c0e4deebb5b888df6909ba5d959f931f",
+    "answer": "sklearn/metrics",
+    "input_tokens": 311,
+    "seconds": 0.21108409999942523
+  },
+  {
+    "id": "sympy__sympy-21436",
+    "arm": "catalog",
+    "digest": "cb36b16539ddbc3737bcd94135f7c9e7a76dece92c9dfbd260551fd96b6f231f",
+    "answer": "sympy/matrices",
+    "input_tokens": 1239,
+    "seconds": 0.23329129999910947
+  },
+  {
+    "id": "sympy__sympy-21436",
+    "arm": "simple",
+    "digest": "73280cd9d16828ad15912baa5e00707338eebadef916d45db4693782174bf66a",
+    "answer": "sympy/matrices",
+    "input_tokens": 932,
+    "seconds": 0.16852759999892442
+  },
+  {
+    "id": "sympy__sympy-21436",
+    "arm": "memlet",
+    "digest": "36cc1fc947cfaeafdecbce3b749c11121ed5c2fded9de1768bb96c49578463b6",
+    "answer": "sympy/printing",
+    "input_tokens": 932,
+    "seconds": 0.1621495999970648
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25308",
+    "arm": "catalog",
+    "digest": "ec47f22a718174ef20cc6653641d9b31ced74e410fcee0b7e40e3f476f043802",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 8662,
+    "seconds": 2.1877485000004526
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25308",
+    "arm": "simple",
+    "digest": "208fcc44ebb16f176238de0716cd7e76fe68d7d31e590d94ab3999a7fccc16ff",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 8512,
+    "seconds": 2.175328299999819
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25308",
+    "arm": "memlet",
+    "digest": "250dc59c0fad645ff826cc19c891e2f92c26e89b9c574fc47bb0d927e2c324a8",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 8513,
+    "seconds": 2.181024099998467
+  },
+  {
+    "id": "sympy__sympy-21476",
+    "arm": "catalog",
+    "digest": "e9f45cdd1b3c6a0824935fa471f056720156c4c90b5ca2646eca14fe3f22793a",
+    "answer": "sympy/diffgeom",
+    "input_tokens": 1678,
+    "seconds": 0.3761255000026722
+  },
+  {
+    "id": "sympy__sympy-21476",
+    "arm": "simple",
+    "digest": "3e450cf7e04fb0afcdf928d4e9ffe75259572069c756c6069925081a09621d14",
+    "answer": "sympy/diffgeom",
+    "input_tokens": 1372,
+    "seconds": 0.29691580000144313
+  },
+  {
+    "id": "sympy__sympy-21476",
+    "arm": "memlet",
+    "digest": "e013336a9fb152e4c8b6423b0bd5e4d19675c08f37c9870922e9599acd6db757",
+    "answer": "sympy/core",
+    "input_tokens": 1371,
+    "seconds": 0.31333380000069155
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25363",
+    "arm": "catalog",
+    "digest": "36fa35962d8cdcead29318bfef3301fc7f52ad25ef55fb3e05c109867c44f639",
+    "answer": "sklearn",
+    "input_tokens": 404,
+    "seconds": 0.21209040000030654
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25363",
+    "arm": "simple",
+    "digest": "407637227cc5551b999bee94304517ee41c9736fa9dad0684289797d5c527a73",
+    "answer": "sklearn/utils",
+    "input_tokens": 254,
+    "seconds": 0.21306019999974524
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25363",
+    "arm": "memlet",
+    "digest": "494cd31a56a3603e6a2b9524bd051ad481423cb133a36bbdf8975b7585d705e0",
+    "answer": "sklearn",
+    "input_tokens": 253,
+    "seconds": 0.22129270000004908
+  },
+  {
+    "id": "sympy__sympy-21527",
+    "arm": "catalog",
+    "digest": "268649116a7f8a3286e3ac83e67807048b2926507a3185d82e0b958cb5e0f95f",
+    "answer": "sympy/solvers",
+    "input_tokens": 610,
+    "seconds": 0.1918325000006007
+  },
+  {
+    "id": "sympy__sympy-21527",
+    "arm": "simple",
+    "digest": "e47a1d9edb86e93c16b5108f00a76beaed5aeb015971cf270df18381c9d990db",
+    "answer": "sympy/sets",
+    "input_tokens": 303,
+    "seconds": 0.20168909999847529
+  },
+  {
+    "id": "sympy__sympy-21527",
+    "arm": "memlet",
+    "digest": "e1d0e9b2030de62d4cf017943a11cf11d6fed77df8718f9a77227e413c30ca4a",
+    "answer": "sympy/sets",
+    "input_tokens": 303,
+    "seconds": 0.18440449999980046
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25370",
+    "arm": "catalog",
+    "digest": "1ce03c625c3bb95ebba7af9985db9e2f0af699709b695e8147961f59cf32b572",
+    "answer": "sklearn/manifold",
+    "input_tokens": 2103,
+    "seconds": 0.46372859999974025
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25370",
+    "arm": "simple",
+    "digest": "131c3b8ee27724d115a5a7020a71100e26dde2e9bc4a1aa04e3a2392d517792b",
+    "answer": "sklearn/manifold",
+    "input_tokens": 1953,
+    "seconds": 0.41554290000203764
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25370",
+    "arm": "memlet",
+    "digest": "b9ead3981ef47cd97eebc40c457710b931e6c15a42b762eb077dfba1abf96b31",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 1954,
+    "seconds": 0.4202207000016642
+  },
+  {
+    "id": "sympy__sympy-21567",
+    "arm": "catalog",
+    "digest": "57d22ac150b9091a2c670e8223db53bf48dde0bd8cb6d068b4af17c22cf64787",
+    "answer": "sympy/functions/combinatorial",
+    "input_tokens": 625,
+    "seconds": 0.15088230000037584
+  },
+  {
+    "id": "sympy__sympy-21567",
+    "arm": "simple",
+    "digest": "25d2d31c11ba1950ec2a60dd6b5aeca630d271cdbd4ead699e607ffba9b11110",
+    "answer": "sympy/core",
+    "input_tokens": 309,
+    "seconds": 0.17445129999759956
+  },
+  {
+    "id": "sympy__sympy-21567",
+    "arm": "memlet",
+    "digest": "d97352b333a5d07e9958739cd371b457d5bc1f70d7f87cf54731e00b5d50ab76",
+    "answer": "sympy/core",
+    "input_tokens": 309,
+    "seconds": 0.1785801999976684
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25443",
+    "arm": "catalog",
+    "digest": "96bd7ccf7786c90410dad227a2bf8637cc969f1ac460fe51a86a5c4972231d02",
+    "answer": "sklearn/neural_network",
+    "input_tokens": 819,
+    "seconds": 0.19467050000093877
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25443",
+    "arm": "simple",
+    "digest": "441267f27f963241b498f34a5aaef4cbcca56564baaa908c4fd190303ccd7aea",
+    "answer": "sklearn/neural_network",
+    "input_tokens": 670,
+    "seconds": 0.16418870000052266
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25443",
+    "arm": "memlet",
+    "digest": "9ebb18fb5f226445870c8ae41660d7258679da4a481590e61e4d211a5ac65c78",
+    "answer": "sklearn",
+    "input_tokens": 668,
+    "seconds": 0.1708072000001266
+  },
+  {
+    "id": "sympy__sympy-21586",
+    "arm": "catalog",
+    "digest": "46756683cfd818010a67bb4389a8350cef31d8efb0da2024d2161fc3bf4d61b9",
+    "answer": "sympy/parsing",
+    "input_tokens": 883,
+    "seconds": 0.19925720000173897
+  },
+  {
+    "id": "sympy__sympy-21586",
+    "arm": "simple",
+    "digest": "beabf91e99fe132eaacff1d77eafc56c5b079cd79bacaa7e7bebb337a9ae8753",
+    "answer": "sympy/printing",
+    "input_tokens": 570,
+    "seconds": 0.17538380000041798
+  },
+  {
+    "id": "sympy__sympy-21586",
+    "arm": "memlet",
+    "digest": "ef4ee2a556bcaf4948e6ab18d494620616afc4480f7ed13013bb725eb21ebd2b",
+    "answer": "sympy/printing",
+    "input_tokens": 569,
+    "seconds": 0.18052109999916865
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25500",
+    "arm": "catalog",
+    "digest": "aa08da4ed8e5a7be01b7f341237d7776857b6e5e9be81cc0ca93af393225ad3f",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 1492,
+    "seconds": 0.31536899999991874
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25500",
+    "arm": "simple",
+    "digest": "302e691c82f56dd143eb1082f4891e63cb0156130f05214fc8046ce5bb9d8d71",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 1342,
+    "seconds": 0.28778020000027027
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25500",
+    "arm": "memlet",
+    "digest": "38117fb3b0f0dcad75cea63da104b248ee890ed45affab540d14f1f3e8e0c695",
+    "answer": "sklearn/utils",
+    "input_tokens": 1342,
+    "seconds": 0.28962460000184365
+  },
+  {
+    "id": "sympy__sympy-21596",
+    "arm": "catalog",
+    "digest": "a8c02be927fbcecbe6929509e660edc32ab2314c5bbc19e7d97428a1283346aa",
+    "answer": "sympy/diffgeom",
+    "input_tokens": 668,
+    "seconds": 0.16266370000084862
+  },
+  {
+    "id": "sympy__sympy-21596",
+    "arm": "simple",
+    "digest": "4c08b0ab63f1935d4d2f0be295e03c4add20155870281d0005b8bd3ba84b9fbc",
+    "answer": "sympy/sets",
+    "input_tokens": 352,
+    "seconds": 0.15104799999971874
+  },
+  {
+    "id": "sympy__sympy-21596",
+    "arm": "memlet",
+    "digest": "d6f61701c9c93d70d5b0864c18a766b1e932072d9a0e915976b4f71e93cae7c6",
+    "answer": "sympy/sets",
+    "input_tokens": 352,
+    "seconds": 0.14438270000027842
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25570",
+    "arm": "catalog",
+    "digest": "9a2beadfeb45ae054389d5bdf880841079e61455819d36bf396fc7293f643cbd",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 1735,
+    "seconds": 0.3918690999998944
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25570",
+    "arm": "simple",
+    "digest": "ec42c7a68766bb3c77d86f03030bd5714d9aedaaf84020dc591ea8cdc9b90d22",
+    "answer": "sklearn/compose",
+    "input_tokens": 1585,
+    "seconds": 0.3382774000019708
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25570",
+    "arm": "memlet",
+    "digest": "6e6ed313680d7c288aa42bb030bbf3e564e16ca8df5a893733bed660c9d12f71",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 1582,
+    "seconds": 0.33934990000125254
+  },
+  {
+    "id": "sympy__sympy-21612",
+    "arm": "catalog",
+    "digest": "5ba60551414962607d0bf0ecd735516c69e91e67f8afe21dbae149999a9f951e",
+    "answer": "sympy/parsing",
+    "input_tokens": 665,
+    "seconds": 0.19778740000037942
+  },
+  {
+    "id": "sympy__sympy-21612",
+    "arm": "simple",
+    "digest": "ecd608b835e0d40308085a62635762ea83dff437841ba3903aaf8379a348537d",
+    "answer": "sympy/printing",
+    "input_tokens": 349,
+    "seconds": 0.20157389999803854
+  },
+  {
+    "id": "sympy__sympy-21612",
+    "arm": "memlet",
+    "digest": "cc1797667a0aa02d5b37a0a86e4dcb14eba174e680e55acce9671e113a10c86e",
+    "answer": "sympy/printing",
+    "input_tokens": 349,
+    "seconds": 0.18996839999817894
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25589",
+    "arm": "catalog",
+    "digest": "f761c08b6ce602fb447a77025a6f75d702f0f9756c0ef6c419f8010167402cc3",
+    "answer": "sklearn/neural_network",
+    "input_tokens": 1337,
+    "seconds": 0.29468049999923096
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25589",
+    "arm": "simple",
+    "digest": "bfac5d55ac02d3698bc06215fda7b9a835d43369275d3e954bf9a29b980ba078",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 1187,
+    "seconds": 0.26071779999983846
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25589",
+    "arm": "memlet",
+    "digest": "ff5d667216ec903aaf74b676fe46dee737db951f7dd986f88f131daba487fd2d",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 1186,
+    "seconds": 0.2596966000019165
+  },
+  {
+    "id": "sympy__sympy-21614",
+    "arm": "catalog",
+    "digest": "d69b2ccd07566c7c84815cb9a26f13465679867a637000d090d24bcf8b669b50",
+    "answer": "sympy/calculus",
+    "input_tokens": 513,
+    "seconds": 0.15062429999670712
+  },
+  {
+    "id": "sympy__sympy-21614",
+    "arm": "simple",
+    "digest": "4d51fdd828e1e4dcb59904e4617d63b598c3d98fd642ca153ca47ce5303e7188",
+    "answer": "sympy/printing",
+    "input_tokens": 197,
+    "seconds": 0.17381430000023101
+  },
+  {
+    "id": "sympy__sympy-21614",
+    "arm": "memlet",
+    "digest": "894cd96b67d410e5ed3717ea22523efebe071c6466c537d5dcfc3ec1cd898d5d",
+    "answer": "sympy/printing",
+    "input_tokens": 197,
+    "seconds": 0.16121570000177599
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25601",
+    "arm": "catalog",
+    "digest": "e0506c94f7c8ed3fe35753ea7a1510e6d2d6c227a89a44b79a1a626f8b745234",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 1839,
+    "seconds": 0.3961502999991353
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25601",
+    "arm": "simple",
+    "digest": "b301704fe2cbbd2bc45546e66e4f8f21134d255cb0ccd6e75956c0b3900b0752",
+    "answer": "sklearn/utils",
+    "input_tokens": 1689,
+    "seconds": 0.3761717999987013
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25601",
+    "arm": "memlet",
+    "digest": "5f31f40ffd240d9ad1973ac9a0ff381b8bfa8be882264aab9ed83f8ba8d29f8e",
+    "answer": "sklearn",
+    "input_tokens": 1688,
+    "seconds": 0.38433769999755896
+  },
+  {
+    "id": "sympy__sympy-21627",
+    "arm": "catalog",
+    "digest": "091a49051301d05a9fc9454429700c85971812460eee996010ecd7e82c05bdc1",
+    "answer": "sympy/core",
+    "input_tokens": 490,
+    "seconds": 0.1825898999995843
+  },
+  {
+    "id": "sympy__sympy-21627",
+    "arm": "simple",
+    "digest": "cc0494ec32c9c1ba3a54135490421147fbe35397b8d650dd66de200e8667bdb0",
+    "answer": "sympy/core",
+    "input_tokens": 174,
+    "seconds": 0.16233420000207843
+  },
+  {
+    "id": "sympy__sympy-21627",
+    "arm": "memlet",
+    "digest": "6b53e48b661726cc64fb0e82afb7e0745bd2496dea4142032efde2dd5469cfaa",
+    "answer": "sympy/functions/elementary",
+    "input_tokens": 176,
+    "seconds": 0.19436819999828003
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25638",
+    "arm": "catalog",
+    "digest": "826292992f713641c82b6fa2afdf1a0c6dcdc3f71b76e96bcf63db40db60f693",
+    "answer": "sklearn/utils",
+    "input_tokens": 678,
+    "seconds": 0.16325859999778913
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25638",
+    "arm": "simple",
+    "digest": "49c9e48dfdd420b9943518f555d4b2dbfea5d07d25e6efefacfafd1f9af21ead",
+    "answer": "sklearn/utils",
+    "input_tokens": 528,
+    "seconds": 0.17112939999788068
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25638",
+    "arm": "memlet",
+    "digest": "1038aaf03fa4c737df5d68954cc7f1eb265de78286646b78f787a55fb5734f3c",
+    "answer": "sklearn",
+    "input_tokens": 526,
+    "seconds": 0.19151299999793991
+  },
+  {
+    "id": "sympy__sympy-21769",
+    "arm": "catalog",
+    "digest": "d315ffbb5ac0694255faea1e2362c7972ed5cc12fb7c7dc383d0b17d639ca993",
+    "answer": "sympy/physics/quantum",
+    "input_tokens": 1040,
+    "seconds": 0.24631440000302973
+  },
+  {
+    "id": "sympy__sympy-21769",
+    "arm": "simple",
+    "digest": "15e6418bf5f07e0108a8c0afdc3396eb32401396800572c21e4ddef725fa9443",
+    "answer": "sympy/physics/quantum",
+    "input_tokens": 727,
+    "seconds": 0.1819973999990907
+  },
+  {
+    "id": "sympy__sympy-21769",
+    "arm": "memlet",
+    "digest": "fd3dd6bd99f0e73a3897bd984e97727578652cf33bc3268616d3c189dd5fb3ca",
+    "answer": "sympy/printing",
+    "input_tokens": 724,
+    "seconds": 0.16593250000005355
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25672",
+    "arm": "catalog",
+    "digest": "82f07f58a392f39db4ccc05dbfdc547f885e2e0b967aba8d9c63694756d1ed58",
+    "answer": "sklearn/metrics",
+    "input_tokens": 807,
+    "seconds": 0.22811320000255364
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25672",
+    "arm": "simple",
+    "digest": "139d504ceeab99544eaf61e873e5ad691bd78ecfef854b37c742ed3492ba0132",
+    "answer": "sklearn/metrics",
+    "input_tokens": 656,
+    "seconds": 0.2027966000023298
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25672",
+    "arm": "memlet",
+    "digest": "4c23ed980da88d8d2ff356f84c3e2fcf5437a238187ecb8d95c7b9c9c10370ca",
+    "answer": "sklearn/metrics",
+    "input_tokens": 654,
+    "seconds": 0.22544310000012047
+  },
+  {
+    "id": "sympy__sympy-21806",
+    "arm": "catalog",
+    "digest": "9970c33d72d600d9fe4f1b7157b854ee6f54ba8ab17ef44c848fa908f0828154",
+    "answer": "sympy/physics/vector",
+    "input_tokens": 506,
+    "seconds": 0.17747380000218982
+  },
+  {
+    "id": "sympy__sympy-21806",
+    "arm": "simple",
+    "digest": "cca26a5be4e26d9866e959b8ad9c0804e3e835f71790d76c4cff5fe2d5570e25",
+    "answer": "sympy/printing",
+    "input_tokens": 190,
+    "seconds": 0.1765549000010651
+  },
+  {
+    "id": "sympy__sympy-21806",
+    "arm": "memlet",
+    "digest": "a883551a98fff0b8af6608fdd85df14ce8aad631bd6ceaba402bfde9694dc42b",
+    "answer": "sympy/printing",
+    "input_tokens": 190,
+    "seconds": 0.17004660000020522
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25694",
+    "arm": "catalog",
+    "digest": "3f426dc290223a580454ec1de3696861f5530866d8852836ce8c9aef4104ffd3",
+    "answer": "sklearn/neural_network",
+    "input_tokens": 1205,
+    "seconds": 0.2592040999988967
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25694",
+    "arm": "simple",
+    "digest": "6606b337f4584f992c860a7535aa5cd0f87d9bff766061d581a49bfb978a3a74",
+    "answer": "sklearn/neural_network",
+    "input_tokens": 1055,
+    "seconds": 0.24665440000171657
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25694",
+    "arm": "memlet",
+    "digest": "5f6c02e0e2e6b0de21a53dec6ba05239470f772324212c795064bb0bf4b4f035",
+    "answer": "sklearn",
+    "input_tokens": 1054,
+    "seconds": 0.24402180000106455
+  },
+  {
+    "id": "sympy__sympy-21847",
+    "arm": "catalog",
+    "digest": "c442538ae707c511744609cac989930a3d2d7358a382c7667718bfca8df3955f",
+    "answer": "sympy/calculus",
+    "input_tokens": 704,
+    "seconds": 0.16554370000085328
+  },
+  {
+    "id": "sympy__sympy-21847",
+    "arm": "simple",
+    "digest": "3b0d51c98c5e39b44f5136440ac68ec1d8ea27e65564ad727762e8f3a0e7e47c",
+    "answer": "sympy/polys",
+    "input_tokens": 388,
+    "seconds": 0.1772132000005513
+  },
+  {
+    "id": "sympy__sympy-21847",
+    "arm": "memlet",
+    "digest": "39c1ae19cfa06d585f4bf096aeb4f187be1249c4c8e413fcab8f3d0bd2d06e00",
+    "answer": "sympy/core",
+    "input_tokens": 388,
+    "seconds": 0.17736839999997756
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25697",
+    "arm": "catalog",
+    "digest": "10fae83f3baff528ba9fd3d1e2a38a43fe57c73abd683c5a80e1bcf4874d1bbf",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 323,
+    "seconds": 0.24642429999948945
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25697",
+    "arm": "simple",
+    "digest": "d0eee74475277017f85cf9370c71091367de30a43bd748aed1ba387d7e1f7369",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 173,
+    "seconds": 0.29282729999977164
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25697",
+    "arm": "memlet",
+    "digest": "15b649e57ad2dab7bfe3fd033df6f8ecc2853a646b64748127e937b3fb9da2b6",
+    "answer": "sklearn/linear_model",
+    "input_tokens": 172,
+    "seconds": 0.3269432000015513
+  },
+  {
+    "id": "sympy__sympy-21849",
+    "arm": "catalog",
+    "digest": "88376e8e6e68ec83b27964c65ac7ed1804b7d7087c6d90ae27048c6268962590",
+    "answer": "sympy/matrices",
+    "input_tokens": 1290,
+    "seconds": 0.2971398000008776
+  },
+  {
+    "id": "sympy__sympy-21849",
+    "arm": "simple",
+    "digest": "d476da46b7abee2708f866f3fec1d2b0fe9082099ed6cac0cbd2fe0552cab877",
+    "answer": "sympy/printing",
+    "input_tokens": 974,
+    "seconds": 0.2687423999996099
+  },
+  {
+    "id": "sympy__sympy-21849",
+    "arm": "memlet",
+    "digest": "28eef1d1ba715f1495944e77da1e0e592f41f09de2c2457c30780c7662d2bf08",
+    "answer": "sympy/printing",
+    "input_tokens": 976,
+    "seconds": 0.2135801000003994
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25733",
+    "arm": "catalog",
+    "digest": "1d19dbe646b18903ebacaefeb81252544f8e97ff7a5bf6f22e3cda7f002872b9",
+    "answer": "sklearn",
+    "input_tokens": 811,
+    "seconds": 0.2412999000007403
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25733",
+    "arm": "simple",
+    "digest": "ab6abd6f49dd6d752496607d524063568b8b25fef12c08823b172a02a468d0f1",
+    "answer": "sklearn/utils",
+    "input_tokens": 661,
+    "seconds": 0.23927950000143028
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25733",
+    "arm": "memlet",
+    "digest": "51e94df1974ea74f4cf594a24e73b6e684588344d7ffc4c79dbc6688511ec175",
+    "answer": "sklearn/utils",
+    "input_tokens": 659,
+    "seconds": 0.25185849999979837
+  },
+  {
+    "id": "sympy__sympy-21864",
+    "arm": "catalog",
+    "digest": "0dfdc7b9b972b8cd75df4ce13cbad23cd1eccca763cadcdb0e2d87ca2ac03491",
+    "answer": "sympy/combinatorics",
+    "input_tokens": 851,
+    "seconds": 0.20959669999865582
+  },
+  {
+    "id": "sympy__sympy-21864",
+    "arm": "simple",
+    "digest": "7ca90564da40fd2d164ee336a8c04c8565d08f9f23242768e6bc6f7cb64c2684",
+    "answer": "sympy/utilities",
+    "input_tokens": 535,
+    "seconds": 0.2160979000000225
+  },
+  {
+    "id": "sympy__sympy-21864",
+    "arm": "memlet",
+    "digest": "6de5044c82e5bae1853ed0fae56118e1a00ac53a1e5a019e2261393699fc5b15",
+    "answer": "sympy/utilities",
+    "input_tokens": 535,
+    "seconds": 0.20703649999995832
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25744",
+    "arm": "catalog",
+    "digest": "1400bbd55044bb84691920616e7248fcbdfd232ac5e0cb34947e60d164b29c18",
+    "answer": "sklearn/tree",
+    "input_tokens": 952,
+    "seconds": 0.25443019999875105
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25744",
+    "arm": "simple",
+    "digest": "2e669f77e1dae9f36e03115a306658fd52e39302a75414987d68e68b84308647",
+    "answer": "sklearn/tree",
+    "input_tokens": 801,
+    "seconds": 0.21000280000225757
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25744",
+    "arm": "memlet",
+    "digest": "82483b230d00ce2cdb27a49aa1c1514041024d6f1292b53772fb75b161f0867e",
+    "answer": "sklearn",
+    "input_tokens": 799,
+    "seconds": 0.24855910000042059
+  },
+  {
+    "id": "sympy__sympy-21930",
+    "arm": "catalog",
+    "digest": "ac58a720d358621dc295d7aa80fbfea9310dff1108e7819265074a9d2fbae4f2",
+    "answer": "sympy/matrices",
+    "input_tokens": 604,
+    "seconds": 0.19093119999888586
+  },
+  {
+    "id": "sympy__sympy-21930",
+    "arm": "simple",
+    "digest": "dd4232b2ac735a3c5d8a8a33788222ff8891b164564f62a62ea77ee54c3ed906",
+    "answer": "sympy/printing",
+    "input_tokens": 288,
+    "seconds": 0.17606049999812967
+  },
+  {
+    "id": "sympy__sympy-21930",
+    "arm": "memlet",
+    "digest": "12e17397149e10d3c1ba40935f07c536dfd6828836316998e3978cd42c664a0b",
+    "answer": "sympy/printing",
+    "input_tokens": 288,
+    "seconds": 0.16933539999809
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25747",
+    "arm": "catalog",
+    "digest": "63079164a646c1dca6ff65017acbbdc50af2c65cd24bed0f44f3022666ff61cf",
+    "answer": "sklearn/compose",
+    "input_tokens": 1888,
+    "seconds": 0.4065705000029993
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25747",
+    "arm": "simple",
+    "digest": "0373ad4123bd1bb645befdf16c883137cb1c1c2ca2b89b4fe695f858a0c5e765",
+    "answer": "sklearn/utils",
+    "input_tokens": 1740,
+    "seconds": 0.39261270000133663
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25747",
+    "arm": "memlet",
+    "digest": "5b60b38779ceed306f245293f09b2cfac36703f59ae764686fb06049b5c05616",
+    "answer": "sklearn",
+    "input_tokens": 1736,
+    "seconds": 0.39334709999820916
+  },
+  {
+    "id": "sympy__sympy-21931",
+    "arm": "catalog",
+    "digest": "dc11d99f604bd31f56f08098f4657ff127a9bc7730aa7696db7b362a27e452b2",
+    "answer": "sympy/crypto",
+    "input_tokens": 714,
+    "seconds": 0.16896030000134488
+  },
+  {
+    "id": "sympy__sympy-21931",
+    "arm": "simple",
+    "digest": "a2abda043fd9faee860b6af7e7bd1d08b9a358a546708b7912b25a0824239b3c",
+    "answer": "sympy/printing",
+    "input_tokens": 391,
+    "seconds": 0.15431900000112364
+  },
+  {
+    "id": "sympy__sympy-21931",
+    "arm": "memlet",
+    "digest": "a2abda043fd9faee860b6af7e7bd1d08b9a358a546708b7912b25a0824239b3c",
+    "answer": "sympy/printing",
+    "input_tokens": 391,
+    "seconds": 0.1493029999983264
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25752",
+    "arm": "catalog",
+    "digest": "6e32c20289f62737643dfc083eeacb2a95b7a6a41926cf3afbbeb16248f4a403",
+    "answer": "sklearn/metrics/cluster",
+    "input_tokens": 998,
+    "seconds": 0.2151795999998285
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25752",
+    "arm": "simple",
+    "digest": "ec4ae6c0c04fc14a8eb9cd85e071f25c8f3e2cdc5693f7659233875877afab7e",
+    "answer": "sklearn/cluster",
+    "input_tokens": 848,
+    "seconds": 0.19924230000106036
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25752",
+    "arm": "memlet",
+    "digest": "43a4bf4c5d5a8b4d075022a1c62537c64d241a6c3b9f8879cd531ca7005a4609",
+    "answer": "sklearn",
+    "input_tokens": 844,
+    "seconds": 0.19837290000214125
+  },
+  {
+    "id": "sympy__sympy-21932",
+    "arm": "catalog",
+    "digest": "30bdc0855258d58ee1b84c254726c8fa0d9e118ad92decc7eedd94e87d374e2f",
+    "answer": "sympy/physics/vector",
+    "input_tokens": 488,
+    "seconds": 0.20985710000240942
+  },
+  {
+    "id": "sympy__sympy-21932",
+    "arm": "simple",
+    "digest": "1f9d5814823f93388ee0ea9ad5306c2c00ec96b1ae75095041034813a338a94a",
+    "answer": "sympy/sets",
+    "input_tokens": 165,
+    "seconds": 0.2140311000002839
+  },
+  {
+    "id": "sympy__sympy-21932",
+    "arm": "memlet",
+    "digest": "7f0f3a78b23a9d7b62cb1a616a87c73d5e36f5df942233a17254b901b3019c87",
+    "answer": "sympy/sets",
+    "input_tokens": 168,
+    "seconds": 0.2877248000004329
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25774",
+    "arm": "catalog",
+    "digest": "e5edce62787a6a5dc67fdd1aafd32c6b1ab42b16a2396adc192c44ee65855339",
+    "answer": "sklearn/neural_network",
+    "input_tokens": 462,
+    "seconds": 0.274909600000683
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25774",
+    "arm": "simple",
+    "digest": "671657b9130f7a8dbe0ee83a1b11b7796eb31b2063a92723d8fe45e560570c84",
+    "answer": "sklearn/utils",
+    "input_tokens": 312,
+    "seconds": 0.1768597000009322
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25774",
+    "arm": "memlet",
+    "digest": "29bd51f5d2dfbe4bc79ea6cb4fb26cd6dd0ff16c0ba0433f5c927268bd7a27d7",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 311,
+    "seconds": 0.1933153999998467
+  },
+  {
+    "id": "sympy__sympy-21952",
+    "arm": "catalog",
+    "digest": "af369922ea5ec5a1b36bf21ab464096d843e287248874ff71c67b4f1b5db2b67",
+    "answer": "sympy/assumptions",
+    "input_tokens": 697,
+    "seconds": 0.23237829999925452
+  },
+  {
+    "id": "sympy__sympy-21952",
+    "arm": "simple",
+    "digest": "d0f8659d1bd6b2bcee973c8745f31b7863d70662d97edae2ad737689aa0b955c",
+    "answer": "sympy/assumptions",
+    "input_tokens": 376,
+    "seconds": 0.22155220000058762
+  },
+  {
+    "id": "sympy__sympy-21952",
+    "arm": "memlet",
+    "digest": "b271f35d43cc6799460363e332efed79a887a5f6f9dd19e986543fddfa875fe9",
+    "answer": "sympy/core",
+    "input_tokens": 376,
+    "seconds": 0.3018235999988974
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25805",
+    "arm": "catalog",
+    "digest": "0ee7e6dd00ae9f27100445aedf1525587c575af8697c95ccd5dcccdb73df6dde",
+    "answer": "sklearn",
+    "input_tokens": 610,
+    "seconds": 0.2490858000019216
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25805",
+    "arm": "simple",
+    "digest": "e6dd0846bcbddbf6a0efa596d821aa512d6e97a9dc318522622569cc9e444840",
+    "answer": "sklearn/utils",
+    "input_tokens": 460,
+    "seconds": 0.23276919999989332
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25805",
+    "arm": "memlet",
+    "digest": "52034fb48428ccca3ba0c9fb1b50860413132d29b72f0cbc6f3f5eb01fa07a6f",
+    "answer": "sklearn",
+    "input_tokens": 458,
+    "seconds": 0.2560680000024149
+  },
+  {
+    "id": "sympy__sympy-22005",
+    "arm": "catalog",
+    "digest": "ff09f1f11fe1df32aab7e53eaeff9df61b4bb3e1177b888bfe7aaf1298e45058",
+    "answer": "sympy/functions/elementary",
+    "input_tokens": 886,
+    "seconds": 0.24997349999830476
+  },
+  {
+    "id": "sympy__sympy-22005",
+    "arm": "simple",
+    "digest": "6d15004dd701ae211ba3ba13ef00108d71daf391efc4e5779d570cf366831510",
+    "answer": "sympy/solvers",
+    "input_tokens": 563,
+    "seconds": 0.25678330000300775
+  },
+  {
+    "id": "sympy__sympy-22005",
+    "arm": "memlet",
+    "digest": "bf316447d027360bc87212236757bba583d4ca37fa9ee16e4651f3862c2893c8",
+    "answer": "sympy/core",
+    "input_tokens": 563,
+    "seconds": 0.26554489999762154
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25931",
+    "arm": "catalog",
+    "digest": "38d6046365e4c36da3c99ecdf24f35a00b34b1476d87062d725fe5502a05faf0",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 1048,
+    "seconds": 0.25940690000061295
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25931",
+    "arm": "simple",
+    "digest": "1cd12d3cd2ad75969882291b1151fe9d6a60085601fe534dcd9dc98675fdf1c6",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 895,
+    "seconds": 0.2889359000000695
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25931",
+    "arm": "memlet",
+    "digest": "ba7d3028fbaa14b141ac429f73c3bd3fa8055539ed33ee36dbe98b1a72ad73c4",
+    "answer": "sklearn/utils",
+    "input_tokens": 895,
+    "seconds": 0.2603313000035996
+  },
+  {
+    "id": "sympy__sympy-22080",
+    "arm": "catalog",
+    "digest": "2e654c7c1003248343e76b70ea1c304f4c4932baa7d279ae07f5f66910875755",
+    "answer": "sympy/codegen",
+    "input_tokens": 621,
+    "seconds": 0.3013728000005358
+  },
+  {
+    "id": "sympy__sympy-22080",
+    "arm": "simple",
+    "digest": "4b977e0fec6dab501aecc1b0732a699facce48442aa30a06ab5bab9a408cd91e",
+    "answer": "sympy/printing",
+    "input_tokens": 298,
+    "seconds": 0.25763170000209357
+  },
+  {
+    "id": "sympy__sympy-22080",
+    "arm": "memlet",
+    "digest": "c96611a04d0cea84675b9c9b7ecefeb55884b67091e0cb97e395104345d8f39e",
+    "answer": "sympy/printing",
+    "input_tokens": 298,
+    "seconds": 0.23082390000126907
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25969",
+    "arm": "catalog",
+    "digest": "a11cef698fb7eeaa2b3078825741efacbdac2e06c04e16f938a43b096403149f",
+    "answer": "sklearn/metrics",
+    "input_tokens": 655,
+    "seconds": 0.22971419999885256
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25969",
+    "arm": "simple",
+    "digest": "2b6bf9c7ebec354dd3ec8ff3731d667e763813d5cedc81ec108fcfd0bc6cfb1f",
+    "answer": "sklearn",
+    "input_tokens": 502,
+    "seconds": 0.24589600000035716
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25969",
+    "arm": "memlet",
+    "digest": "81298d1548a58d225b05098255a3a63cc8335efc6914bf244a8a69ea259e4879",
+    "answer": "sklearn",
+    "input_tokens": 502,
+    "seconds": 0.2531581000002916
+  },
+  {
+    "id": "sympy__sympy-22098",
+    "arm": "catalog",
+    "digest": "40f7be8cc55baa2a1767abe3b943bbef0ea52bb332b9fff18205d792121cd0be",
+    "answer": "sympy/parsing",
+    "input_tokens": 776,
+    "seconds": 0.2633096999998088
+  },
+  {
+    "id": "sympy__sympy-22098",
+    "arm": "simple",
+    "digest": "de6b2b7eb37932e401a373cacd5a39f55c1b3e67ee4d7e8e7b63872e160d114e",
+    "answer": "sympy/printing",
+    "input_tokens": 453,
+    "seconds": 0.3216778999994858
+  },
+  {
+    "id": "sympy__sympy-22098",
+    "arm": "memlet",
+    "digest": "eac7ccc7361f2ad4914315a378d49152919ef56d965047d33fd917937b382937",
+    "answer": "sympy/printing",
+    "input_tokens": 453,
+    "seconds": 0.26570490000085556
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25973",
+    "arm": "catalog",
+    "digest": "11fa9833f8da0f3483f5e9d31c9e59fa59430fe4a38862dfd89ef59e5d87c80a",
+    "answer": "sklearn/neighbors",
+    "input_tokens": 705,
+    "seconds": 0.27928049999900395
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25973",
+    "arm": "simple",
+    "digest": "1aceb366c4cd5ae317071682ca37de6029eea5f3516120b5ac870897697cf5ce",
+    "answer": "sklearn/feature_selection",
+    "input_tokens": 545,
+    "seconds": 0.3932561000001442
+  },
+  {
+    "id": "scikit-learn__scikit-learn-25973",
+    "arm": "memlet",
+    "digest": "8a1441105376078f768f11b43751321273372aa1eb2c52bb1f03f042f8142d0c",
+    "answer": "sklearn/model_selection",
+    "input_tokens": 549,
+    "seconds": 0.3716359999998531
+  },
+  {
+    "id": "sympy__sympy-22236",
+    "arm": "catalog",
+    "digest": "3311d460555cd85cca312f7ceebe275f26f9b1ca4033005e34f722a930a4d4c2",
+    "answer": "sympy/printing/pretty",
+    "input_tokens": 515,
+    "seconds": 0.293390000002546
+  },
+  {
+    "id": "sympy__sympy-22236",
+    "arm": "simple",
+    "digest": "f3e894021ae1b9582247ac278f2dbd6c2a9f67938a810245eb3ff28f03a89a87",
+    "answer": "sympy/printing",
+    "input_tokens": 192,
+    "seconds": 0.5029092000004312
+  },
+  {
+    "id": "sympy__sympy-22236",
+    "arm": "memlet",
+    "digest": "155b5931b0c5ec2ed666507490df6648c4b4e1b64618bc1b28e994e2fffd7300",
+    "answer": "sympy/printing",
+    "input_tokens": 192,
+    "seconds": 0.4986029000028793
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26194",
+    "arm": "catalog",
+    "digest": "b640f58f1280bc882bf7f45dad70e8f48f1db218785444cfda478b564125a6e8",
+    "answer": "sklearn/metrics",
+    "input_tokens": 590,
+    "seconds": 0.29286710000087623
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26194",
+    "arm": "simple",
+    "digest": "262020fe42ea259f92944de4b356647c95f94ad90907db4226c8f14f1869f169",
+    "answer": "sklearn/metrics",
+    "input_tokens": 429,
+    "seconds": 0.2617370000007213
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26194",
+    "arm": "memlet",
+    "digest": "1acc2e5c2f1a8646874b72a39854d1046907785b52c33cda58edcddf34220426",
+    "answer": "sklearn",
+    "input_tokens": 431,
+    "seconds": 0.3066380999989633
+  },
+  {
+    "id": "sympy__sympy-22383",
+    "arm": "catalog",
+    "digest": "ae8a32e387d136b1ddd684b8ffcac3f656c775e14d3461f0239088900c35f447",
+    "answer": "sympy/algebras",
+    "input_tokens": 737,
+    "seconds": 0.2195845999995072
+  },
+  {
+    "id": "sympy__sympy-22383",
+    "arm": "simple",
+    "digest": "2af4219262c1faac904bc0829a9730743dfc1c3622591608ead76a24c1d2514a",
+    "answer": "sympy/solvers",
+    "input_tokens": 414,
+    "seconds": 0.23166069999933825
+  },
+  {
+    "id": "sympy__sympy-22383",
+    "arm": "memlet",
+    "digest": "fba58170f22cef5ba0dc44d998d96b1d9569c3cbdf76e2835855b126a48d2389",
+    "answer": "sympy/printing",
+    "input_tokens": 414,
+    "seconds": 0.23597789999985253
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26242",
+    "arm": "catalog",
+    "digest": "d1a170127623143dd3e6dc1be801977f7c85bf5c848c31b0175afaefee976ebc",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 647,
+    "seconds": 0.24700060000031954
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26242",
+    "arm": "simple",
+    "digest": "642f58fdfbb9a477118936ca18a1b36c8c4a71af5de405af532a7556f557d75d",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 486,
+    "seconds": 0.24604100000215112
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26242",
+    "arm": "memlet",
+    "digest": "e8e2db9ef901125f463b8bc4670206ba6593e9e026924fda3ebbff54fb4d49a4",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 486,
+    "seconds": 0.21225720000074944
+  },
+  {
+    "id": "sympy__sympy-22402",
+    "arm": "catalog",
+    "digest": "d539d6b3d9b6fe681583061456fc838f23cb5b23dada950ab178e6b66e151a2d",
+    "answer": "sympy/functions/combinatorial",
+    "input_tokens": 462,
+    "seconds": 0.24820309999995516
+  },
+  {
+    "id": "sympy__sympy-22402",
+    "arm": "simple",
+    "digest": "f478206b257c03e49d0e37072185fadd8451d46489445e43cbdb1e683b6d3ef6",
+    "answer": "sympy/printing",
+    "input_tokens": 139,
+    "seconds": 0.2140213999991829
+  },
+  {
+    "id": "sympy__sympy-22402",
+    "arm": "memlet",
+    "digest": "232b51eb21ffb9d529c05273be6a7b9f5af7ceb53c94b566016a58a6a870dbf5",
+    "answer": "sympy/printing",
+    "input_tokens": 139,
+    "seconds": 0.2062874000002921
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26289",
+    "arm": "catalog",
+    "digest": "a50bead7affe4e751da4227d08820ef98b6ad232d6bd52286444b196abc1ccb1",
+    "answer": "sklearn/tree",
+    "input_tokens": 523,
+    "seconds": 0.17834659999789437
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26289",
+    "arm": "simple",
+    "digest": "3374b9b17c37a051a2c21befdd6dd462da762cf9062e5f795019c46eefcfadab",
+    "answer": "sklearn/tree",
+    "input_tokens": 361,
+    "seconds": 0.21508580000227084
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26289",
+    "arm": "memlet",
+    "digest": "e59c9449b0364f8b8a99403b90d83c9471aa503d65afdd57f65c4f9ef3cc0cc9",
+    "answer": "sklearn",
+    "input_tokens": 362,
+    "seconds": 0.24532190000172704
+  },
+  {
+    "id": "sympy__sympy-22456",
+    "arm": "catalog",
+    "digest": "1f61f635f1e4aa0c67bd97f0f7a1349cc5828db8844856acb32256cd9d32f8d2",
+    "answer": "sympy/codegen",
+    "input_tokens": 500,
+    "seconds": 0.3311759999996866
+  },
+  {
+    "id": "sympy__sympy-22456",
+    "arm": "simple",
+    "digest": "85fc9f0c2c9ebbf249ba6f95aef0e274ddf254fbe5aacdd0a1f430eb2e86b626",
+    "answer": "sympy/codegen",
+    "input_tokens": 177,
+    "seconds": 0.32483660000070813
+  },
+  {
+    "id": "sympy__sympy-22456",
+    "arm": "memlet",
+    "digest": "d29b6f9d437a6793eb2a2ded380028476e9dc667e07d700332798669f858dcac",
+    "answer": "sympy/printing",
+    "input_tokens": 177,
+    "seconds": 0.3160895000000892
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26318",
+    "arm": "catalog",
+    "digest": "a8db57ff503cda462ce9f53bcd40e32009832abd10ab886efc6a3e847c5c61ff",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 539,
+    "seconds": 0.27672509999683825
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26318",
+    "arm": "simple",
+    "digest": "93cbcc3b8ea4dc5605231a68e3055c4dc77e990fe0a3b01ecf0239e7230230cc",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 378,
+    "seconds": 0.2975232999997388
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26318",
+    "arm": "memlet",
+    "digest": "f5863a2dca91f2bd082a106d25206a9c29bf772ab67883005f72306dd51e1e16",
+    "answer": "sklearn/ensemble",
+    "input_tokens": 379,
+    "seconds": 0.2873031999988598
+  },
+  {
+    "id": "sympy__sympy-22706",
+    "arm": "catalog",
+    "digest": "eed4618c5459e0d4e12c64e477a6491f0d6023ad4730bb1f8861b18cea8eda63",
+    "answer": "sympy/matrices",
+    "input_tokens": 482,
+    "seconds": 0.30308379999769386
+  },
+  {
+    "id": "sympy__sympy-22706",
+    "arm": "simple",
+    "digest": "35f25e733289c9023fb7bf92dce90befa802a1729fcdc88253ff0a5d0b51bae4",
+    "answer": "sympy/printing",
+    "input_tokens": 159,
+    "seconds": 0.28748040000209585
+  },
+  {
+    "id": "sympy__sympy-22706",
+    "arm": "memlet",
+    "digest": "6545e34098181b0f6a0b2b2bb039747ce1bbb6d90d5764f05789bb9f6741242e",
+    "answer": "sympy/core",
+    "input_tokens": 161,
+    "seconds": 0.27738640000097803
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26323",
+    "arm": "catalog",
+    "digest": "b9deb2a848b7060781d07ca0d40e97230d001529467689954d7d80c86c398115",
+    "answer": "sklearn/compose",
+    "input_tokens": 1032,
+    "seconds": 0.25682790000064415
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26323",
+    "arm": "simple",
+    "digest": "5c2c3d2d1ccb3af726ccc54e417e4b8f416f08df58ab4835b6272b12aae198c3",
+    "answer": "sklearn",
+    "input_tokens": 872,
+    "seconds": 0.2735936999997648
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26323",
+    "arm": "memlet",
+    "digest": "cd2bcc4efcf6ee6e943499986d141987de741c800db1dec9add56220f4de5d6b",
+    "answer": "sklearn/compose",
+    "input_tokens": 873,
+    "seconds": 0.20513799999753246
+  },
+  {
+    "id": "sympy__sympy-22714",
+    "arm": "catalog",
+    "digest": "ca781abb9e64c2e3e74382270c658c541625d5a4cbbce91d047b747599b05b82",
+    "answer": "sympy/functions/combinatorial",
+    "input_tokens": 879,
+    "seconds": 0.20557900000130758
+  },
+  {
+    "id": "sympy__sympy-22714",
+    "arm": "simple",
+    "digest": "cea66ac39b1eefa17d34901d871b510ab9e07043c95f689b0adc9fcd4736b05b",
+    "answer": "sympy/printing",
+    "input_tokens": 556,
+    "seconds": 0.1825475000005099
+  },
+  {
+    "id": "sympy__sympy-22714",
+    "arm": "memlet",
+    "digest": "2dbd58468b26905b2d0e30a35e8c10555879f74e11dd0a50f762f8c247ede3c3",
+    "answer": "sympy/parsing",
+    "input_tokens": 556,
+    "seconds": 0.19557179999901564
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26400",
+    "arm": "catalog",
+    "digest": "49c01ef7d87c0f313a5db974952872ddb29c38e5f94bb8c1ba57af21d4ea675f",
+    "answer": "sklearn/preprocessing",
+    "input_tokens": 1238,
+    "seconds": 0.2627695000010135
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26400",
+    "arm": "simple",
+    "digest": "c0881035d5cc3193b03ea5afc56bddfc0813c2f18840921a6cc550330549254b",
+    "answer": "sklearn",
+    "input_tokens": 1079,
+    "seconds": 0.2464345999978832
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26400",
+    "arm": "memlet",
+    "digest": "5b7304ea5b0b49d80dd79a4495b563f336ebff19ff4556088ca091c6526eaecd",
+    "answer": "sklearn/compose",
+    "input_tokens": 1080,
+    "seconds": 0.24514260000069044
+  },
+  {
+    "id": "sympy__sympy-22740",
+    "arm": "catalog",
+    "digest": "c43909179bb941b1031fb1cccda80b05ee546d4ab505f2f4ca4d69400eb51a41",
+    "answer": "sympy/codegen",
+    "input_tokens": 1051,
+    "seconds": 0.24427819999982603
+  },
+  {
+    "id": "sympy__sympy-22740",
+    "arm": "simple",
+    "digest": "9eec29a107e33f9ed2e548b90fb40ffe55a075565d574a3ceeaa3bde34ecb3f2",
+    "answer": "sympy/printing",
+    "input_tokens": 729,
+    "seconds": 0.3440578999980062
+  },
+  {
+    "id": "sympy__sympy-22740",
+    "arm": "memlet",
+    "digest": "2f4cd42a74218a016439d32e41b25c35e86cf6a86c20f99d7742c3c76bdd76f8",
+    "answer": "sympy/printing",
+    "input_tokens": 728,
+    "seconds": 0.29641500000070664
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26634",
+    "arm": "catalog",
+    "digest": "d019c5dcfc609188c83d3b8eb68c70740918c7df24fa965ace5e8585d7350a6b",
+    "answer": "sklearn/decomposition",
+    "input_tokens": 476,
+    "seconds": 0.21457490000102553
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26634",
+    "arm": "simple",
+    "digest": "cb510c798f761bc07a5a80426436b45dffe2c2e4b48da55887823df032bc15a2",
+    "answer": "sklearn/decomposition",
+    "input_tokens": 315,
+    "seconds": 0.2540416000010737
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26634",
+    "arm": "memlet",
+    "digest": "a09782a1ff52f3686cf759f1715033125e297a09da4f5fd86f79f32a3b712728",
+    "answer": "sklearn/decomposition",
+    "input_tokens": 317,
+    "seconds": 0.29521339999701013
+  },
+  {
+    "id": "sympy__sympy-22773",
+    "arm": "catalog",
+    "digest": "91a1f3ad3947137e7742a7e62ca30dcb33e6d9620ea8e3957ae00818d86feaa0",
+    "answer": "sympy/matrices",
+    "input_tokens": 607,
+    "seconds": 0.22363340000083554
+  },
+  {
+    "id": "sympy__sympy-22773",
+    "arm": "simple",
+    "digest": "3e985306040f0c9004f2f60c217cc8f4e0bf924e7e405c713df011bb42d081b5",
+    "answer": "sympy/printing",
+    "input_tokens": 284,
+    "seconds": 0.2852651000030164
+  },
+  {
+    "id": "sympy__sympy-22773",
+    "arm": "memlet",
+    "digest": "3e985306040f0c9004f2f60c217cc8f4e0bf924e7e405c713df011bb42d081b5",
+    "answer": "sympy/printing",
+    "input_tokens": 284,
+    "seconds": 0.25428180000017164
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26644",
+    "arm": "catalog",
+    "digest": "aece4161d3ba7baa5241d73289e9eb94eb29c9f0efe8c9c868b21c9c43d8279a",
+    "answer": "sklearn/inspection",
+    "input_tokens": 374,
+    "seconds": 0.2637475999981689
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26644",
+    "arm": "simple",
+    "digest": "b6df7b46013a9ef7e92a169771e3e18845d779666f115726d46ffe8ea4057ee8",
+    "answer": "sklearn",
+    "input_tokens": 213,
+    "seconds": 0.3473617999989074
+  },
+  {
+    "id": "scikit-learn__scikit-learn-26644",
+    "arm": "memlet",
+    "digest": "3d87fe1979e155e48233088e236ab456021e2b3680259a81ff99c1c1518da9f1",
+    "answer": "sklearn/metrics",
+    "input_tokens": 215,
+    "seconds": 0.27516060000198195
+  },
+  {
+    "id": "sympy__sympy-22914",
+    "arm": "catalog",
+    "digest": "2407150df2a6d1a62e667a6f8f5d161f5374c3fd66ab76b1c33dc749e04a47cc",
+    "answer": "sympy/printing",
+    "input_tokens": 586,
+    "seconds": 0.23149389999889536
+  },
+  {
+    "id": "sympy__sympy-22914",
+    "arm": "simple",
+    "digest": "1a2be5d15f221ce5e869407c5ac97debf824892d9db5fe520dc58501d5ef9daf",
+    "answer": "sympy/printing",
+    "input_tokens": 263,
+    "seconds": 0.24552589999802876
+  },
+  {
+    "id": "sympy__sympy-22914",
+    "arm": "memlet",
+    "digest": "0e8f2eaefc97ca5c9cdc3932290628a26f303c5c394c0eb35405863d2448ceb5",
+    "answer": "sympy/printing",
+    "input_tokens": 263,
+    "seconds": 0.2765928000007989
+  },
+  {
+    "id": "sympy__sympy-22934",
+    "arm": "catalog",
+    "digest": "3ff7a55ae431ead81299fcf8046d69656c5a1f061d4bea6889b979d998712bb8",
+    "answer": "sympy/simplify",
+    "input_tokens": 444,
+    "seconds": 0.21667820000220672
+  },
+  {
+    "id": "sympy__sympy-22934",
+    "arm": "simple",
+    "digest": "a1263fe949e884a3fc39e2c0f2b3e557ef264bcda7044661ac69c6c03adccd25",
+    "answer": "sympy/sets",
+    "input_tokens": 121,
+    "seconds": 0.2431168000002799
+  },
+  {
+    "id": "sympy__sympy-22934",
+    "arm": "memlet",
+    "digest": "f26d349551308b0b12524d72c81b3be591b322e3cbc0503c3dc553fb7bab2962",
+    "answer": "sympy/core",
+    "input_tokens": 123,
+    "seconds": 0.2624078000008012
+  },
+  {
+    "id": "sympy__sympy-22969",
+    "arm": "catalog",
+    "digest": "b07448446acb4bbcf63baa3d905719f3d9e30ab73f8f571aff84eb1996d7ed2d",
+    "answer": "sympy/physics",
+    "input_tokens": 921,
+    "seconds": 0.24762270000064746
+  },
+  {
+    "id": "sympy__sympy-22969",
+    "arm": "simple",
+    "digest": "f2d6295531781b4461711a5701d01c12edadfc9b9d1d478b914a51e5757998b9",
+    "answer": "sympy/physics/optics",
+    "input_tokens": 600,
+    "seconds": 0.4198584999976447
+  },
+  {
+    "id": "sympy__sympy-22969",
+    "arm": "memlet",
+    "digest": "6e71e5432d0de4cd385ab7094efb8ce6daf8fdfbfbf50af7491992a8f26e84ca",
+    "answer": "sympy/core",
+    "input_tokens": 598,
+    "seconds": 0.3439557000019704
+  },
+  {
+    "id": "sympy__sympy-23021",
+    "arm": "catalog",
+    "digest": "f783fd2bd4a1754543b8cb293e577a2264c4f78dbc6e0edef097d20d219ebbc5",
+    "answer": "sympy/solvers",
+    "input_tokens": 1591,
+    "seconds": 0.3404824000026565
+  },
+  {
+    "id": "sympy__sympy-23021",
+    "arm": "simple",
+    "digest": "88f281f08a129145131e000ce8082392e78c05e842917aee1451ce6e7906375b",
+    "answer": "sympy/solvers",
+    "input_tokens": 1268,
+    "seconds": 0.2742543999993359
+  },
+  {
+    "id": "sympy__sympy-23021",
+    "arm": "memlet",
+    "digest": "71b15e819f3d2e9195d8aa945e74b2647604fadd44fe8259101f79ee675a205e",
+    "answer": "sympy/printing",
+    "input_tokens": 1270,
+    "seconds": 0.28508789999978035
+  },
+  {
+    "id": "sympy__sympy-23117",
+    "arm": "catalog",
+    "digest": "60d95d8d59c9b449e802ec004c97c5e8d31103a83da78139bc39bb02ab327bda",
+    "answer": "sympy/holonomic",
+    "input_tokens": 834,
+    "seconds": 0.3493540999988909
+  },
+  {
+    "id": "sympy__sympy-23117",
+    "arm": "simple",
+    "digest": "6f3023d5a8886914889e1218bb4dde8c594f3058f8a448ede193037f849d289b",
+    "answer": "sympy/tensor/array",
+    "input_tokens": 512,
+    "seconds": 0.3223528999988048
+  },
+  {
+    "id": "sympy__sympy-23117",
+    "arm": "memlet",
+    "digest": "2694f5e38edc8dfc922a994a55c118f7e9cd102946037e0675554f3d6a022b34",
+    "answer": "sympy/core",
+    "input_tokens": 511,
+    "seconds": 0.3336225999992166
+  },
+  {
+    "id": "sympy__sympy-23141",
+    "arm": "catalog",
+    "digest": "2aeeb304578f767fcc554d72ddc30ea231da35b37c9a2ed415c50c90db4ec33c",
+    "answer": "sympy/integrals",
+    "input_tokens": 966,
+    "seconds": 0.2609277000010479
+  },
+  {
+    "id": "sympy__sympy-23141",
+    "arm": "simple",
+    "digest": "f659fabe86ab28910bc9d9390d7f118d34f7d71e7ebc2ec70793573f7d861d7d",
+    "answer": "sympy/integrals",
+    "input_tokens": 644,
+    "seconds": 0.2475311000016518
+  },
+  {
+    "id": "sympy__sympy-23141",
+    "arm": "memlet",
+    "digest": "049bfbfff99eec0821948df1f9ee69d856634d0b88e8c81c5067ebcca8957c4b",
+    "answer": "sympy/parsing",
+    "input_tokens": 643,
+    "seconds": 0.1926601999984996
+  },
+  {
+    "id": "sympy__sympy-23191",
+    "arm": "catalog",
+    "digest": "12887c524682798dbc9387900e44eef39ded11fa00537da0a113f695b40230e8",
+    "answer": "sympy/printing/pretty",
+    "input_tokens": 1011,
+    "seconds": 0.21457269999882556
+  },
+  {
+    "id": "sympy__sympy-23191",
+    "arm": "simple",
+    "digest": "402d68ca3fa2090c6b7beaeadb329141bf49af3f469e9cbea70830193a4f976e",
+    "answer": "sympy/printing/pretty",
+    "input_tokens": 690,
+    "seconds": 0.1683286000006774
+  },
+  {
+    "id": "sympy__sympy-23191",
+    "arm": "memlet",
+    "digest": "8264d9ab19fb84c22777f3a3bf689a59f708cf7d1f415ef00196b0c7ada20e35",
+    "answer": "sympy/printing",
+    "input_tokens": 690,
+    "seconds": 0.16820779999761726
+  },
+  {
+    "id": "sympy__sympy-23262",
+    "arm": "catalog",
+    "digest": "4de41824b88964b4cdda0beb020fb7eb20efa43c2488e169951f12bb6ef95e97",
+    "answer": "sympy/printing",
+    "input_tokens": 689,
+    "seconds": 0.20142760000089766
+  },
+  {
+    "id": "sympy__sympy-23262",
+    "arm": "simple",
+    "digest": "2c55b2788b6bf0cbafe8261e11d45ee7a208072e16cb7db442d7f3365eee3240",
+    "answer": "sympy/printing",
+    "input_tokens": 366,
+    "seconds": 0.1861773999989964
+  },
+  {
+    "id": "sympy__sympy-23262",
+    "arm": "memlet",
+    "digest": "63859bd89c82e28e9cbd650c8b3ae0e5d19d0284a3cad195a3c03b11e95db3c8",
+    "answer": "sympy/printing",
+    "input_tokens": 366,
+    "seconds": 0.16743569999744068
+  },
+  {
+    "id": "sympy__sympy-23296",
+    "arm": "catalog",
+    "digest": "60540efe087a9aa06996ab1fecb3d7070384e34b7a202ce964a52154e23f25b5",
+    "answer": "sympy/physics",
+    "input_tokens": 827,
+    "seconds": 0.19583659999989322
+  },
+  {
+    "id": "sympy__sympy-23296",
+    "arm": "simple",
+    "digest": "09973dbf7199c530e3e1e2686eeb24b03e761cc496dd3cd7d61502a3030ffd7f",
+    "answer": "sympy/physics/units",
+    "input_tokens": 506,
+    "seconds": 0.2090107000003627
+  },
+  {
+    "id": "sympy__sympy-23296",
+    "arm": "memlet",
+    "digest": "950056bd8f779c30b8000d0edd39dc351215b8399c35c8150ddbc49dfc95a3ba",
+    "answer": "sympy/printing",
+    "input_tokens": 505,
+    "seconds": 0.30279349999909755
+  },
+  {
+    "id": "sympy__sympy-23413",
+    "arm": "catalog",
+    "digest": "45d1397bc8dbf9d3ec560a290c21b5171024f67c7087dad283f34d5b77869bc9",
+    "answer": "sympy/matrices",
+    "input_tokens": 545,
+    "seconds": 0.3729817000021285
+  },
+  {
+    "id": "sympy__sympy-23413",
+    "arm": "simple",
+    "digest": "d7198bb6fbabf86db1ab860c6f5b59f15d46c4493aad58436cfeec55c69e2f63",
+    "answer": "sympy/tensor/array",
+    "input_tokens": 223,
+    "seconds": 0.326713499998732
+  },
+  {
+    "id": "sympy__sympy-23413",
+    "arm": "memlet",
+    "digest": "130c85a5db696565c58a0bbd458efb28aa588baea39e1f79b19c3f8ac8f8f2d8",
+    "answer": "sympy/printing",
+    "input_tokens": 227,
+    "seconds": 0.2745653999991191
+  },
+  {
+    "id": "sympy__sympy-23534",
+    "arm": "catalog",
+    "digest": "10162f45f4f08328f971391a4d5511f9005163cbd29193bcfe0ff49d632dcac7",
+    "answer": "sympy/core",
+    "input_tokens": 598,
+    "seconds": 0.2996911000009277
+  },
+  {
+    "id": "sympy__sympy-23534",
+    "arm": "simple",
+    "digest": "f57bfc378b10e559768dc8efe1a4c6c86f4b2171515b088b245f0990e6b3e79f",
+    "answer": "sympy/printing",
+    "input_tokens": 275,
+    "seconds": 0.24191380000047502
+  },
+  {
+    "id": "sympy__sympy-23534",
+    "arm": "memlet",
+    "digest": "26a41a8c52703d2a260182ecfb0167e367d3287f6d4ed59f33ab39799a52618c",
+    "answer": "sympy/core",
+    "input_tokens": 275,
+    "seconds": 0.22936610000033397
+  },
+  {
+    "id": "sympy__sympy-23560",
+    "arm": "catalog",
+    "digest": "690124c89dbb7355f0022b8f7f3c786ee50660d1b253ace20327da49133343f9",
+    "answer": "sympy/functions/elementary",
+    "input_tokens": 640,
+    "seconds": 0.28162979999979143
+  },
+  {
+    "id": "sympy__sympy-23560",
+    "arm": "simple",
+    "digest": "f3453bcb4f88ba40cd7cf6753c137c6808d8fbfb238c8a3f76b2d35d582124ba",
+    "answer": "sympy/core",
+    "input_tokens": 317,
+    "seconds": 0.35828140000012354
+  },
+  {
+    "id": "sympy__sympy-23560",
+    "arm": "memlet",
+    "digest": "f3453bcb4f88ba40cd7cf6753c137c6808d8fbfb238c8a3f76b2d35d582124ba",
+    "answer": "sympy/core",
+    "input_tokens": 317,
+    "seconds": 0.319667899999331
+  },
+  {
+    "id": "sympy__sympy-23729",
+    "arm": "catalog",
+    "digest": "56982810efba7227c02b07a5fab9772ba3cd2d547a96be2832ea1733797d959c",
+    "answer": "sympy/codegen",
+    "input_tokens": 791,
+    "seconds": 0.31460409999999683
+  },
+  {
+    "id": "sympy__sympy-23729",
+    "arm": "simple",
+    "digest": "55e2c10e3a81b68e99dd7adf2f4c6b024e61f917261b1673cd108c9ff7aa385b",
+    "answer": "sympy/printing",
+    "input_tokens": 468,
+    "seconds": 0.2555093000009947
+  },
+  {
+    "id": "sympy__sympy-23729",
+    "arm": "memlet",
+    "digest": "1fda42c568a7d4eeb3be15828623247fbe8de386c5af35669632595203654bc9",
+    "answer": "sympy/printing",
+    "input_tokens": 469,
+    "seconds": 0.31873369999811985
+  },
+  {
+    "id": "sympy__sympy-23808",
+    "arm": "catalog",
+    "digest": "695eaab776d63e21c23576864b8ee121cab8aad36254cb03ca2c818c2ef3cf29",
+    "answer": "sympy/functions/elementary",
+    "input_tokens": 1002,
+    "seconds": 0.3280230999989726
+  },
+  {
+    "id": "sympy__sympy-23808",
+    "arm": "simple",
+    "digest": "1db65ab9a4b32618e6218f047e26108eff3617b32b0fa17b56793e29e6030870",
+    "answer": "sympy/solvers",
+    "input_tokens": 679,
+    "seconds": 0.315912499998376
+  },
+  {
+    "id": "sympy__sympy-23808",
+    "arm": "memlet",
+    "digest": "7b9d7b1dd21c9949cdbb9b97f8ff181edacec0601e8f539a097c5ef55554af72",
+    "answer": "sympy/core",
+    "input_tokens": 679,
+    "seconds": 0.251786799999536
+  },
+  {
+    "id": "sympy__sympy-23824",
+    "arm": "catalog",
+    "digest": "78b818cf38b60809966171de1104ebcd1072d955ed4963e81fe8105afa563ed7",
+    "answer": "sympy/physics",
+    "input_tokens": 980,
+    "seconds": 0.36645539999881294
+  },
+  {
+    "id": "sympy__sympy-23824",
+    "arm": "simple",
+    "digest": "61828c92a260e5019c260ec1c67306cfed081c3734f376f8c6bf82ab3f8b20b7",
+    "answer": "sympy/physics",
+    "input_tokens": 646,
+    "seconds": 0.28224039999986417
+  },
+  {
+    "id": "sympy__sympy-23824",
+    "arm": "memlet",
+    "digest": "16117628cbcf1454e3a9ef61135170c2312f9c598018429cacaa0ce806a12849",
+    "answer": "sympy/simplify",
+    "input_tokens": 647,
+    "seconds": 0.24790869999924325
+  },
+  {
+    "id": "sympy__sympy-23950",
+    "arm": "catalog",
+    "digest": "fd164e3ab560d9394f2b52a560fe758101a7b11c81d9a798187edde2edd1d68b",
+    "answer": "sympy/sets",
+    "input_tokens": 666,
+    "seconds": 0.29075400000147056
+  },
+  {
+    "id": "sympy__sympy-23950",
+    "arm": "simple",
+    "digest": "3ebec0dbef23262975ddf1ed332c344dd0d341bc401f643488e2874b9c669d6e",
+    "answer": "sympy/functions/elementary",
+    "input_tokens": 325,
+    "seconds": 0.3323488999994879
+  },
+  {
+    "id": "sympy__sympy-23950",
+    "arm": "memlet",
+    "digest": "2d840d58e95e1622aa5ea6be8f7c1e514ec6fe936220c6f6bfd0d3d551848bab",
+    "answer": "sympy/sets",
+    "input_tokens": 323,
+    "seconds": 0.2909837000006519
+  },
+  {
+    "id": "sympy__sympy-24066",
+    "arm": "catalog",
+    "digest": "fb341e2b1fefb49b52cb21c3d2dd5d019e2f0b3e7018061a6f81ba9aff6f08d7",
+    "answer": "sympy/physics",
+    "input_tokens": 590,
+    "seconds": 0.2339003999986744
+  },
+  {
+    "id": "sympy__sympy-24066",
+    "arm": "simple",
+    "digest": "2cb75bbc6e81b9275524c17f05be22c29432a7fa3981cb693b6eacff7ee0029b",
+    "answer": "sympy/physics/units",
+    "input_tokens": 249,
+    "seconds": 0.24599320000197622
+  },
+  {
+    "id": "sympy__sympy-24066",
+    "arm": "memlet",
+    "digest": "c16fddc35b41900744c5a1d6c2396a134ecf7c1f6d34fdad1b5b846f2ae0eb9e",
+    "answer": "sympy/physics/units",
+    "input_tokens": 249,
+    "seconds": 0.2314356000024418
+  },
+  {
+    "id": "sympy__sympy-24102",
+    "arm": "catalog",
+    "digest": "7a7e92cd93622c836f1881e7fa4a39e61a3c6cfbff02fc3d3f6af1a9809d6f7b",
+    "answer": "sympy/parsing",
+    "input_tokens": 845,
+    "seconds": 0.2224848000005295
+  },
+  {
+    "id": "sympy__sympy-24102",
+    "arm": "simple",
+    "digest": "923f387537fd6952182e1bb3fd1e25df38915669626e9edb5fc4fb740168c453",
+    "answer": "sympy/parsing",
+    "input_tokens": 502,
+    "seconds": 0.28383559999929275
+  },
+  {
+    "id": "sympy__sympy-24102",
+    "arm": "memlet",
+    "digest": "6ab31b9cf5d1444fcc59f6287be66f2b5d242fbc9518d3094e81834230ddc135",
+    "answer": "sympy/core",
+    "input_tokens": 502,
+    "seconds": 0.26019319999977597
+  },
+  {
+    "id": "sympy__sympy-24152",
+    "arm": "catalog",
+    "digest": "5f56c8dccfd3de0bd45b74c61464bae8ddbd4dfb58ca7c4bec30bf2693387bbb",
+    "answer": "sympy/integrals",
+    "input_tokens": 960,
+    "seconds": 0.2147971000013058
+  },
+  {
+    "id": "sympy__sympy-24152",
+    "arm": "simple",
+    "digest": "661317455375090fa62c0ec938fc362d7c972963872f7bf4bc6851195b2d8358",
+    "answer": "sympy/physics/quantum",
+    "input_tokens": 620,
+    "seconds": 0.17840240000077756
+  },
+  {
+    "id": "sympy__sympy-24152",
+    "arm": "memlet",
+    "digest": "55cfdd6f735e77c827cec3b4315b5d5979349cee10a6fb5c5e87c8af5eb2555f",
+    "answer": "sympy/core",
+    "input_tokens": 617,
+    "seconds": 0.18842480000239448
+  },
+  {
+    "id": "sympy__sympy-24213",
+    "arm": "catalog",
+    "digest": "9129136b418e333e37c6d5bd64d1ec1976f9ad2b4f05f6a6d503adab6718d0e2",
+    "answer": "sympy/assumptions",
+    "input_tokens": 704,
+    "seconds": 0.2019732999979169
+  },
+  {
+    "id": "sympy__sympy-24213",
+    "arm": "simple",
+    "digest": "0fb44ee5e29117f998877a4ecea255a926b36e1e1f4bd4f848398671173b4947",
+    "answer": "sympy/physics/units",
+    "input_tokens": 363,
+    "seconds": 0.43187310000212165
+  },
+  {
+    "id": "sympy__sympy-24213",
+    "arm": "memlet",
+    "digest": "e4f33b32441faa87fbd43a40aace705f0bcf48a2ec0135abd84e40df979a8112",
+    "answer": "sympy/printing",
+    "input_tokens": 368,
+    "seconds": 0.24090430000069318
+  },
+  {
+    "id": "sympy__sympy-24325",
+    "arm": "catalog",
+    "digest": "1aab69a7c116796c3eaa9818a272aa7c6e6ff585a7852fe36c333cb9bc36740e",
+    "answer": "sympy/assumptions",
+    "input_tokens": 1084,
+    "seconds": 0.2750071999980719
+  },
+  {
+    "id": "sympy__sympy-24325",
+    "arm": "simple",
+    "digest": "79101e39084c0df5337fe7e8f7af675fcf8526ca50b620b29a7166c31ec9c54a",
+    "answer": "sympy/physics/units",
+    "input_tokens": 743,
+    "seconds": 0.4088679999986198
+  },
+  {
+    "id": "sympy__sympy-24325",
+    "arm": "memlet",
+    "digest": "5b9089c9e606a4d68e055bf1c55ee623dea82471cb5f8cdcaed54a19811754b8",
+    "answer": "sympy/physics/units",
+    "input_tokens": 743,
+    "seconds": 0.2487007999989146
+  },
+  {
+    "id": "sympy__sympy-24353",
+    "arm": "catalog",
+    "digest": "7a5909d579d459e4c53fb602cc78f9e1698f78f18215258ff3923f6666cfea51",
+    "answer": "sympy/matrices",
+    "input_tokens": 591,
+    "seconds": 0.21280050000132178
+  },
+  {
+    "id": "sympy__sympy-24353",
+    "arm": "simple",
+    "digest": "61433206c188ac41de7b27ae3a8cbc4a162fa28fa199f90882e479dd93ee1f82",
+    "answer": "sympy/utilities",
+    "input_tokens": 248,
+    "seconds": 0.2574868999981845
+  },
+  {
+    "id": "sympy__sympy-24353",
+    "arm": "memlet",
+    "digest": "c9cc4a39db63f31cd808d85d0e7268e892d79ab620cf0d25ddfd5c8ae60b8cde",
+    "answer": "sympy/utilities",
+    "input_tokens": 248,
+    "seconds": 0.2356980000004114
+  },
+  {
+    "id": "sympy__sympy-24370",
+    "arm": "catalog",
+    "digest": "792b34f5dd8267e3a8f594dfda09fb8373a3bea595335dc0346e676a69ec60c3",
+    "answer": "sympy/testing",
+    "input_tokens": 1221,
+    "seconds": 0.27347739999822807
+  },
+  {
+    "id": "sympy__sympy-24370",
+    "arm": "simple",
+    "digest": "0d8f61808fe2fd7ea2d48443ac02234d84b9df0ddb6db93b624c6b7eca20f5c6",
+    "answer": "sympy/core",
+    "input_tokens": 872,
+    "seconds": 0.2002984999999171
+  },
+  {
+    "id": "sympy__sympy-24370",
+    "arm": "memlet",
+    "digest": "31bee849117247a949efd95d60d038a42d20163299654c9bab175a5f9cbbb654",
+    "answer": "sympy/core",
+    "input_tokens": 872,
+    "seconds": 0.2040608000024804
+  },
+  {
+    "id": "sympy__sympy-24443",
+    "arm": "catalog",
+    "digest": "aa6282595d84a0be91060b20e70052a726b0273845dc391c748d72d200a629df",
+    "answer": "sympy/combinatorics",
+    "input_tokens": 671,
+    "seconds": 0.21176139999806765
+  },
+  {
+    "id": "sympy__sympy-24443",
+    "arm": "simple",
+    "digest": "f75a5ba30887db32907f293770c03bf6abf6bd041940b3c52031edfbcb0ba5f2",
+    "answer": "sympy/combinatorics",
+    "input_tokens": 324,
+    "seconds": 0.2609788999980083
+  },
+  {
+    "id": "sympy__sympy-24443",
+    "arm": "memlet",
+    "digest": "a0ff5e01e34ad442d4df30e4e4069115824c6e283ed264da5551a698ce5c3933",
+    "answer": "sympy/ntheory",
+    "input_tokens": 322,
+    "seconds": 0.21714540000175475
+  },
+  {
+    "id": "sympy__sympy-24455",
+    "arm": "catalog",
+    "digest": "0b6cf5a7430d7cfe96a8c04bc7539fbf1601af4199c138fa8f75f78b4e450aab",
+    "answer": "sympy/combinatorics",
+    "input_tokens": 1168,
+    "seconds": 0.2632400000002235
+  },
+  {
+    "id": "sympy__sympy-24455",
+    "arm": "simple",
+    "digest": "62a10db75d37ec70ad97def3bd2f920afd983730ed29c7417db176b6f658e8f0",
+    "answer": "sympy/combinatorics",
+    "input_tokens": 821,
+    "seconds": 0.20425780000005034
+  },
+  {
+    "id": "sympy__sympy-24455",
+    "arm": "memlet",
+    "digest": "293167e83f198036f5bad87d2f31d2cb05191a18400ded966258a5e5166c260e",
+    "answer": "sympy/polys",
+    "input_tokens": 819,
+    "seconds": 0.19896309999967343
+  },
+  {
+    "id": "sympy__sympy-24539",
+    "arm": "catalog",
+    "digest": "6379fe3e585be40e1206521d9215364afc6c49d41fc06eb34277870a4c356451",
+    "answer": "sympy/polys",
+    "input_tokens": 691,
+    "seconds": 0.23874770000111312
+  },
+  {
+    "id": "sympy__sympy-24539",
+    "arm": "simple",
+    "digest": "20790d9dbac67682b22bb59b6039374516d13e103315ccbee7341fa8ccfb2639",
+    "answer": "sympy/polys",
+    "input_tokens": 342,
+    "seconds": 0.2025681999984954
+  },
+  {
+    "id": "sympy__sympy-24539",
+    "arm": "memlet",
+    "digest": "ed4a1b3783c03f0765b3b6f28e69af7b493e226d120796e221eb6ddf375cc6d9",
+    "answer": "sympy/core",
+    "input_tokens": 342,
+    "seconds": 0.2652874999985215
+  },
+  {
+    "id": "sympy__sympy-24562",
+    "arm": "catalog",
+    "digest": "f1a46b76e654d264936ca7823195f9e933f807883cfef77bc7892526045b35a7",
+    "answer": "sympy/testing",
+    "input_tokens": 542,
+    "seconds": 0.27733140000054846
+  },
+  {
+    "id": "sympy__sympy-24562",
+    "arm": "simple",
+    "digest": "97c609ed8a6f6c5097fb65278100de9a26a78f7ffea9f790a770095568fb6216",
+    "answer": "sympy/printing",
+    "input_tokens": 193,
+    "seconds": 0.2830878999993729
+  },
+  {
+    "id": "sympy__sympy-24562",
+    "arm": "memlet",
+    "digest": "188f038bc94f61a256357f7706160ec961101c4559d9427a8bc83bcf6fe7d87c",
+    "answer": "sympy/core",
+    "input_tokens": 195,
+    "seconds": 0.32152530000166735
+  },
+  {
+    "id": "sympy__sympy-24638",
+    "arm": "catalog",
+    "digest": "1e48701e4b030bb6e0156c8019c90eaedb30e92135ff3253e4408d1430df466c",
+    "answer": "sympy/testing",
+    "input_tokens": 543,
+    "seconds": 0.3629373999974632
+  },
+  {
+    "id": "sympy__sympy-24638",
+    "arm": "simple",
+    "digest": "797ee8b8c42a3d83e0628b64bdc12b636d4f611165c1fd2f86e08e0023570ef6",
+    "answer": "sympy/tensor/array",
+    "input_tokens": 195,
+    "seconds": 0.31712310000148136
+  },
+  {
+    "id": "sympy__sympy-24638",
+    "arm": "memlet",
+    "digest": "b5519b72f1e2cbdee30a77595ab4f681126063a83eeedf1cec86454bdb2a6e3b",
+    "answer": "sympy/core",
+    "input_tokens": 196,
+    "seconds": 0.2838785999992979
+  },
+  {
+    "id": "sympy__sympy-24661",
+    "arm": "catalog",
+    "digest": "0cfdb56599b138751064d56cb536cf7b40f7c0ebf21ba93966d9e3c7b824a18c",
+    "answer": "sympy/parsing",
+    "input_tokens": 556,
+    "seconds": 0.269977399999334
+  },
+  {
+    "id": "sympy__sympy-24661",
+    "arm": "simple",
+    "digest": "a41ebb086d390ebe8f98a5f05e151783ce808a69a0d589666c7c5748bcebb802",
+    "answer": "sympy/printing",
+    "input_tokens": 207,
+    "seconds": 0.25300489999790443
+  },
+  {
+    "id": "sympy__sympy-24661",
+    "arm": "memlet",
+    "digest": "7c83f9de72a7ad0f815e5dd8219d890a84fd2f5aa50d0c2a9bbd9dd55e6863fe",
+    "answer": "sympy/core",
+    "input_tokens": 207,
+    "seconds": 0.26131700000041747
+  },
+  {
+    "id": "sympy__sympy-24723",
+    "arm": "catalog",
+    "digest": "b3b88b870a23d2ce251239571075282f3e013ed1ec23a3b213a1a74d2caa6ae0",
+    "answer": "sympy/holonomic",
+    "input_tokens": 842,
+    "seconds": 0.21803049999653012
+  },
+  {
+    "id": "sympy__sympy-24723",
+    "arm": "simple",
+    "digest": "9a1ff612185273ba552dfc929d85a96efc7353d6ca443b2fd414628cf3c80379",
+    "answer": "sympy/stats",
+    "input_tokens": 492,
+    "seconds": 0.288977000000159
+  },
+  {
+    "id": "sympy__sympy-24723",
+    "arm": "memlet",
+    "digest": "d9e24b146ce6343f8a8c51e69a31761721c7f3c26046d54c42e14485c9843008",
+    "answer": "sympy/printing",
+    "input_tokens": 493,
+    "seconds": 0.36415670000133105
+  },
+  {
+    "id": "sympy__sympy-24909",
+    "arm": "catalog",
+    "digest": "e8f88202f07a5934ced765d772725dd8ddc82f8147b80a03a72322eb4f4735d7",
+    "answer": "sympy/assumptions",
+    "input_tokens": 626,
+    "seconds": 0.3745256000001973
+  },
+  {
+    "id": "sympy__sympy-24909",
+    "arm": "simple",
+    "digest": "cb87303318b9eab45a145cdaf8ed4ae7598b06a7c812b28251b46a26b53d8d6d",
+    "answer": "sympy/physics/units",
+    "input_tokens": 279,
+    "seconds": 0.330362900000182
+  },
+  {
+    "id": "sympy__sympy-24909",
+    "arm": "memlet",
+    "digest": "a196d321f68527f2d942e709b1d71cd958f8773c3465910c91fab93a3b409e16",
+    "answer": "sympy/printing",
+    "input_tokens": 279,
+    "seconds": 0.2867313999995531
+  }
+]

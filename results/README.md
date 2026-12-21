@@ -1,5 +1,9 @@
 # Experiment evidence
 
+[Full experiment catalog](../docs/EXPERIMENT_CATALOG.md) · [SMS controls](sms_controls/README.md) · [Online routing](online_routing/README.md) · [Firefox replay](two_speed_memory/README.md)
+
+## Original frozen snapshot
+
 [November 25 snapshot](2026-11-25/manifest.json) indexes the frozen reports on edits, composition, standalone children, and reversal recovery. The [experimental record](../docs/EXPERIMENTS.md) connects the research questions to results and limitations. Generated checkpoints and datasets are obtained using the [replication steps](../docs/REPLICATION.md).
 
 ```sh
