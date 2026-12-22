@@ -6,6 +6,8 @@ import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 import {encode,evaluate,forward,written,fitted} from './model'
 import data from './data.json'
+import {Qwen} from './Qwen'
+import probe from './probe.json'
 import Library from './Library'
 import Surface from './Surface'
 import mark from '../mark.svg'
@@ -68,9 +70,15 @@ function Diagram({layers,w,sel,pick}:{layers:number[][],w:number[],sel:number,pi
 }
 function Play(){
  const [mode,change]=useState('Written'),[w,set]=useState(written),[sel,pick]=useState(39)
- const [msg,type]=useState(data.messages[0]),[full,expand]=useState(false),[detail,show]=useState(false)
+ const [msg,type]=useState(probe.examples[0].text),[full,expand]=useState(false),[detail,show]=useState(false)
+ const [override,adjust]=useState<number|null>(null)
+ const load=(text:string)=>{type(text);adjust(null)}
+
  const base=mode==='Written'?written:fitted
- const x=useMemo(()=>encode(msg),[msg]),{hidden,spam}=forward(x,w),ev=useMemo(()=>evaluate(w),[w])
+ const raw=useMemo(()=>encode(msg),[msg])
+ const x=raw.slice()
+ x[7]=override??raw[7]
+ const {hidden,spam}=forward(x,w),ev=useMemo(()=>evaluate(w),[w])
  const edited=w.some((v,i)=>v!==base[i])
  const update=(v:number)=>set(w.map((n,i)=>i===sel?v:n))
  useEffect(()=>{
@@ -80,11 +88,15 @@ function Play(){
   return ()=>{document.body.style.overflow='';window.removeEventListener('keydown',close)}
  },[full])
  return <section className={'wrap section '+(full?'full':'')} id="playground">
- <div className="sectionhead"><div><h2>Neural playground</h2><p>Edit a weight and see how a tiny SMS classifier responds.</p></div>
+ <div className="sectionhead"><div><h2>Neural playground</h2><p>Edit a weight and see how a tiny SMS classifier responds.</p><a className="link" href="#qwen">Try the Qwen weight edit ↓</a></div>
  <div className="tools"><div className="tabs">{['Written','Fitted'].map(n=><button key={n} title={n==="Written"?"Directly authored tensors":"Trained with AdamW on 24 vectors"} aria-pressed={mode===n} onClick={()=>{if(mode===n)return;change(n);set(n==='Written'?written:fitted)}}>{n}</button>)}</div>
  <button title="Reset weights" aria-label="Reset weights" onClick={()=>set([...base])}><RotateCcw/></button>
  <button aria-label={full?'Exit expanded view':'Expand playground'} title="Toggle expanded view" onClick={()=>expand(!full)}>{full?<Minimize2/>:<Maximize2/>}</button>
  </div></div>
+ <div className="smsIntro">
+ <div className="pipeline">{['Raw SMS','Character-level byte patterns','1,024 numerical features','PCA · 8 inputs','4 hidden neurons','Ham / Spam'].map((step,i)=><React.Fragment key={step}>{i>0&&<ArrowRight aria-hidden="true"/>}<span>{step}</span></React.Fragment>)}</div>
+ <p>Both networks used the same <strong>24 labeled vectors</strong> from 12 ham and 12 spam messages. For <strong>Written</strong>, the author saw only those vectors and their labels and supplied the weights directly. For <strong>Fitted</strong>, AdamW learned the weights from those same examples.</p>
+ </div>
  <div className="lab">
  <div className="visual">
  <div className="panelhead"><strong><Activity/>Network</strong><span className="mono">8 → 4 → 2 &nbsp; / &nbsp; 46 parameters</span></div>
@@ -97,17 +109,33 @@ function Play(){
  <aside>
  <div className="panelhead"><strong>SMS classifier</strong><span className="live">Live</span></div>
  <div className="inspect">
- <div className="row"><label htmlFor="message">Input message</label><button className="link" onClick={()=>type(data.messages[(data.messages.indexOf(msg)+1)%4])}>Try example <ArrowRight/></button></div>
- <textarea id="message" value={msg} onChange={e=>type(e.target.value)} placeholder="Type a text message…" maxLength={2000}/>
+ <div className="row"><label htmlFor="message">Input message</label><button className="link" onClick={()=>load(data.messages[(data.messages.indexOf(msg)+1)%4])}>Try example <ArrowRight/></button></div>
+ <div className="exampleBtns">{['Free gift','Free holiday','Meeting'].map((name,i)=>{
+  const text=probe.examples[i]?.text??data.messages[1]
+  return <button key={name} aria-pressed={text===msg} onClick={()=>load(text)}>{name}</button>
+ })}</div>
+ <textarea id="message" value={msg} onChange={e=>load(e.target.value)} placeholder="Type a text message…" maxLength={2000}/>
  <div className="row"><label>Prediction</label><strong className="result">{spam>.5?'Spam':'Ham'}</strong></div>
  {[spam,1-spam].map((v,i)=><div className="score" key={i}><div className="row"><span>{i?'Ham':'Spam'}</span><b>{(v*100).toFixed(1)}%</b></div><div className="track"><div style={{width:v*100+'%',background:i?'#b0b1bc':'var(--violet)'}}/></div></div>)}
- <hr/>
+ <div className="feature">
+ <div className="row"><label htmlFor="x8">Input X8 · {signed(x[7])}</label><button className="link" onClick={()=>adjust(null)}>Restore {signed(raw[7])}</button></div>
+ <input id="x8" type="range" aria-label="Eighth input" min={Math.min(-3,Math.floor(raw[7]))} max={Math.max(3,Math.ceil(raw[7]))} step=".01" value={x[7]} onChange={e=>adjust(+e.target.value)}/>
+ <div className="row"><button className="link" onClick={()=>adjust(0)}>Zero X8</button><small>Only this message changes</small></div>
+ </div>
  <button className="row metric" aria-expanded={detail} onClick={()=>show(!detail)}><span>Test macro F1 <Info/></span><b>{ev.f1.toFixed(2)} <ChevronDown style={{transform:detail?'rotate(180deg)':''}}/></b></button>
  <small>{ev.correct}/256 correct · {edited?'Modified weights':mode==='Written'?'Written weights':'AdamW · seed 0'}</small>
  {detail&&<p className="note">{ev.matrix[0][1]} false alarms · {ev.matrix[1][0]} missed spam. Macro F1 averages both class F1 scores on a balanced test set. Prediction bars show softmax scores, which may be poorly calibrated.</p>}
  </div></aside>
  </div>
- <p className="hint">Select a line to edit its weight. Select a hidden or output node to edit its bias. Edits stay in this tab.</p>
+ <div className="walkthrough x8">
+ <div><strong>Try changing just X8</strong>
+ <p>PCA compresses the 1,024 features into eight numbers. X8 combines many byte patterns. It has no single meaning like “gift”.</p>
+ <p>Choose <b>Free gift</b> and press <b>Zero X8</b>. With the original weights, Written flips to spam. Switch to Fitted and it still says ham. With <b>Free holiday</b>, zeroing X8 leaves both decisions unchanged.</p>
+ <small>Ham scores for this message · original model weights</small>
+ <div className="pair"><span>Network</span><span>Original X8</span><span>Current X8</span>
+ {[written,fitted].map((net,i)=><React.Fragment key={i}><span>{i?'Fitted':'Written'}</span>{[raw,x].map((input,j)=><b key={j}>{(100*(1-forward(input,net).spam)).toFixed(2)}%</b>)}</React.Fragment>)}</div>
+ </div>
+ <p className="hint">Select a line to edit its weight. Select a hidden or output node to edit its bias. Edits stay in this tab.</p></div><Qwen msg={msg} load={load}/>
  </section>
 }
 const trials=[

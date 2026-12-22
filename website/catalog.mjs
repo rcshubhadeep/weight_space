@@ -1,6 +1,12 @@
 // Build a portable index from the research catalog. Fail on missing evidence.
-import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync,readdirSync,statSync} from 'node:fs'
 const root=new URL('../',import.meta.url)
+const assets=new URL('./public/',import.meta.url)
+for(const name of readdirSync(assets,{recursive:true})){
+ const file=statSync(new URL(name.replaceAll('\\','/'),assets))
+ if(file.isFile() && (/\.(safetensors|gguf|onnx|onnx_data)$/i.test(name)||file.size>16*1024**2))
+  throw Error('Keep checkpoints and large assets outside the website public directory: '+name)
+}
 const read=p=>readFileSync(new URL(p,root),'utf8')
 const entries=[]
 function add(topic,method,title,summary,...sources){

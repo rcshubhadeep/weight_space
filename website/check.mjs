@@ -1,6 +1,17 @@
 import {encode,forward,written,fitted} from './src/model.ts'
 import data from './src/data.json' with {type:'json'}
 import assert from 'node:assert/strict'
+import probe from './src/probe.json' with {type:'json'}
+assert.deepEqual(probe.labels,['ham','spam'])
+for(const [i,e] of probe.examples.entries()){
+ const x=encode(e.text)
+ const score=(v,w)=>Number(((1-forward(v,w).spam)*100).toFixed(2))
+ assert.deepEqual([written,fitted].map(w=>[score(x,w),score(x.with(7,0),w)]),
+  i===0?[[97.25,45.52],[99.87,66.06]]:[[21.30,28.88],[62.21,75.39]])
+ for(const r of [e.before,e.after]){
+  assert.ok(Math.abs(r.scores[1]-1/(1+Math.exp(r.logits[0]-r.logits[1])))<1e-10)
+ }
+}
 data.messages.forEach((m,i)=>forward(encode(m),written).scores.forEach((v,j)=>assert.ok(Math.abs(v-data.reference[i][j])<1e-5)))
 for(const [name,w] of [['writer',written],['fitted_0',fitted]])
  assert.deepEqual(data.vectors.map(v=>Number(forward(v,w).spam>.5)),data.checks[name])

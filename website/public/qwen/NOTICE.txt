@@ -1,0 +1,5 @@
+Qwen2.5-1.5B-Instruct by the Qwen Team, Apache License 2.0
+https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+Weight Space repackaged the tokenizer with chunk checksums in tokens.gz.
+heads.bin contains two original output rows and their SMS-adapted versions.
+The checkpoint itself is distributed separately by Qwen.

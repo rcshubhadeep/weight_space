@@ -1,0 +1,56 @@
+{
+  "checkpoint": "Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "strength": 2.0,
+  "labels": [
+    "ham",
+    "spam"
+  ],
+  "examples": [
+    {
+      "text": "Collect your free gift today! It is waiting for you. Click the link below.",
+      "before": {
+        "logits": [
+          29.46875,
+          29.359375
+        ],
+        "scores": [
+          0.5273165233795671,
+          0.47268347662043286
+        ]
+      },
+      "after": {
+        "logits": [
+          28.328125,
+          30.515625
+        ],
+        "scores": [
+          0.10087862273005653,
+          0.8991213772699436
+        ]
+      }
+    },
+    {
+      "text": "Congratulations! You've won a free holiday. Call now to claim your prize!",
+      "before": {
+        "logits": [
+          26.640625,
+          29.625
+        ],
+        "scores": [
+          0.04813677111663481,
+          0.9518632288833652
+        ]
+      },
+      "after": {
+        "logits": [
+          26.234375,
+          30.03125
+        ],
+        "scores": [
+          0.02194825371486785,
+          0.9780517462851323
+        ]
+      }
+    }
+  ]
+}

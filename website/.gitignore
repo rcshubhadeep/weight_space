@@ -1,2 +1,6 @@
 node_modules/
+*.safetensors
+*.gguf
+*.onnx
+*.onnx_data
 dist/
