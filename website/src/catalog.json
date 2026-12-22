@@ -1,0 +1,1075 @@
+[
+  {
+    "topic": "Weight edits",
+    "method": "Written",
+    "title": "Hand repair of a paddle policy",
+    "summary": "One edit repaired both deliberately broken cases and preserved the other two. Four examples establish mechanics.",
+    "sources": [
+      "examples/paddle_repair.py"
+    ],
+    "outcome": [
+      "A single sign change repaired the two left moves and kept both right moves.",
+      "Correct moves",
+      "Before 2/4",
+      "After 4/4"
+    ],
+    "demo": "paddle",
+    "mode": "Live"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "Spurious feature removal",
+    "summary": "Accuracy moved from 87.48% to 87.58%. Two of ten random directions did better.",
+    "sources": [
+      "examples/spurious_feature.py"
+    ],
+    "outcome": [
+      "Two random directions beat the targeted edit.",
+      "Accuracy",
+      "Base 87.48%",
+      "Edited 87.58%"
+    ],
+    "demo": "spurious",
+    "mode": "Live"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "LFM3 synthetic urgency",
+    "summary": "Novel-phrase accuracy rose from 53.1% to 78.1%. Protected sentiment fell from 100% to 98.4%. Removal restored the original matrix.",
+    "sources": [
+      "examples/lfm_weight_edit.py"
+    ],
+    "outcome": [
+      "Better urgency detection cost a little sentiment accuracy.",
+      "Accuracy",
+      "Urgency 53.1→78.1%",
+      "Sentiment 100→98.4%"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "BoolQ",
+    "summary": "Accuracy across both answer-letter mappings rose from 57.0% to 71.6% on 3,270 questions. The direct Yes/No probe gained only one answer in 512.",
+    "sources": [
+      "examples/lfm_boolq_benchmark.py"
+    ],
+    "outcome": [
+      "Most of the gain came from mapping answers to letters. Direct answers gained one hit.",
+      "Accuracy",
+      "A/B 57.0→71.6%",
+      "Yes/no 413→414/512"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "Document field extraction",
+    "summary": "Disambiguation on 299 cases from unseen document types rose from 79.8% to 82.9%. A random control rivaled the fitted patch on familiar types.",
+    "sources": [
+      "examples/lfm_extraction_benchmark.py"
+    ],
+    "outcome": [
+      "The patch helped on unseen document types. A random control was competitive on familiar types.",
+      "Accuracy · 299 cases",
+      "Base 79.8%",
+      "Edited 82.9%"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Control",
+    "title": "Deletion masks",
+    "summary": "Two of 18 independently successful pairs failed when their disjoint masks were combined.",
+    "sources": [
+      "examples/deletion_composition.py"
+    ],
+    "outcome": [
+      "Disjoint masks could still interfere.",
+      "Pairs",
+      "Passed 16",
+      "Failed 2"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "Protecting two LFM edits",
+    "summary": "Mutual projection preserved all 160 fitted anchor choices. Only 207/320 held-out choices met the tested margin guarantee.",
+    "sources": [
+      "examples/lfm_patch_composition.py"
+    ],
+    "outcome": [
+      "The protection weakened on new inputs.",
+      "Margin preserved",
+      "Fitted 160/160",
+      "Held out 207/320"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Control",
+    "title": "Strength interval proof",
+    "summary": "Captured tensors certified 280/320 choices across the full strength interval under the idealized suffix calculation. Rounded generation lies outside the guarantee.",
+    "sources": [
+      "docs/METHOD.md"
+    ],
+    "outcome": [
+      "This bound covers the idealized suffix calculation only.",
+      "Choices",
+      "Certified 280",
+      "Outside guarantee 40"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "SST-2 parent edit",
+    "summary": "The fixed-letter edit fixed 53 decisions and broke 28 on 872 reviews. Answer wording and scalar calibration affect the interpretation.",
+    "sources": [
+      "examples/lfm_sst2_edit.py"
+    ],
+    "outcome": [
+      "Answer wording and calibration mattered on 872 reviews.",
+      "Decisions",
+      "Fixed 53",
+      "Broken 28",
+      "Net +25"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "One edit for BoolQ and SST-2",
+    "summary": "Calibration yielded 525 extra correct QA prompt decisions and 18 extra correct reviews. The full-strength sum hurt sentiment.",
+    "sources": [
+      "docs/BOOLQ_SST2_COMPOSITION.md"
+    ],
+    "outcome": [
+      "Calibration helped both tasks. Full strength hurt sentiment.",
+      "Extra correct",
+      "QA prompts +525",
+      "Reviews +18"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Weight edits",
+    "method": "Fitted",
+    "title": "Transfer to GLUE RTE",
+    "summary": "On 277 new entailment questions the frozen combined patch reduced correct decisions under both letter mappings from 96 to 30. Yes/No moved from 224 to 223.",
+    "sources": [
+      "examples/lfm_rte_transfer.py",
+      "results/2026-11-25/rte_transfer.json"
+    ],
+    "outcome": [
+      "The combined edit failed to transfer to entailment.",
+      "Correct of 277",
+      "Both mappings 96→30",
+      "Yes/no 224→223"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Fitted",
+    "title": "Family distillation and routing",
+    "summary": "Sentiment child accuracy was 99.0% on familiar phrases in new templates and 42.2% on unfamiliar phrases. Teacher fallback still missed unfamiliar inputs.",
+    "sources": [
+      "examples/family.py"
+    ],
+    "outcome": [
+      "Changing the vocabulary erased most of the advantage.",
+      "Accuracy",
+      "Familiar 99.0%",
+      "Unfamiliar 42.2%"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Hybrid",
+    "title": "Embedding-table children",
+    "summary": "Standalone urgency gained six correct over overlap on 128 messages. Sentiment got 64/128. Additive scores ignored word order.",
+    "sources": [
+      "examples/embedding_children.py"
+    ],
+    "outcome": [
+      "Additive scores lost word order.",
+      "128 messages",
+      "Urgency vs overlap +6",
+      "Sentiment 64/128"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Fitted",
+    "title": "Inherited convolution and LP readout",
+    "summary": "Fit 36/36, transferred 23/64. Permuting vocabulary features transferred 28/64.",
+    "sources": [
+      "examples/convolution_child.py"
+    ],
+    "outcome": [
+      "Permuted features transferred better.",
+      "Correct",
+      "Fit 36/36",
+      "Transfer 23/64",
+      "Permuted 28/64"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Control",
+    "title": "Crossed adjective/frame audit",
+    "summary": "Keeping adjectives and changing frames gave 5/36. Keeping frames and changing adjectives gave 46/64.",
+    "sources": [
+      "examples/convolution_child_audit.py"
+    ],
+    "outcome": [
+      "Changing the frame hurt more than changing adjectives.",
+      "Correct",
+      "New frames 5/36",
+      "New adjectives 46/64"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Rules",
+    "title": "Manually factored role and sentiment",
+    "summary": "Role-by-sentiment products gave 64/64 on the service suite. Negation broke the adjacency rule.",
+    "sources": [
+      "examples/factored_child.py"
+    ],
+    "outcome": [
+      "Negation exposed the adjacency rule.",
+      "Service cases",
+      "Correct 64",
+      "Missed 0"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Fitted",
+    "title": "Recovering reversal factors",
+    "summary": "Eighteen reversal pairs recovered a rank-one interaction. Reused service cases reached 64/64, food 48/72 and negation 12/64.",
+    "sources": [
+      "docs/REVERSAL_RECOVERY.md"
+    ],
+    "outcome": [
+      "A learned interaction struggled with negation.",
+      "Correct",
+      "Service 64/64",
+      "Food 48/72",
+      "Negation 12/64"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Fitted",
+    "title": "Frozen role probes",
+    "summary": "Among 72 conflicting cases the experienced-sentiment probe got 57 right and the expected-sentiment probe 38. Pooled embeddings got 36 each.",
+    "sources": [
+      "examples/role_probe.py"
+    ],
+    "outcome": [
+      "The probe captured experienced sentiment more reliably.",
+      "Correct of 72",
+      "Experienced 57",
+      "Expected 38",
+      "Pooled 36"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Hybrid",
+    "title": "SST-2 standalone benchmark",
+    "summary": "Calibrated lexical and embedding channels reached 717/872. This method used labeled fitting data and a threshold.",
+    "sources": [
+      "docs/SST2.md"
+    ],
+    "outcome": [
+      "The standalone classifier needed labeled calibration.",
+      "Reviews",
+      "Correct 717",
+      "Missed 155"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Fitted",
+    "title": "Finite multi-token receipts",
+    "summary": "Thirteen output rows reproduced all four fitted receipts including EOS and preserved all 12 specified control positions.",
+    "sources": [
+      "examples/protocol_compiler.py"
+    ],
+    "outcome": [
+      "Editing 13 rows reproduced the fitted sequences, including the stop token.",
+      "Exact",
+      "Receipts 4/4",
+      "Control positions 12/12"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Small networks",
+    "method": "Fitted",
+    "title": "Receipt generalization",
+    "summary": "New wording alone gave 2/12 exact. New counts alone gave 8/20. Changing both gave 9/60.",
+    "sources": [
+      "examples/protocol_generalization.py"
+    ],
+    "outcome": [
+      "Changing wording and counts together left few exact receipts.",
+      "Exact",
+      "Wording 2/12",
+      "Counts 8/20",
+      "Both 9/60"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Rules",
+    "title": "Compile beacon and quote state machines",
+    "summary": "A declared transition table compiled to a recurrent ReLU network. The interpreter and state trace provide input-by-input checks. The alphabet and transition semantics come from the author.",
+    "sources": [
+      "notebooks/llml_01.ipynb",
+      "examples/llml_state_lab.py"
+    ],
+    "outcome": [
+      "The network executes a supplied transition table. This is a construction check.",
+      "Implementation",
+      "Reference Interpreter",
+      "Compiled ReLU"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Rules",
+    "title": "Chunked streaming and debugging",
+    "summary": "Matched the interpreter on 9,841 streams. The real-data scanner found 117/872 reviews with an unquoted literal “film”. This tests record handling and literal matching.",
+    "sources": [
+      "examples/llml_stream_lab.py"
+    ],
+    "outcome": [
+      "The compiled scanner reproduced the interpreter.",
+      "Checks",
+      "Streams matched 9841/9841",
+      "Film hits 117/872"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Hybrid",
+    "title": "Contrast channel for sentiment",
+    "summary": "Reweighting the trailing clause moved 717 to 719 correct on 872 reviews. Both fixes and new errors occurred.",
+    "sources": [
+      "examples/llml_review_contrast.py"
+    ],
+    "outcome": [
+      "Emphasizing the last clause yielded two extra hits overall.",
+      "Correct of 872",
+      "Base 717",
+      "Reweighted 719"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Written",
+    "title": "Written pretrained channels",
+    "summary": "A shared channel raised correct counts from 69 to 79 on QA and 56 to 61 on sentiment in the recorded samples. Selecting channels by task changed the trade-off.",
+    "sources": [
+      "examples/llml_written_channels.py",
+      "results/llml_written_channels.json"
+    ],
+    "outcome": [
+      "A shared channel helped both recorded samples.",
+      "Correct",
+      "QA 69→79",
+      "Sentiment 56→61"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Hybrid",
+    "title": "Shifted memos and experience reports",
+    "summary": "On 128 decisions the frozen fitted patch scored 80 against 96 intact. Writer-only and mixed arms were also evaluated. The original prompting advantage failed to transfer.",
+    "sources": [
+      "docs/LLML_SHIFT_PROTOCOL.md",
+      "examples/llml_shift_study.py"
+    ],
+    "outcome": [
+      "The fitted patch lost its advantage on shifted inputs.",
+      "Correct of 128",
+      "Intact 96",
+      "Fitted 80"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Hybrid",
+    "title": "Source-format replay",
+    "summary": "Reusing source instructions on the same shifted cases moved intact to 72 and fitted to 81. This was a post hoc prompt diagnostic.",
+    "sources": [
+      "results/llml_shift_source_format.json"
+    ],
+    "outcome": [
+      "Restoring the original prompt changed the ranking on the same examples.",
+      "Correct of 128",
+      "Intact 72",
+      "Fitted 81"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Rules",
+    "title": "Temporal ordering and deadlines",
+    "summary": "Internal bridge plus date channel got zero complete ordering pairs and three deadline pairs. The standalone parser got nine deadline pairs.",
+    "sources": [
+      "examples/llml_temporal.py"
+    ],
+    "outcome": [
+      "The standalone parser handled more deadline pairs.",
+      "Complete pairs",
+      "Ordering 0",
+      "Deadlines 3",
+      "Parser deadlines 9"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Neural programs",
+    "method": "Rules",
+    "title": "Explicit event/date binding",
+    "summary": "On 16 new paired passages, explicit binding got all 16 pairs on each question type, two more than the parser. Both measures reuse the same binding.",
+    "sources": [
+      "docs/LLML_TEMPORAL.md"
+    ],
+    "outcome": [
+      "Explicit binding gained two pairs on each question type.",
+      "Correct per type",
+      "Parser 14/16",
+      "Binding 16/16"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Hybrid",
+    "title": "Written routing child",
+    "summary": "A numeric prior over named domain features gave .694 routing macro F1 with 16 labels versus .468 from zero. The authored component assignments encode knowledge.",
+    "sources": [
+      "examples/triage_children.py"
+    ],
+    "outcome": [
+      "Named domain features supplied useful prior knowledge with 16 labels.",
+      "Routing macro F1",
+      "Zero 46.8",
+      "Prior 69.4"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Liquid prompting and fitted readouts",
+    "summary": "Direct routing scored .395 on the 2025 comparison. Ridge scored .364. Priority AUROC rose from .503 to .648 using the ridge readout.",
+    "sources": [
+      "examples/triage_liquid.py",
+      "examples/triage_stage2.py"
+    ],
+    "outcome": [
+      "Ridge helped priority while routing fell.",
+      "2025 scores",
+      "Routing F1 .395→.364",
+      "Priority AUROC .503→.648"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Qwen internal edit and temporal replay",
+    "summary": "Routing rose from .514 to .564 in 2025 and improved in the later period. Development selected no priority edit. Logistic readout helped priority separately.",
+    "sources": [
+      "docs/LLML_QWEN_TRIAGE.md"
+    ],
+    "outcome": [
+      "The routing gain carried into the later period. No priority edit was selected.",
+      "2025 macro F1",
+      "Base 51.4",
+      "Edited 56.4"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Hybrid",
+    "title": "Priority cutoff and fixed queue",
+    "summary": "In 100 review slots the child caught 62–79 high-priority reports depending on ties. Qwen logistic caught 67 and raw Qwen 43–44.",
+    "sources": [
+      "examples/triage_priority_cutoff.py",
+      "results/triage_children/review_capacity_2026.json"
+    ],
+    "outcome": [
+      "Tie handling changed which reports entered the queue.",
+      "High priority in 100 slots",
+      "Raw Qwen 43–44",
+      "Logistic 67",
+      "Child 62–79"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Replace four Liquid blocks",
+    "summary": "Intact loss 3.301, skip 4.603, rank-32 bridge 3.694 on 4,096 positions. Repair recovered part of the missing computation.",
+    "sources": [
+      "examples/llml_block_bridge.py"
+    ],
+    "outcome": [
+      "A rank-32 bridge recovered part of the missing computation.",
+      "Loss · lower is better",
+      "Intact 3.301",
+      "Skipped 4.603",
+      "Bridge 3.694"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Matched repair across three backbones",
+    "summary": "Recovered 17.6%, 65.5% and 27.4% of the loss gap for Qwen, Liquid and SmolLM2. Constant offsets alone recovered 13.5%, 43.2% and 8.0%.",
+    "sources": [
+      "examples/bridge_replication.py"
+    ],
+    "outcome": [
+      "Liquid recovered the largest share of lost performance.",
+      "Loss gap recovered",
+      "Qwen 17.6%",
+      "Liquid 65.5%",
+      "SmolLM2 27.4%"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Qwen-to-Liquid routing",
+    "summary": "On 549 titles the bridge fixed 129 and broke 33. Macro F1 was .603 versus .419 for Liquid and .600 for a simple blend.",
+    "sources": [
+      "examples/triage_transfer.py"
+    ],
+    "outcome": [
+      "Simple blending nearly matched the bridge on 549 titles.",
+      "Macro F1",
+      "Liquid 41.9",
+      "Blend 60.0",
+      "Bridge 60.3"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "SmolLM2 donor replication",
+    "summary": "On 610 titles SmolLM2-to-Liquid reached .605 versus .378 for blending and .530 for the supervised Liquid readout.",
+    "sources": [
+      "results/triage_children/donor_replication_summary.json"
+    ],
+    "outcome": [
+      "The donor bridge beat both controls on 610 titles.",
+      "Macro F1",
+      "Blend 37.8",
+      "Readout 53.0",
+      "Bridge 60.5"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Control",
+    "title": "Standalone donor controls",
+    "summary": "On 634 other titles, Qwen alone reached .620 and Liquid correcting itself .608. Both beat the two-backbone alternatives.",
+    "sources": [
+      "results/triage_children/standalone_2021_summary.json"
+    ],
+    "outcome": [
+      "Both standalone controls beat two-backbone alternatives on 634 titles.",
+      "Macro F1",
+      "Qwen 62.0",
+      "Liquid self-edit 60.8"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Whole-block replacement",
+    "summary": "On 315 titles both donors added 18 correct over matched adapter controls. Intact Liquid got 128 correct versus 64 and 58 for the transplants.",
+    "sources": [
+      "examples/block_transplant.py"
+    ],
+    "outcome": [
+      "Both transplants beat adapter controls but trailed the intact model.",
+      "Correct of 315",
+      "Intact 128",
+      "Transplant A 64",
+      "Transplant B 58"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Triage & transfer",
+    "method": "Fitted",
+    "title": "Native-block and alignment controls",
+    "summary": "Compressing Liquid's own entry and exit reduced 128 correct to 60. Actual donor states improved SmolLM2 macro F1 from .127 to .195. Qwen moved from .153 to .156.",
+    "sources": [
+      "examples/block_alignment.py",
+      "docs/LLML_PAPER_DRAFT.md"
+    ],
+    "outcome": [
+      "Compression alone caused much of the loss.",
+      "Correct",
+      "Intact 128",
+      "Compressed 60"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Classification",
+    "method": "Fitted",
+    "title": "SMS spam",
+    "summary": "On 256 balanced test messages, Qwen's fitted answer edit raised macro F1 from .474 to .926. Development chose the written child instead, which scored .808.",
+    "sources": [
+      "notebooks/sms_saved_edit.ipynb"
+    ],
+    "outcome": [
+      "The validation winner was the keyword classifier. The Qwen edit led on test.",
+      "Macro F1",
+      "Qwen 47.40",
+      "Keywords 80.78",
+      "Edited 92.57"
+    ],
+    "demo": "sms",
+    "mode": "Replay"
+  },
+  {
+    "topic": "Classification",
+    "method": "Fitted",
+    "title": "AG News",
+    "summary": "The edit fixed 59 and broke 10 of 256 classifications. Macro F1 rose from .427 to .631 and the authored child scored .530.",
+    "sources": [
+      "notebooks/frozen_model_edits.ipynb"
+    ],
+    "outcome": [
+      "The edit fixed 59 classifications and broke 10.",
+      "Macro F1",
+      "Qwen 42.69",
+      "Keywords 53.02",
+      "Edited 63.07"
+    ],
+    "demo": "ag_news",
+    "mode": "Replay"
+  },
+  {
+    "topic": "Classification",
+    "method": "Written",
+    "title": "SMS weights-only neural head",
+    "summary": "Four directly written tensors reached .721 macro F1. Random initialization averaged .405, AdamW .728 and logistic regression .790. The writer saw 24 labeled vectors.",
+    "sources": [
+      "examples/weights_only_sms.py"
+    ],
+    "outcome": [
+      "The writer saw 24 labeled vectors. Logistic regression won.",
+      "Macro F1",
+      "Written 72.10",
+      "AdamW mean 72.78",
+      "Logistic 78.99"
+    ],
+    "demo": "network",
+    "mode": "Live"
+  },
+  {
+    "topic": "Classification",
+    "method": "Fitted",
+    "title": "Literal 20 Newsgroups names",
+    "summary": "On 2,300 posts the edit fell from 578 to 282 correct. All edited predictions went to the three shortest token sequences.",
+    "sources": [
+      "notebooks/frozen_model_edits_2.ipynb"
+    ],
+    "outcome": [
+      "All edited predictions collapsed onto the three shortest names.",
+      "Correct of 2300",
+      "Base 578",
+      "Edited 282"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Classification",
+    "method": "Fitted",
+    "title": "Length-normalized scoring",
+    "summary": "On 200 balanced development posts normalization raised edited class coverage from 3 to 11 and reduced correct decisions from 25 to 18.",
+    "sources": [
+      "notebooks/frozen_model_edits_2.ipynb"
+    ],
+    "outcome": [
+      "More labels appeared, but fewer answers were right.",
+      "200 posts",
+      "Classes 3→11",
+      "Correct 25→18"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Classification",
+    "method": "Control",
+    "title": "Should I edit Qwen?",
+    "summary": "On 256 reserved posts, four-shot prompting got 80 correct, intact zero-shot 61 and the saved edit 22. Few-shot and edited inference both took about 296 ms/post on the recorded machine.",
+    "sources": [
+      "notebooks/should_i_edit_20_newsgroups.ipynb"
+    ],
+    "outcome": [
+      "Four examples in the prompt beat the saved edit.",
+      "Correct of 256",
+      "Zero-shot 61",
+      "Four-shot 80",
+      "Edited 22"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Generation",
+    "method": "Fitted",
+    "title": "XSum generation",
+    "summary": "The fitted readout changed 159/160 summaries. Its mean ROUGE-L gain over prompted Qwen was 0.03 points, with a paired interval spanning zero.",
+    "sources": [
+      "examples/xsum_rank_one.py"
+    ],
+    "outcome": [
+      "Almost every summary changed. The gain interval included zero.",
+      "Generation",
+      "Changed 159/160",
+      "ROUGE-L gain +0.03"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Generation",
+    "method": "Fitted",
+    "title": "Single-file generation edit replay",
+    "summary": "Fit on 32 articles, selected strength on 16 and reloaded on 48 fresh articles. All summaries changed. ROUGE-L moved from 20.82 to 20.72.",
+    "sources": [
+      "examples/xsum_weight_edit.py"
+    ],
+    "outcome": [
+      "Reloading the edit changed every summary without improving the score.",
+      "ROUGE-L · 48 articles",
+      "Base 20.82",
+      "Edited 20.72"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Constraints & grids",
+    "method": "Rules",
+    "title": "Hard Sudoku",
+    "summary": "Adding a second authored channel raised complete solves from 538 to 1,709 of 2,000. Classical search solved every board.",
+    "sources": [
+      "examples/ncm_sudoku.py",
+      "docs/NCM_TASK_TRANSFER.md"
+    ],
+    "outcome": [
+      "The extra constraint helped. Classical search solved every board.",
+      "Solved of 2000",
+      "One channel 538",
+      "Two channels 1709",
+      "Search 2000"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Classification",
+    "method": "Fitted",
+    "title": "SMS · LoRA and four-shot controls",
+    "summary": "On 256 balanced messages the two-row Qwen edit reached 92.57 macro F1, LoRA 88.67 and four-shot prompting 74.37. These follow-up comparisons reuse the original test set.",
+    "sources": [
+      "results/sms_controls/README.md",
+      "examples/sms_controls.py"
+    ],
+    "outcome": [
+      "One balanced split. LoRA and prompting were follow-up comparisons.",
+      "Macro F1",
+      "Four-shot 74.37",
+      "LoRA 88.67",
+      "Edit 92.57"
+    ],
+    "demo": "controls",
+    "mode": "Replay"
+  },
+  {
+    "topic": "Constraints & grids",
+    "method": "Written",
+    "title": "ARC · downward shift",
+    "summary": "A writer supplied convolution weights from worked examples. On one puzzle the written network solved both test grids, the fitted one solved one and zero weights solved neither.",
+    "sources": [
+      "results/arc_child/README.md"
+    ],
+    "outcome": [
+      "The written convolution solved both test grids on one public puzzle.",
+      "Exact grids",
+      "Zero 0/2",
+      "Fitted 1/2",
+      "Written 2/2"
+    ],
+    "demo": "shift",
+    "mode": "Live"
+  },
+  {
+    "topic": "Constraints & grids",
+    "method": "Written",
+    "title": "ARC · fixed architecture",
+    "summary": "A single convolution solved 3 of 12 public training puzzles. The parent solved 12 directly. Two children matched both the demonstrations and every test grid.",
+    "sources": [
+      "results/arc_cohort/report.json",
+      "examples/arc_cohort.py"
+    ],
+    "outcome": [
+      "Only two networks also matched every demonstration.",
+      "Solved of 12",
+      "Parent 12",
+      "Written 3",
+      "All pairs 2"
+    ],
+    "demo": "arc",
+    "mode": "Live"
+  },
+  {
+    "topic": "Constraints & grids",
+    "method": "Hybrid",
+    "title": "ARC · flexible architecture",
+    "summary": "The writer chose primitives and weights. Programs solved all 12 public puzzles, including four requiring no weights. Gradient descent on the same architectures averaged 8.33.",
+    "sources": [
+      "docs/ARC_WRITER.md"
+    ],
+    "outcome": [
+      "Four programs needed no weights. The tasks were public.",
+      "Solved of 12",
+      "Fixed 3",
+      "Gradient mean 8.33",
+      "Flexible 12"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Constraints & grids",
+    "method": "Control",
+    "title": "ARC · new task suite",
+    "summary": "16 generated puzzles across eight rule families. Each has three demonstrations and six tests, including three larger grids. This is an evaluation set.",
+    "sources": [
+      "results/novel_tasks/suite_20261210/README.md"
+    ],
+    "outcome": [
+      "A test suite for size generalization. No model score yet.",
+      "Design",
+      "Families 8",
+      "Puzzles 16",
+      "Tests each 6"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Generation",
+    "method": "Control",
+    "title": "Spider · SQL schema prompting",
+    "summary": "On six authored questions, including the database schema raised correct answers from zero to four. No weight edit was evaluated.",
+    "sources": [
+      "results/spider_schema_baseline/report.json"
+    ],
+    "outcome": [
+      "The schema helped on six authored questions. No weights changed.",
+      "Correct SQL results",
+      "Without 0/6",
+      "With 4/6"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Memory & adaptation",
+    "method": "Hybrid",
+    "title": "Django · repository memory",
+    "summary": "On 229 later SWE-bench issues, expanding memory from 200 to 561 fixes raised first-choice hits from 114 to 130. Ridge got 138. Reference fix paths were available.",
+    "sources": [
+      "results/repo_memory/README.md"
+    ],
+    "outcome": [
+      "More fixes helped, but ridge still led. Reference paths were available.",
+      "First hits of 229",
+      "200 fixes 114",
+      "561 fixes 130",
+      "Ridge 138"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Memory & adaptation",
+    "method": "Rules",
+    "title": "SymPy and scikit-learn · test routing",
+    "summary": "A rule shortlist raised Qwen hits from 21 to 43 of 77 on SymPy and from 27 to 30 of 46 on scikit-learn. It hurt Opus on both.",
+    "sources": [
+      "results/memlet_replay/README.md"
+    ],
+    "outcome": [
+      "A rule shortlist helped Qwen and hurt Opus.",
+      "Qwen correct",
+      "SymPy 21→43/77",
+      "scikit-learn 27→30/46"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Memory & adaptation",
+    "method": "Hybrid",
+    "title": "Firefox · policy correction",
+    "summary": "The learned policy got 110 of 144 future decisions right. After the rule changed it got 1 of 15 affected decisions right. Old safeguards blocked five updates.",
+    "sources": [
+      "results/memlet_policy/README.md"
+    ],
+    "outcome": [
+      "Old safeguards blocked five corrections.",
+      "Correct",
+      "Overall 110/144",
+      "Changed policy 1/15"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Memory & adaptation",
+    "method": "Hybrid",
+    "title": "Firefox · two-speed memory",
+    "summary": "Two-speed memory led overall with 123 of 224. Fast ridge won on the changed policy subset with 35 of 40 against 25 of 40. Routing policies were simulated.",
+    "sources": [
+      "results/two_speed_memory/README.md"
+    ],
+    "outcome": [
+      "Two-speed memory won overall. Fast ridge recovered better after the shift.",
+      "Two-speed vs fast ridge",
+      "Overall 123/115",
+      "Shifted 25/35"
+    ],
+    "demo": "firefox",
+    "mode": "Replay"
+  },
+  {
+    "topic": "Memory & adaptation",
+    "method": "Hybrid",
+    "title": "Online routing · vocabulary shift",
+    "summary": "On a 96-ticket synthetic stream the frozen classifier got 56 right. Both adaptive runs got 68. A numerical fit beat the local Qwen writer in the promotion round.",
+    "sources": [
+      "results/online_routing/README.md",
+      "examples/online_routing.py"
+    ],
+    "outcome": [
+      "The numerical update won. Adding a writer gave no extra hits.",
+      "Correct of 96",
+      "Frozen 56",
+      "Ridge 68",
+      "Contest 68"
+    ],
+    "demo": "",
+    "mode": "Report"
+  },
+  {
+    "topic": "Memory & adaptation",
+    "method": "Control",
+    "title": "Recall correction · source selection",
+    "summary": "9 of 12 recorded cases matched the expected source or abstention. These are diagnostic cases.",
+    "sources": [
+      "results/recall_correction/cases.json",
+      "examples/recall_correction.py"
+    ],
+    "outcome": [
+      "These cases include correct abstentions.",
+      "Diagnostic cases",
+      "Matched 9",
+      "Missed 3"
+    ],
+    "demo": "",
+    "mode": "Report"
+  }
+]

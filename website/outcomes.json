@@ -1,0 +1,392 @@
+{
+  "Hand repair of a paddle policy": [
+    "A single sign change repaired the two left moves and kept both right moves.",
+    "Correct moves",
+    "Before 2/4",
+    "After 4/4"
+  ],
+  "Spurious feature removal": [
+    "Two random directions beat the targeted edit.",
+    "Accuracy",
+    "Base 87.48%",
+    "Edited 87.58%"
+  ],
+  "LFM3 synthetic urgency": [
+    "Better urgency detection cost a little sentiment accuracy.",
+    "Accuracy",
+    "Urgency 53.1→78.1%",
+    "Sentiment 100→98.4%"
+  ],
+  "BoolQ": [
+    "Most of the gain came from mapping answers to letters. Direct answers gained one hit.",
+    "Accuracy",
+    "A/B 57.0→71.6%",
+    "Yes/no 413→414/512"
+  ],
+  "Document field extraction": [
+    "The patch helped on unseen document types. A random control was competitive on familiar types.",
+    "Accuracy · 299 cases",
+    "Base 79.8%",
+    "Edited 82.9%"
+  ],
+  "Deletion masks": [
+    "Disjoint masks could still interfere.",
+    "Pairs",
+    "Passed 16",
+    "Failed 2"
+  ],
+  "Protecting two LFM edits": [
+    "The protection weakened on new inputs.",
+    "Margin preserved",
+    "Fitted 160/160",
+    "Held out 207/320"
+  ],
+  "Strength interval proof": [
+    "This bound covers the idealized suffix calculation only.",
+    "Choices",
+    "Certified 280",
+    "Outside guarantee 40"
+  ],
+  "SST-2 parent edit": [
+    "Answer wording and calibration mattered on 872 reviews.",
+    "Decisions",
+    "Fixed 53",
+    "Broken 28",
+    "Net +25"
+  ],
+  "One edit for BoolQ and SST-2": [
+    "Calibration helped both tasks. Full strength hurt sentiment.",
+    "Extra correct",
+    "QA prompts +525",
+    "Reviews +18"
+  ],
+  "Transfer to GLUE RTE": [
+    "The combined edit failed to transfer to entailment.",
+    "Correct of 277",
+    "Both mappings 96→30",
+    "Yes/no 224→223"
+  ],
+  "Family distillation and routing": [
+    "Changing the vocabulary erased most of the advantage.",
+    "Accuracy",
+    "Familiar 99.0%",
+    "Unfamiliar 42.2%"
+  ],
+  "Embedding-table children": [
+    "Additive scores lost word order.",
+    "128 messages",
+    "Urgency vs overlap +6",
+    "Sentiment 64/128"
+  ],
+  "Inherited convolution and LP readout": [
+    "Permuted features transferred better.",
+    "Correct",
+    "Fit 36/36",
+    "Transfer 23/64",
+    "Permuted 28/64"
+  ],
+  "Crossed adjective/frame audit": [
+    "Changing the frame hurt more than changing adjectives.",
+    "Correct",
+    "New frames 5/36",
+    "New adjectives 46/64"
+  ],
+  "Manually factored role and sentiment": [
+    "Negation exposed the adjacency rule.",
+    "Service cases",
+    "Correct 64",
+    "Missed 0"
+  ],
+  "Recovering reversal factors": [
+    "A learned interaction struggled with negation.",
+    "Correct",
+    "Service 64/64",
+    "Food 48/72",
+    "Negation 12/64"
+  ],
+  "Frozen role probes": [
+    "The probe captured experienced sentiment more reliably.",
+    "Correct of 72",
+    "Experienced 57",
+    "Expected 38",
+    "Pooled 36"
+  ],
+  "SST-2 standalone benchmark": [
+    "The standalone classifier needed labeled calibration.",
+    "Reviews",
+    "Correct 717",
+    "Missed 155"
+  ],
+  "Finite multi-token receipts": [
+    "Editing 13 rows reproduced the fitted sequences, including the stop token.",
+    "Exact",
+    "Receipts 4/4",
+    "Control positions 12/12"
+  ],
+  "Receipt generalization": [
+    "Changing wording and counts together left few exact receipts.",
+    "Exact",
+    "Wording 2/12",
+    "Counts 8/20",
+    "Both 9/60"
+  ],
+  "Compile beacon and quote state machines": [
+    "The network executes a supplied transition table. This is a construction check.",
+    "Implementation",
+    "Reference Interpreter",
+    "Compiled ReLU"
+  ],
+  "Chunked streaming and debugging": [
+    "The compiled scanner reproduced the interpreter.",
+    "Checks",
+    "Streams matched 9841/9841",
+    "Film hits 117/872"
+  ],
+  "Contrast channel for sentiment": [
+    "Emphasizing the last clause yielded two extra hits overall.",
+    "Correct of 872",
+    "Base 717",
+    "Reweighted 719"
+  ],
+  "Written pretrained channels": [
+    "A shared channel helped both recorded samples.",
+    "Correct",
+    "QA 69→79",
+    "Sentiment 56→61"
+  ],
+  "Shifted memos and experience reports": [
+    "The fitted patch lost its advantage on shifted inputs.",
+    "Correct of 128",
+    "Intact 96",
+    "Fitted 80"
+  ],
+  "Source-format replay": [
+    "Restoring the original prompt changed the ranking on the same examples.",
+    "Correct of 128",
+    "Intact 72",
+    "Fitted 81"
+  ],
+  "Temporal ordering and deadlines": [
+    "The standalone parser handled more deadline pairs.",
+    "Complete pairs",
+    "Ordering 0",
+    "Deadlines 3",
+    "Parser deadlines 9"
+  ],
+  "Explicit event/date binding": [
+    "Explicit binding gained two pairs on each question type.",
+    "Correct per type",
+    "Parser 14/16",
+    "Binding 16/16"
+  ],
+  "Written routing child": [
+    "Named domain features supplied useful prior knowledge with 16 labels.",
+    "Routing macro F1",
+    "Zero 46.8",
+    "Prior 69.4"
+  ],
+  "Liquid prompting and fitted readouts": [
+    "Ridge helped priority while routing fell.",
+    "2025 scores",
+    "Routing F1 .395→.364",
+    "Priority AUROC .503→.648"
+  ],
+  "Qwen internal edit and temporal replay": [
+    "The routing gain carried into the later period. No priority edit was selected.",
+    "2025 macro F1",
+    "Base 51.4",
+    "Edited 56.4"
+  ],
+  "Priority cutoff and fixed queue": [
+    "Tie handling changed which reports entered the queue.",
+    "High priority in 100 slots",
+    "Raw Qwen 43–44",
+    "Logistic 67",
+    "Child 62–79"
+  ],
+  "Replace four Liquid blocks": [
+    "A rank-32 bridge recovered part of the missing computation.",
+    "Loss · lower is better",
+    "Intact 3.301",
+    "Skipped 4.603",
+    "Bridge 3.694"
+  ],
+  "Matched repair across three backbones": [
+    "Liquid recovered the largest share of lost performance.",
+    "Loss gap recovered",
+    "Qwen 17.6%",
+    "Liquid 65.5%",
+    "SmolLM2 27.4%"
+  ],
+  "Qwen-to-Liquid routing": [
+    "Simple blending nearly matched the bridge on 549 titles.",
+    "Macro F1",
+    "Liquid 41.9",
+    "Blend 60.0",
+    "Bridge 60.3"
+  ],
+  "SmolLM2 donor replication": [
+    "The donor bridge beat both controls on 610 titles.",
+    "Macro F1",
+    "Blend 37.8",
+    "Readout 53.0",
+    "Bridge 60.5"
+  ],
+  "Standalone donor controls": [
+    "Both standalone controls beat two-backbone alternatives on 634 titles.",
+    "Macro F1",
+    "Qwen 62.0",
+    "Liquid self-edit 60.8"
+  ],
+  "Whole-block replacement": [
+    "Both transplants beat adapter controls but trailed the intact model.",
+    "Correct of 315",
+    "Intact 128",
+    "Transplant A 64",
+    "Transplant B 58"
+  ],
+  "Native-block and alignment controls": [
+    "Compression alone caused much of the loss.",
+    "Correct",
+    "Intact 128",
+    "Compressed 60"
+  ],
+  "SMS spam": [
+    "The validation winner was the keyword classifier. The Qwen edit led on test.",
+    "Macro F1",
+    "Qwen 47.40",
+    "Keywords 80.78",
+    "Edited 92.57"
+  ],
+  "AG News": [
+    "The edit fixed 59 classifications and broke 10.",
+    "Macro F1",
+    "Qwen 42.69",
+    "Keywords 53.02",
+    "Edited 63.07"
+  ],
+  "SMS weights-only neural head": [
+    "The writer saw 24 labeled vectors. Logistic regression won.",
+    "Macro F1",
+    "Written 72.10",
+    "AdamW mean 72.78",
+    "Logistic 78.99"
+  ],
+  "Literal 20 Newsgroups names": [
+    "All edited predictions collapsed onto the three shortest names.",
+    "Correct of 2300",
+    "Base 578",
+    "Edited 282"
+  ],
+  "Length-normalized scoring": [
+    "More labels appeared, but fewer answers were right.",
+    "200 posts",
+    "Classes 3→11",
+    "Correct 25→18"
+  ],
+  "Should I edit Qwen?": [
+    "Four examples in the prompt beat the saved edit.",
+    "Correct of 256",
+    "Zero-shot 61",
+    "Four-shot 80",
+    "Edited 22"
+  ],
+  "XSum generation": [
+    "Almost every summary changed. The gain interval included zero.",
+    "Generation",
+    "Changed 159/160",
+    "ROUGE-L gain +0.03"
+  ],
+  "Single-file generation edit replay": [
+    "Reloading the edit changed every summary without improving the score.",
+    "ROUGE-L · 48 articles",
+    "Base 20.82",
+    "Edited 20.72"
+  ],
+  "Hard Sudoku": [
+    "The extra constraint helped. Classical search solved every board.",
+    "Solved of 2000",
+    "One channel 538",
+    "Two channels 1709",
+    "Search 2000"
+  ],
+  "SMS · LoRA and four-shot controls": [
+    "One balanced split. LoRA and prompting were follow-up comparisons.",
+    "Macro F1",
+    "Four-shot 74.37",
+    "LoRA 88.67",
+    "Edit 92.57"
+  ],
+  "ARC · downward shift": [
+    "The written convolution solved both test grids on one public puzzle.",
+    "Exact grids",
+    "Zero 0/2",
+    "Fitted 1/2",
+    "Written 2/2"
+  ],
+  "ARC · fixed architecture": [
+    "Only two networks also matched every demonstration.",
+    "Solved of 12",
+    "Parent 12",
+    "Written 3",
+    "All pairs 2"
+  ],
+  "ARC · flexible architecture": [
+    "Four programs needed no weights. The tasks were public.",
+    "Solved of 12",
+    "Fixed 3",
+    "Gradient mean 8.33",
+    "Flexible 12"
+  ],
+  "ARC · new task suite": [
+    "A test suite for size generalization. No model score yet.",
+    "Design",
+    "Families 8",
+    "Puzzles 16",
+    "Tests each 6"
+  ],
+  "Spider · SQL schema prompting": [
+    "The schema helped on six authored questions. No weights changed.",
+    "Correct SQL results",
+    "Without 0/6",
+    "With 4/6"
+  ],
+  "Django · repository memory": [
+    "More fixes helped, but ridge still led. Reference paths were available.",
+    "First hits of 229",
+    "200 fixes 114",
+    "561 fixes 130",
+    "Ridge 138"
+  ],
+  "SymPy and scikit-learn · test routing": [
+    "A rule shortlist helped Qwen and hurt Opus.",
+    "Qwen correct",
+    "SymPy 21→43/77",
+    "scikit-learn 27→30/46"
+  ],
+  "Firefox · policy correction": [
+    "Old safeguards blocked five corrections.",
+    "Correct",
+    "Overall 110/144",
+    "Changed policy 1/15"
+  ],
+  "Firefox · two-speed memory": [
+    "Two-speed memory won overall. Fast ridge recovered better after the shift.",
+    "Two-speed vs fast ridge",
+    "Overall 123/115",
+    "Shifted 25/35"
+  ],
+  "Online routing · vocabulary shift": [
+    "The numerical update won. Adding a writer gave no extra hits.",
+    "Correct of 96",
+    "Frozen 56",
+    "Ridge 68",
+    "Contest 68"
+  ],
+  "Recall correction · source selection": [
+    "These cases include correct abstentions.",
+    "Diagnostic cases",
+    "Matched 9",
+    "Missed 3"
+  ]
+}
